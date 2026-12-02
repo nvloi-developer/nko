@@ -64,7 +64,7 @@ Sao chép `frontend/.env.example` thành `frontend/.env.local`. Các giá trị 
 
 ## 5. Khởi tạo dữ liệu
 
-Schema đã được áp lên nko-dev. Với một database mới (hoặc khi có migration mới) chạy:
+Database nko-dev hiện **còn trống**. Lần đầu (và mỗi khi có migration mới) chạy:
 
 ```bash
 cd backend
