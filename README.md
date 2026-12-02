@@ -1,20 +1,25 @@
-# nko.vn v1
+# NKO — Website tư vấn du học Hàn Quốc (nko.vn)
 
-Website tư vấn du học Hàn Quốc (vi / ko / en) + CMS quản trị. Giao diện theo mockup v1.3.0 "Đêm Seoul".
+> Giai đoạn hiện tại: tài liệu đã chốt (v0.9), khách chọn mockup v1.3.0 → **đã code xong v1, chạy được trên máy local**.
+
+| Tài liệu | Nội dung |
+|---|---|
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Phạm vi v1, stack, nguyên tắc (nguồn sự thật) |
+| [CLAUDE.md](CLAUDE.md) | Điểm vào cho AI, bảng skill theo mảng |
+| [docs/HUONG_DAN_SU_DUNG.md](docs/HUONG_DAN_SU_DUNG.md) | **Cài đặt & chạy local**, cấu hình Supabase, **tài khoản demo**, cách dùng website + CMS |
+| [docs/screens/](docs/screens/README.md) | Tài liệu từng màn hình (10 màn website + 12 màn CMS): quyền, quy tắc, API, mã nguồn |
+| [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Thiết kế cơ sở dữ liệu |
+| [docs/DE_XUAT_V2.md](docs/DE_XUAT_V2.md) | Backlog v2 |
+| [docs/mockup-v1.3.0.html](docs/mockup-v1.3.0.html) · [docs/mockup-v1.3.0-mobile.html](docs/mockup-v1.3.0-mobile.html) | Mockup v1.3.0 "Đêm Seoul" (desktop · mobile) — nguồn giao diện |
+| `skills-draft/` | 11 skill quy tắc (chuyển vào `.claude/skills/` khi chốt) |
+
+## Mã nguồn
 
 | Thư mục | Nội dung |
 |---|---|
-| [`backend/`](backend/README.md) | API NestJS 11 + Prisma, Supabase Postgres (Singapore) |
-| [`frontend/`](frontend/README.md) | Next.js 15 (App Router): website công khai + CMS `/admin` |
-| [`docs/HUONG_DAN_SU_DUNG.md`](docs/HUONG_DAN_SU_DUNG.md) | Cài đặt, cấu hình Supabase, chạy local, tài khoản demo |
-| [`docs/screens/`](docs/screens/README.md) | Tài liệu từng màn hình (website + CMS) |
+| [`backend/`](backend/README.md) | API NestJS 11 + Prisma, Supabase Postgres (Singapore) — cổng 4000, `/api/v1` |
+| [`frontend/`](frontend/README.md) | Next.js 15: website vi/ko/en + CMS `/admin` — cổng 3000 |
 | `ecosystem.config.js` | Chạy 2 app bằng PM2 sau khi build |
+| `.github/workflows/ci.yml` | CI: typecheck, lint, test, build |
 
-Chạy nhanh (chi tiết xem hướng dẫn):
-
-```bash
-cd backend && npm ci && cp .env.example .env   # điền DB password + service role key
-npm run seed && npm run start:dev              # http://localhost:4000/api/v1
-cd ../frontend && npm ci && cp .env.example .env.local
-npm run dev                                    # http://localhost:3000 · CMS: /admin
-```
+Chạy nhanh (chi tiết ở hướng dẫn): chạy **backend trước** (`cd backend && npm ci && npm run start:dev`), rồi frontend (`cd frontend && npm ci && npm run dev`). Cần `backend/.env` và `frontend/.env.local` (xem `.env.example`).

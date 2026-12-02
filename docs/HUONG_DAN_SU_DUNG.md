@@ -1,6 +1,16 @@
-# Hướng dẫn cài đặt & chạy nko.vn v1 (máy local)
+# NKO — Hướng dẫn sử dụng hệ thống v1 (v1.0)
 
-Tài liệu này dành cho người chạy hệ thống trên máy Windows/macOS để demo cho khách. Làm lần lượt từ trên xuống.
+> File này chứa mật khẩu **tài khoản demo** (chỉ dùng khi chạy local / demo). Ngọc đổi hoặc xoá các tài khoản này trước khi deploy production. Mật khẩu bên dưới cũng là giá trị env `SEED_*` khi chạy seed.
+
+Phần A (mục 1–10): cài đặt & chạy trên máy local. Phần B (mục 11–13): cách dùng website và CMS. Tài liệu chi tiết từng màn: [`docs/screens/`](screens/README.md).
+
+| Hệ thống | Production | Máy local |
+|---|---|---|
+| Website | https://nko.vn | http://localhost:3000 |
+| Website tiếng Hàn / tiếng Anh | https://nko.vn/ko · https://nko.vn/en | http://localhost:3000/ko · /en |
+| CMS quản trị | https://nko.vn/admin | http://localhost:3000/admin |
+
+# Phần A — Cài đặt & chạy
 
 ## 1. Hệ thống gồm những gì
 
@@ -95,18 +105,19 @@ Có sẵn `ecosystem.config.js` ở thư mục gốc nếu muốn chạy cả ha
 
 ## 7. Tài khoản demo
 
-| Vai trò | Email | Mật khẩu | Dùng để |
-|---|---|---|---|
-| super_admin | `superadmin@nko.vn` | `Nko@NYrA0X9jm5` | Toàn quyền CMS, quản lý quản trị viên & phân quyền |
-| admin (nhân viên) | `admin@nko.vn` | `Nko@tE50r48viT` | CMS với quyền giới hạn (xem màn Phân quyền để biết quyền đang có) |
-| học viên | `student@nko.vn` | `Nko@DjuCcfYYiH` | Đăng nhập website, trường yêu thích, tài khoản |
+| Vai trò | Ai giữ | Email | Mật khẩu | Đăng nhập tại |
+|---|---|---|---|---|
+| Super admin | Công ty | superadmin@nko.vn | `Nko@NYrA0X9jm5` | /admin/login |
+| Admin (dùng thử) | Khách hàng | admin@nko.vn | `Nko@tE50r48viT` | /admin/login |
+| Học viên mẫu | Demo | student@nko.vn | `Nko@DjuCcfYYiH` | /dang-nhap |
 
-> Đây là tài khoản demo (Ngọc đã đồng ý để trong repo). Đổi mật khẩu hoặc xoá trước khi lên production.
+- Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ (xem/thêm/sửa/xoá) · Lead (xem/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
+- Email `@nko.vn` chỉ là tên đăng nhập (không cần hộp thư thật vì v1 không gửi email).
 
 ## 8. Kịch bản demo gợi ý
 
 1. Trang chủ → tìm nhanh trường → danh sách **Tìm trường** (lọc khu vực, bậc học, học phí, TOPIK; sắp xếp).
-2. Mở một trường → xem các tab, bấm **♡** (yêu thích) và **So sánh** → chọn thêm 1–2 trường → màn **So sánh**.
+2. Mở một trường → xem các tab, bấm **⭐** (yêu thích) và **So sánh** → chọn thêm 1–2 trường → màn **So sánh**.
 3. Gửi form **Nhận tư vấn** → vào CMS `/admin/leads` thấy lead mới; gửi lại cùng SĐT trong 7 ngày → lead được gộp ("2 yêu cầu").
 4. CMS → **Trường** → sửa nội dung → **Lưu & đăng** → mở lại trang trường trên website thấy cập nhật sau vài giây.
 5. Đăng nhập `admin@nko.vn` → menu chỉ hiện màn được cấp quyền. Dùng super_admin bỏ một quyền → admin tải lại trang là mất nút/màn đó.
@@ -133,4 +144,34 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Đăng ký xong không vào được | Supabase còn bật "Confirm email" (xem mục 4.1). |
 | Ảnh minh hoạ trang chủ không hiện | Lần chạy đầu cần Internet để tải ảnh nền (`scripts/fetch-images.mjs` chạy tự động trước `dev`/`build`). |
 
-Tài liệu từng màn hình: [`docs/screens/`](screens/README.md).
+---
+
+# Phần B — Cách sử dụng
+
+## 11. Website — dành cho người dùng
+1. **Đổi ngôn ngữ**: nút VI / KO / EN ở góc trên.
+2. **Nhận tư vấn**: điền form ở trang chủ (Họ tên, SĐT/Zalo, Loại hồ sơ, Bậc học) → NKO nhận được trong CMS mục Lead.
+3. **Gói dịch vụ**: menu "Gói dịch vụ" → chọn *Du học từ VN* hoặc *Lên chuyên ngành tại HQ* → bấm Đăng ký / Nhận báo giá ở gói muốn chọn.
+4. **Tìm trường**: menu "Trường & Ngành" → gõ tên trường hoặc dùng bộ lọc (Khu vực, Loại hình, Top tier, Bậc học, Ngành, Học phí/năm, TOPIK), chọn cách sắp xếp → bấm "Xem chi tiết" để xem đầy đủ thông tin trường và gửi yêu cầu tư vấn. Rê chuột vào học phí (₩) để xem số tiền quy đổi VND.
+5. **Yêu thích**: bấm ⭐ trên thẻ trường để lưu; xem lại ở biểu tượng ⭐ trên header. Đăng nhập để lưu trên mọi thiết bị.
+6. **So sánh**: tick "So sánh" trên 2–3 trường → bấm "So sánh ngay" ở khay dưới màn hình.
+7. **Giao diện Sáng/Tối**: nút cạnh nút đổi ngôn ngữ.
+8. **Tài khoản**: Đăng ký bằng email hoặc Google, chọn loại hồ sơ; trang Tài khoản để sửa họ tên, SĐT, loại hồ sơ.
+
+## 12. CMS — dành cho nhân viên NKO
+| Mục | Dùng để | Ai thấy |
+|---|---|---|
+| Dashboard | Xem lượt truy cập, khách truy cập, lượt tìm trường, lượt xem trường, lead và học viên mới (hôm nay / 7 ngày / 30 ngày), biểu đồ 30 ngày, Top 5 trường được tìm kiếm nhiều nhất | Có quyền Dashboard |
+| Trường | Thêm/sửa trường (gồm Top tier), chương trình đào tạo, học bổng, ảnh, nội dung 3 ngôn ngữ; bật "Nổi bật" để trường xuất hiện ở trang chủ và màn Tìm trường | Có quyền Trường |
+| Ngành, Khu vực | Danh mục dùng cho bộ lọc | Có quyền tương ứng |
+| Gói dịch vụ | Sửa tên gói, quyền lợi, thứ tự cho 2 tuyến | Có quyền Gói dịch vụ |
+| Lead | Xem yêu cầu tư vấn, đổi trạng thái (Mới → Đã liên hệ → Đã chốt / Đóng), ghi chú, xuất Excel | Có quyền Lead |
+| Học viên | Xem danh sách, khoá/mở tài khoản, xuất Excel | Có quyền Học viên |
+| Nhật ký thao tác | Xem ai đã thay đổi gì, khi nào | Có quyền Nhật ký |
+| Quản trị viên | Tạo/khoá admin, đặt mật khẩu tạm | Chỉ Super admin |
+| Phân quyền | Tick quyền Xem/Thêm/Sửa/Xoá/Xuất cho từng admin theo từng màn | Chỉ Super admin |
+
+**Lưu ý phân quyền:** admin không có quyền "Xem" của màn nào thì màn đó không hiện trong menu và không mở được. Thay đổi quyền có hiệu lực ở thao tác tiếp theo của admin đó (chậm nhất khoảng 30 giây).
+
+## 13. Hỗ trợ
+Liên hệ đội phát triển: (điền sau).

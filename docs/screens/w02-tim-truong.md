@@ -8,7 +8,7 @@
 - Ô tìm theo tên (VI/KO/EN).
 - Bộ lọc: khu vực, loại chương trình (tiếng/chuyên ngành), top tier, bậc học, ngành, mức học phí/năm, TOPIK.
 - Sắp xếp: Phù hợp nhất, Top tier, Học phí ↑↓, TOPIK ↑↓, Tên A–Z.
-- Lưới thẻ trường 12/trang; mỗi thẻ có ♡ yêu thích và nút So sánh.
+- Lưới thẻ trường 12/trang; mỗi thẻ có ⭐ yêu thích và nút So sánh.
 - Mobile: bộ lọc mở dạng ngăn kéo.
 
 ## Quy tắc

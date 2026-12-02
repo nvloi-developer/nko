@@ -2,7 +2,7 @@
 
 - **Đường dẫn:** `/truong-yeu-thich`
 - **Quyền:** Công khai (khách lưu trên trình duyệt, học viên lưu tài khoản)
-- **Mục đích:** Danh sách trường đã bấm ♡.
+- **Mục đích:** Danh sách trường đã bấm ⭐.
 
 ## Thành phần
 - Lưới thẻ trường đã thích; trạng thái trống có nút đi Tìm trường.

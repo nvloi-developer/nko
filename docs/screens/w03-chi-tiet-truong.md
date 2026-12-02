@@ -5,7 +5,7 @@
 - **Mục đích:** Toàn bộ thông tin một trường và form tư vấn gắn với trường.
 
 ## Thành phần
-- Hero: ảnh bìa, logo, top tier, loại trường, thành phố, tên Hàn, năm thành lập, website; nút Quay lại, ♡, So sánh.
+- Hero: ảnh bìa, logo, top tier, loại trường, thành phố, tên Hàn, năm thành lập, website; nút Quay lại, ⭐ yêu thích, So sánh.
 - Dải số liệu nhanh: học phí từ, TOPIK, số SV, SV quốc tế, KTX, kỳ nhập học.
 - Tab: Tổng quan · Chương trình · Tuyển sinh · Học bổng · KTX & chi phí · Ảnh · Vị trí · Trường tương tự (tab không có dữ liệu thì ẩn).
 - Cột phải: form tư vấn (nguồn `SCHOOL_DETAIL`); mobile: nút CTA dính đáy.
