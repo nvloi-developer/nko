@@ -1,0 +1,3120 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/admin/regions": {
+      "get": {
+        "operationId": "AdminRegionsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/regions"
+        ]
+      },
+      "post": {
+        "operationId": "AdminRegionsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/regions"
+        ]
+      }
+    },
+    "/api/v1/admin/regions/{id}": {
+      "get": {
+        "operationId": "AdminRegionsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/regions"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminRegionsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/regions"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminRegionsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/regions"
+        ]
+      }
+    },
+    "/api/v1/admin/majors": {
+      "get": {
+        "operationId": "AdminMajorsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/majors"
+        ]
+      },
+      "post": {
+        "operationId": "AdminMajorsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/majors"
+        ]
+      }
+    },
+    "/api/v1/admin/majors/{id}": {
+      "get": {
+        "operationId": "AdminMajorsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/majors"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminMajorsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/majors"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminMajorsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/majors"
+        ]
+      }
+    },
+    "/api/v1/public/schools/featured": {
+      "get": {
+        "operationId": "PublicSchoolsController_getFeatured_v1",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/public/schools/compare": {
+      "get": {
+        "operationId": "PublicSchoolsController_getCompare_v1",
+        "parameters": [
+          {
+            "name": "slugs",
+            "required": true,
+            "in": "query",
+            "description": "Comma-separated slugs (2–3)",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/public/schools/cards": {
+      "get": {
+        "operationId": "PublicSchoolsController_getCards_v1",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "in": "query",
+            "description": "Comma-separated school ids (max 100)",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/public/schools": {
+      "get": {
+        "operationId": "PublicSchoolsController_getSchools_v1",
+        "parameters": [
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "regionIds",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "programTypes",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "LANGUAGE",
+                  "MAJOR"
+                ]
+              }
+            }
+          },
+          {
+            "name": "topTiers",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TOP1",
+                  "TOP2",
+                  "TOP3"
+                ]
+              }
+            }
+          },
+          {
+            "name": "levels",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "LANGUAGE",
+                  "COLLEGE",
+                  "BACHELOR",
+                  "POSTGRADUATE"
+                ]
+              }
+            }
+          },
+          {
+            "name": "majorIds",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "tuitionRanges",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "UNDER_5M",
+                  "FROM_5M_TO_7M",
+                  "FROM_7M_TO_9M",
+                  "OVER_9M"
+                ]
+              }
+            }
+          },
+          {
+            "name": "topikLevels",
+            "required": false,
+            "in": "query",
+            "description": "Exact TOPIK level; 0 = no requirement",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "RELEVANCE",
+              "type": "string",
+              "enum": [
+                "RELEVANCE",
+                "TOP_TIER",
+                "TUITION_ASC",
+                "TUITION_DESC",
+                "TOPIK_ASC",
+                "TOPIK_DESC",
+                "NAME_ASC"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 12,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/public/schools/{slug}": {
+      "get": {
+        "operationId": "PublicSchoolsController_getDetail_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/public/school-filters": {
+      "get": {
+        "operationId": "PublicSchoolsController_getFilters_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/schools"
+        ]
+      }
+    },
+    "/api/v1/admin/schools": {
+      "get": {
+        "operationId": "AdminSchoolsController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "PUBLISHED",
+                "ARCHIVED"
+              ]
+            }
+          },
+          {
+            "name": "regionId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "topTier",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TOP1",
+                "TOP2",
+                "TOP3",
+                "NONE"
+              ]
+            }
+          },
+          {
+            "name": "isFeatured",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      },
+      "post": {
+        "operationId": "AdminSchoolsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSchoolRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      }
+    },
+    "/api/v1/admin/schools/{id}": {
+      "get": {
+        "operationId": "AdminSchoolsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminSchoolsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSchoolRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminSchoolsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      }
+    },
+    "/api/v1/admin/schools/{id}/featured": {
+      "patch": {
+        "operationId": "AdminSchoolsController_setFeatured_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFeaturedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/schools"
+        ]
+      }
+    },
+    "/api/v1/public/service-packages": {
+      "get": {
+        "operationId": "PublicServicePackagesController_list_v1",
+        "parameters": [
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/service-packages"
+        ]
+      }
+    },
+    "/api/v1/admin/service-packages": {
+      "get": {
+        "operationId": "AdminServicePackagesController_list_v1",
+        "parameters": [
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/service-packages"
+        ]
+      },
+      "post": {
+        "operationId": "AdminServicePackagesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveServicePackageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/service-packages"
+        ]
+      }
+    },
+    "/api/v1/admin/service-packages/{id}": {
+      "get": {
+        "operationId": "AdminServicePackagesController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/service-packages"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminServicePackagesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveServicePackageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/service-packages"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminServicePackagesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/service-packages"
+        ]
+      }
+    },
+    "/api/v1/public/leads": {
+      "post": {
+        "operationId": "PublicLeadsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitLeadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads": {
+      "get": {
+        "operationId": "AdminLeadsController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONTACTED",
+                "CONVERTED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HOME_HERO",
+                "SERVICE_PACKAGE",
+                "SCHOOL_DETAIL",
+                "SCHOOL_COMPARE"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (inclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (exclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/export": {
+      "get": {
+        "operationId": "AdminLeadsController_export_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONTACTED",
+                "CONVERTED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HOME_HERO",
+                "SERVICE_PACKAGE",
+                "SCHOOL_DETAIL",
+                "SCHOOL_COMPARE"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (inclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (exclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}": {
+      "get": {
+        "operationId": "AdminLeadsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}/status": {
+      "patch": {
+        "operationId": "AdminLeadsController_changeStatus_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeLeadStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}/note": {
+      "patch": {
+        "operationId": "AdminLeadsController_note_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadNoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/public/me": {
+      "get": {
+        "operationId": "MeController_get_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      },
+      "patch": {
+        "operationId": "MeController_update_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/onboarding": {
+      "post": {
+        "operationId": "MeController_onboarding_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/favorite-schools": {
+      "get": {
+        "operationId": "MeController_listFavorites_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/favorite-schools/ids": {
+      "get": {
+        "operationId": "MeController_favoriteIds_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/favorite-schools/merge": {
+      "post": {
+        "operationId": "MeController_merge_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeFavoritesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/favorite-schools/{schoolId}": {
+      "put": {
+        "operationId": "MeController_add_v1",
+        "parameters": [
+          {
+            "name": "schoolId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      },
+      "delete": {
+        "operationId": "MeController_remove_v1",
+        "parameters": [
+          {
+            "name": "schoolId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/admin/students": {
+      "get": {
+        "operationId": "AdminStudentsController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profileType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "isLocked",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/students"
+        ]
+      }
+    },
+    "/api/v1/admin/students/export": {
+      "get": {
+        "operationId": "AdminStudentsController_export_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profileType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "isLocked",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/students"
+        ]
+      }
+    },
+    "/api/v1/admin/students/{id}": {
+      "get": {
+        "operationId": "AdminStudentsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/students"
+        ]
+      }
+    },
+    "/api/v1/admin/students/{id}/lock": {
+      "patch": {
+        "operationId": "AdminStudentsController_lock_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/students"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/me": {
+      "get": {
+        "operationId": "AdminAuthController_me_v1",
+        "parameters": [
+          {
+            "name": "event",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/auth"
+        ]
+      }
+    },
+    "/api/v1/admin/permissions": {
+      "get": {
+        "operationId": "AdminAdminsController_catalog_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/admins": {
+      "get": {
+        "operationId": "AdminAdminsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAdminsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAdminRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}": {
+      "get": {
+        "operationId": "AdminAdminsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminAdminsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAdminRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/lock": {
+      "patch": {
+        "operationId": "AdminAdminsController_lock_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LockAdminRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/reset-password": {
+      "post": {
+        "operationId": "AdminAdminsController_reset_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/permissions": {
+      "get": {
+        "operationId": "AdminAdminsController_getPermissions_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      },
+      "put": {
+        "operationId": "AdminAdminsController_setPermissions_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPermissionsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/admins"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "AdminAuditLogsController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "actorId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resource",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CREATE",
+                "UPDATE",
+                "DELETE",
+                "RESTORE",
+                "STATUS_CHANGE",
+                "EXPORT",
+                "PERMISSION_CHANGE",
+                "LOGIN"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/audit-logs"
+        ]
+      }
+    },
+    "/api/v1/public/analytics/events": {
+      "post": {
+        "operationId": "PublicAnalyticsController_event_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackEventRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/analytics"
+        ]
+      }
+    },
+    "/api/v1/admin/dashboard/summary": {
+      "get": {
+        "operationId": "AdminDashboardController_summary_v1",
+        "parameters": [
+          {
+            "name": "range",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "today",
+                "7d",
+                "30d"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dashboard"
+        ]
+      }
+    },
+    "/api/v1/admin/dashboard/trend": {
+      "get": {
+        "operationId": "AdminDashboardController_trend_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dashboard"
+        ]
+      }
+    },
+    "/api/v1/admin/dashboard/top-searched-schools": {
+      "get": {
+        "operationId": "AdminDashboardController_top_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dashboard"
+        ]
+      }
+    },
+    "/api/v1/admin/uploads/signed-url": {
+      "post": {
+        "operationId": "AdminUploadsController_signedUrl_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignedUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/uploads"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_check_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "NKO API",
+    "description": "Website (/api/v1/public) and CMS (/api/v1/admin) API for nko.vn",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "NameTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale",
+          "name"
+        ]
+      },
+      "CatalogItemRequest": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Region code (UPPER_SNAKE) or major slug (kebab-case)"
+          },
+          "sortOrder": {
+            "type": "number",
+            "default": 0
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NameTranslationRequest"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "translations"
+        ]
+      },
+      "SchoolTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortDescription": {
+            "type": "object"
+          },
+          "overview": {
+            "type": "object"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "admissionRequirements": {
+            "type": "object"
+          },
+          "dormitoryInfo": {
+            "type": "object"
+          },
+          "seoTitle": {
+            "type": "object"
+          },
+          "seoDescription": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "locale",
+          "name",
+          "highlights"
+        ]
+      },
+      "ProgramTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "locale",
+          "name"
+        ]
+      },
+      "SchoolProgramRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "LANGUAGE",
+              "COLLEGE",
+              "BACHELOR",
+              "MASTER",
+              "DOCTOR"
+            ]
+          },
+          "majorId": {
+            "type": "object",
+            "nullable": true
+          },
+          "tuitionAmount": {
+            "type": "number"
+          },
+          "tuitionPeriod": {
+            "type": "string",
+            "enum": [
+              "PER_TERM",
+              "PER_SEMESTER",
+              "PER_YEAR"
+            ]
+          },
+          "topikMin": {
+            "type": "number"
+          },
+          "durationMonths": {
+            "type": "object"
+          },
+          "intakes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "MARCH",
+                "JUNE",
+                "SEPTEMBER",
+                "DECEMBER"
+              ]
+            }
+          },
+          "instructionLanguage": {
+            "type": "string",
+            "enum": [
+              "KOREAN",
+              "ENGLISH",
+              "KOREAN_ENGLISH"
+            ]
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProgramTranslationRequest"
+            }
+          }
+        },
+        "required": [
+          "level",
+          "tuitionAmount",
+          "tuitionPeriod",
+          "topikMin",
+          "intakes",
+          "instructionLanguage",
+          "isActive",
+          "sortOrder",
+          "translations"
+        ]
+      },
+      "ScholarshipTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "criteria": {
+            "type": "object"
+          },
+          "benefit": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "locale",
+          "name"
+        ]
+      },
+      "SchoolScholarshipRequest": {
+        "type": "object",
+        "properties": {
+          "discountPercent": {
+            "type": "object"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScholarshipTranslationRequest"
+            }
+          }
+        },
+        "required": [
+          "sortOrder",
+          "translations"
+        ]
+      },
+      "SchoolMediaRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "altText": {
+            "type": "object"
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "url",
+          "sortOrder"
+        ]
+      },
+      "SaveSchoolRequest": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "koreanName": {
+            "type": "string"
+          },
+          "regionId": {
+            "type": "string"
+          },
+          "city": {
+            "type": "object"
+          },
+          "address": {
+            "type": "object"
+          },
+          "googleMapsUrl": {
+            "type": "object"
+          },
+          "websiteUrl": {
+            "type": "object"
+          },
+          "ownership": {
+            "type": "string",
+            "enum": [
+              "NATIONAL",
+              "PUBLIC",
+              "PRIVATE"
+            ],
+            "nullable": true
+          },
+          "foundedYear": {
+            "type": "object"
+          },
+          "topTier": {
+            "type": "string",
+            "enum": [
+              "TOP1",
+              "TOP2",
+              "TOP3"
+            ],
+            "nullable": true
+          },
+          "totalStudents": {
+            "type": "object"
+          },
+          "internationalStudents": {
+            "type": "object"
+          },
+          "hasDormitory": {
+            "type": "boolean"
+          },
+          "dormitoryFeeMin": {
+            "type": "object"
+          },
+          "dormitoryFeeMax": {
+            "type": "object"
+          },
+          "applicationFee": {
+            "type": "object"
+          },
+          "logoUrl": {
+            "type": "object"
+          },
+          "coverUrl": {
+            "type": "object"
+          },
+          "isFeatured": {
+            "type": "boolean"
+          },
+          "featuredOrder": {
+            "type": "object"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "PUBLISHED",
+              "ARCHIVED"
+            ]
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchoolTranslationRequest"
+            }
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchoolProgramRequest"
+            }
+          },
+          "scholarships": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchoolScholarshipRequest"
+            }
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchoolMediaRequest"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "koreanName",
+          "regionId",
+          "hasDormitory",
+          "isFeatured",
+          "status",
+          "translations",
+          "programs",
+          "scholarships",
+          "media"
+        ]
+      },
+      "SetFeaturedRequest": {
+        "type": "object",
+        "properties": {
+          "isFeatured": {
+            "type": "boolean"
+          },
+          "featuredOrder": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "isFeatured"
+        ]
+      },
+      "PackageTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "object"
+          },
+          "badge": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "locale",
+          "name"
+        ]
+      },
+      "ItemTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale",
+          "content"
+        ]
+      },
+      "PackageItemRequest": {
+        "type": "object",
+        "properties": {
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemTranslationRequest"
+            }
+          }
+        },
+        "required": [
+          "translations"
+        ]
+      },
+      "SaveServicePackageRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "isHighlighted": {
+            "type": "boolean"
+          },
+          "isPublished": {
+            "type": "boolean"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackageTranslationRequest"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackageItemRequest"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "track",
+          "isHighlighted",
+          "isPublished",
+          "sortOrder",
+          "translations",
+          "items"
+        ]
+      },
+      "SubmitLeadRequest": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "studyLevel": {
+            "type": "string",
+            "enum": [
+              "LANGUAGE",
+              "COLLEGE",
+              "BACHELOR",
+              "MASTER",
+              "DOCTOR"
+            ]
+          },
+          "visaType": {
+            "type": "string",
+            "enum": [
+              "D4",
+              "D2"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "HOME_HERO",
+              "SERVICE_PACKAGE",
+              "SCHOOL_DETAIL",
+              "SCHOOL_COMPARE"
+            ]
+          },
+          "servicePackageId": {
+            "type": "string"
+          },
+          "schoolIds": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "consent": {
+            "type": "boolean",
+            "description": "Privacy-policy consent (Decree 13/2023) — required every time"
+          }
+        },
+        "required": [
+          "fullName",
+          "phone",
+          "track",
+          "studyLevel",
+          "source",
+          "consent"
+        ]
+      },
+      "ChangeLeadStatusRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "CONTACTED",
+              "CONVERTED",
+              "CLOSED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "LeadNoteRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateMeRequest": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "object",
+            "nullable": true
+          },
+          "profileType": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "preferredLocale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          }
+        }
+      },
+      "OnboardingRequest": {
+        "type": "object",
+        "properties": {
+          "profileType": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "fullName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "profileType"
+        ]
+      },
+      "MergeFavoritesRequest": {
+        "type": "object",
+        "properties": {
+          "schoolIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schoolIds"
+        ]
+      },
+      "LockRequest": {
+        "type": "object",
+        "properties": {
+          "isLocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isLocked"
+        ]
+      },
+      "CreateAdminRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "object"
+          },
+          "password": {
+            "type": "string",
+            "description": "Temporary password"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "super_admin"
+            ]
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "email",
+          "fullName",
+          "password",
+          "role",
+          "permissions"
+        ]
+      },
+      "UpdateAdminRequest": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "object"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "super_admin"
+            ]
+          },
+          "isLocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fullName",
+          "role",
+          "isLocked"
+        ]
+      },
+      "LockAdminRequest": {
+        "type": "object",
+        "properties": {
+          "isLocked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isLocked"
+        ]
+      },
+      "ResetPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ]
+      },
+      "SetPermissionsRequest": {
+        "type": "object",
+        "properties": {
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "TrackEventRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "PAGE_VIEW",
+              "SCHOOL_SEARCH",
+              "SCHOOL_SEARCH_CLICK",
+              "SCHOOL_VIEW"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "schoolId": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "referrer": {
+            "type": "string"
+          },
+          "visitorId": {
+            "type": "string",
+            "description": "Fallback when the cookie is not forwarded"
+          },
+          "sessionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "path",
+          "locale"
+        ]
+      },
+      "SignedUploadRequest": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "image/svg+xml"
+            ]
+          },
+          "size": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType",
+          "size"
+        ]
+      }
+    }
+  }
+}

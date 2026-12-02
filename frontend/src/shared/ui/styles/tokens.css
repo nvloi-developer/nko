@@ -1,0 +1,33 @@
+/* Design tokens — mockup v1.3.0 "Đêm Seoul" (nko-ui-design-system §1). The ONLY place hex colours are declared.
+   Light = :root, Dark = .dark (next-themes toggles the class on <html>). CMS (/admin) is always light (.cms-light). */
+:root {
+  --char: #14130F; --char2: #1E1C17; --olive: #47443C;
+  --navy: #14130F; --navy2: #24221C; --navy3: #33302A; --navy-deep: #0E0D0A; /* legacy aliases used by ported rules */
+  --brand: #B08D57; --brand-hover: #C29F68; --brand-2: #C9AA74; --brand-ink: #7F602E;
+  --brand-soft: #EFE5D0; --brand-tint: #E0CDA8; --on-brand: #14130F;
+  --sky: #B08D57; --leaf: #B08D57; --leaf-ink: #5E6B2E; --leaf-soft: #E9E8D2;
+  --bg: #F3EEE3; --surface: #FAF7F0; --surface2: #ECE5D6; --surface3: #E3DAC7;
+  --ink: #2A2620; --muted: #6B6457; --line: #D9CFBC; --heading: #1C1A15;
+  --ok: #5E7A2E; --ok-soft: #E7EAD3; --ok-ink: #4C6324;
+  --warn: #9A6A1E; --warn-soft: #F3E6CC;
+  --danger: #A53A1E; --danger-soft: #F4E0D6;
+  --info: #7F602E; --info-soft: #EFE5D0;
+  --paper: #F3EEE3; --paper-ink: #DCD3C2; --on-dark: #E9E1D0; --on-dark-muted: #BDB3A0; --char-line: #2C2A24;
+  --star: #E8A317; --star-fill: #F5B82E;
+  --shadow: 0 30px 60px -30px rgba(20, 19, 15, .5); --shadow-s: none;
+  --r: 0px; --maxw: 1280px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --dur-fast: 180ms; --dur-base: 240ms; --dur-slow: 350ms;
+  --font-kr-serif-stack: var(--font-serif-kr), "Noto Serif KR", serif;
+  --fd: var(--font-serif), var(--font-serif-kr), Georgia, serif;
+  --fb: var(--font-sans), var(--font-sans-kr), system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+.dark {
+  --brand: #B08D57; --brand-hover: #C29F68; --on-brand: #14130F; --info: #CFB07A;
+  --bg: #14130F; --surface: #1E1C17; --surface2: #191814; --surface3: #2A2721;
+  --ink: #E6DFD0; --muted: #A79E8C; --line: #36322B; --heading: #F3EEE3;
+  --brand-ink: #CFB07A; --brand-soft: #2B2419; --brand-tint: #4A3C26;
+  --ok-soft: #232A17; --ok-ink: #B8C98A; --warn-soft: #33260F; --danger-soft: #3A1E15; --info-soft: #2B2419; --leaf-soft: #232A17;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}

@@ -1,0 +1,3709 @@
+{
+ "regions": [
+  {
+   "code": "SEOUL",
+   "n": {
+    "vi": "Seoul",
+    "ko": "서울",
+    "en": "Seoul"
+   }
+  },
+  {
+   "code": "GYEONGGI",
+   "n": {
+    "vi": "Gyeonggi",
+    "ko": "경기",
+    "en": "Gyeonggi"
+   }
+  },
+  {
+   "code": "DAEGU",
+   "n": {
+    "vi": "Daegu",
+    "ko": "대구",
+    "en": "Daegu"
+   }
+  },
+  {
+   "code": "BUSAN",
+   "n": {
+    "vi": "Busan",
+    "ko": "부산",
+    "en": "Busan"
+   }
+  },
+  {
+   "code": "OTHER",
+   "n": {
+    "vi": "Tỉnh khác",
+    "ko": "기타 지역",
+    "en": "Other provinces"
+   }
+  }
+ ],
+ "majors": [
+  {
+   "code": "CS",
+   "n": {
+    "vi": "Khoa học máy tính",
+    "ko": "컴퓨터공학",
+    "en": "Computer Science"
+   }
+  },
+  {
+   "code": "BIZ",
+   "n": {
+    "vi": "Quản trị kinh doanh",
+    "ko": "경영학",
+    "en": "Business Administration"
+   }
+  },
+  {
+   "code": "KOR",
+   "n": {
+    "vi": "Ngôn ngữ & Văn hoá Hàn",
+    "ko": "한국어문화",
+    "en": "Korean Language & Culture"
+   }
+  },
+  {
+   "code": "MEDIA",
+   "n": {
+    "vi": "Truyền thông",
+    "ko": "미디어커뮤니케이션",
+    "en": "Media & Communication"
+   }
+  },
+  {
+   "code": "MECH",
+   "n": {
+    "vi": "Kỹ thuật cơ khí",
+    "ko": "기계공학",
+    "en": "Mechanical Engineering"
+   }
+  },
+  {
+   "code": "HOSP",
+   "n": {
+    "vi": "Du lịch – Khách sạn",
+    "ko": "호텔관광",
+    "en": "Hospitality & Tourism"
+   }
+  },
+  {
+   "code": "DESIGN",
+   "n": {
+    "vi": "Thiết kế",
+    "ko": "디자인",
+    "en": "Design"
+   }
+  },
+  {
+   "code": "ECON",
+   "n": {
+    "vi": "Kinh tế",
+    "ko": "경제학",
+    "en": "Economics"
+   }
+  },
+  {
+   "code": "NURS",
+   "n": {
+    "vi": "Điều dưỡng",
+    "ko": "간호학",
+    "en": "Nursing"
+   }
+  },
+  {
+   "code": "BEAUTY",
+   "n": {
+    "vi": "Làm đẹp",
+    "ko": "뷰티",
+    "en": "Beauty Care"
+   }
+  },
+  {
+   "code": "AUTO",
+   "n": {
+    "vi": "Công nghệ ô tô",
+    "ko": "자동차공학",
+    "en": "Automotive Technology"
+   }
+  },
+  {
+   "code": "INTL",
+   "n": {
+    "vi": "Quan hệ quốc tế",
+    "ko": "국제학",
+    "en": "International Studies"
+   }
+  }
+ ],
+ "packages": {
+  "STUDY_FROM_VN": [
+   {
+    "code": "VN_BASIC",
+    "hl": false,
+    "n": {
+     "vi": "Gói hồ sơ cơ bản",
+     "ko": "기본 서류 패키지",
+     "en": "Basic Profile Package"
+    },
+    "items": [
+     {
+      "vi": "Tư vấn và đánh giá hồ sơ",
+      "ko": "상담 및 서류 평가",
+      "en": "Consultation & profile assessment"
+     },
+     {
+      "vi": "Gợi ý trường phù hợp",
+      "ko": "적합한 학교 추천",
+      "en": "Suitable school recommendations"
+     },
+     {
+      "vi": "Check-list & mẫu giấy tờ",
+      "ko": "체크리스트 및 서류 양식",
+      "en": "Document checklist & templates"
+     },
+     {
+      "vi": "Dịch, công chứng tư pháp",
+      "ko": "번역 및 공증",
+      "en": "Translation & notarization"
+     },
+     {
+      "vi": "Hợp pháp hóa lãnh sự",
+      "ko": "영사 인증",
+      "en": "Consular legalization"
+     },
+     {
+      "vi": "Chứng minh tài chính",
+      "ko": "재정 증명",
+      "en": "Proof of finances"
+     }
+    ]
+   },
+   {
+    "code": "VN_FULL",
+    "hl": true,
+    "n": {
+     "vi": "Trọn gói A–Z",
+     "ko": "A–Z 올인원 패키지",
+     "en": "All-in-one A–Z"
+    },
+    "items": [
+     {
+      "vi": "Tất cả quyền lợi gói cơ bản",
+      "ko": "기본 패키지 모든 혜택",
+      "en": "Everything in Basic"
+     },
+     {
+      "vi": "Xử lý hồ sơ và nộp trường",
+      "ko": "서류 처리 및 학교 지원",
+      "en": "Application processing & submission"
+     },
+     {
+      "vi": "Luyện phỏng vấn với người Hàn",
+      "ko": "한국인과 면접 연습",
+      "en": "Interview practice with native Koreans"
+     },
+     {
+      "vi": "Hồ sơ xin visa trọn gói",
+      "ko": "비자 서류 일괄 지원",
+      "en": "Full visa application package"
+     },
+     {
+      "vi": "Đón sân bay & tìm nhà ở",
+      "ko": "공항 픽업 및 숙소 지원",
+      "en": "Airport pickup & housing"
+     },
+     {
+      "vi": "Miễn phí hồ sơ lên chuyên ngành",
+      "ko": "학위과정 진학 서류 무료",
+      "en": "Free degree-transfer application"
+     }
+    ]
+   },
+   {
+    "code": "VN_HARD_CASE",
+    "hl": false,
+    "n": {
+     "vi": "Xử lý hồ sơ khó",
+     "ko": "어려운 서류 처리",
+     "en": "Complex Case Handling"
+    },
+    "items": [
+     {
+      "vi": "Tất cả quyền lợi trọn gói",
+      "ko": "올인원 패키지 모든 혜택",
+      "en": "Everything in All-in-one"
+     },
+     {
+      "vi": "Chiến lược săn học bổng",
+      "ko": "장학금 전략",
+      "en": "Scholarship strategy"
+     },
+     {
+      "vi": "Cố vấn 1-1 với chuyên gia",
+      "ko": "전문가 1:1 멘토링",
+      "en": "1-on-1 expert mentoring"
+     },
+     {
+      "vi": "Hỗ trợ hậu du học trọn đời",
+      "ko": "평생 사후 지원",
+      "en": "Lifetime post-study support"
+     }
+    ]
+   }
+  ],
+  "MAJOR_IN_KR": [
+   {
+    "code": "KR_BASIC",
+    "hl": false,
+    "n": {
+     "vi": "Gói hồ sơ cơ bản",
+     "ko": "기본 서류 패키지",
+     "en": "Basic Profile Package"
+    },
+    "items": [
+     {
+      "vi": "Tư vấn chọn trường (miễn phí)",
+      "ko": "학교 선택 상담 (무료)",
+      "en": "School selection advice (free)"
+     },
+     {
+      "vi": "Dịch thuật, công chứng, xin tem Bộ ngoại giao",
+      "ko": "번역·공증·외교부 인증",
+      "en": "Translation, notarization, MOFA stamp"
+     },
+     {
+      "vi": "Xin dấu lãnh sự ĐSQ (tem đỏ/tem tím)",
+      "ko": "대사관 영사 확인 (빨간/보라 도장)",
+      "en": "Embassy consular stamp (red/purple)"
+     }
+    ]
+   },
+   {
+    "code": "KR_FULL",
+    "hl": true,
+    "n": {
+     "vi": "Trọn gói A–Z",
+     "ko": "A–Z 올인원 패키지",
+     "en": "All-in-one A–Z"
+    },
+    "items": [
+     {
+      "vi": "Tất cả quyền lợi gói cơ bản",
+      "ko": "기본 패키지 모든 혜택",
+      "en": "Everything in Basic"
+     },
+     {
+      "vi": "Nộp hồ sơ trường",
+      "ko": "학교 서류 제출",
+      "en": "School application submission"
+     },
+     {
+      "vi": "Luyện phỏng vấn/thi đầu vào",
+      "ko": "면접·입학시험 대비",
+      "en": "Interview / entrance exam prep"
+     },
+     {
+      "vi": "Hướng dẫn chứng minh tài chính",
+      "ko": "재정 증명 안내",
+      "en": "Proof-of-finance guidance"
+     },
+     {
+      "vi": "Hướng dẫn đổi visa",
+      "ko": "비자 변경 안내",
+      "en": "Visa change guidance"
+     }
+    ]
+   },
+   {
+    "code": "KR_PREMIUM",
+    "hl": false,
+    "n": {
+     "vi": "Cao cấp",
+     "ko": "프리미엄",
+     "en": "Premium"
+    },
+    "items": [
+     {
+      "vi": "Tất cả quyền lợi trọn gói",
+      "ko": "올인원 패키지 모든 혜택",
+      "en": "Everything in All-in-one"
+     },
+     {
+      "vi": "Tư vấn săn học bổng",
+      "ko": "장학금 상담",
+      "en": "Scholarship advice"
+     },
+     {
+      "vi": "Cố vấn 1-1 với chuyên gia",
+      "ko": "전문가 1:1 멘토링",
+      "en": "1-on-1 expert mentoring"
+     },
+     {
+      "vi": "Hỗ trợ hậu du học trọn đời",
+      "ko": "평생 사후 지원",
+      "en": "Lifetime post-study support"
+     }
+    ]
+   }
+  ]
+ },
+ "schools": [
+  {
+   "slug": "yonsei",
+   "abbr": "YS",
+   "ko": "연세대학교",
+   "n": {
+    "vi": "Đại học Yonsei",
+    "ko": "연세대학교",
+    "en": "Yonsei University"
+   },
+   "region": "SEOUL",
+   "city": "Seodaemun-gu, Seoul",
+   "addr": "50 Yonsei-ro, Seodaemun-gu, Seoul",
+   "tier": "TOP1",
+   "own": "PRIVATE",
+   "founded": 1885,
+   "students": 38000,
+   "intl": 5200,
+   "dorm": true,
+   "dormFee": [
+    1800000,
+    2900000
+   ],
+   "appFee": 150000,
+   "featured": 1,
+   "c": [
+    "#1B3C8C",
+    "#4C74D9"
+   ],
+   "str": [
+    "RES",
+    "CITY",
+    "INTL"
+   ],
+   "web": "yonsei.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1850000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BIZ",
+     "fee": 4900000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "CS",
+     "fee": 5600000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "INTL",
+     "fee": 4900000,
+     "period": "PER_SEMESTER",
+     "topik": 0,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "ENGLISH"
+    },
+    {
+     "level": "MASTER",
+     "major": "BIZ",
+     "fee": 6200000,
+     "period": "PER_SEMESTER",
+     "topik": 5,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "DOCTOR",
+     "major": "CS",
+     "fee": 6900000,
+     "period": "PER_SEMESTER",
+     "topik": 5,
+     "months": 36,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     30
+    ],
+    [
+     "GPA",
+     50
+    ],
+    [
+     "NEW",
+     30
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Yonsei",
+     "overview": "Đại học Yonsei (연세대학교) là trường tư thục thành lập năm 1885, toạ lạc tại Seodaemun-gu, Seoul. Trường có khoảng 38.000 sinh viên, trong đó 5.200 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Yonsei vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Nghiên cứu hàng đầu",
+      "Ngay trung tâm Seoul",
+      "Đông SV quốc tế"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Seoul.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "연세대학교",
+     "overview": "연세대학교는 1885년에 설립된 사립 대학으로 Seodaemun-gu, Seoul에 위치해 있습니다. 재학생 약 38,000명, 80여 개국 출신 유학생 5,200명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "연구 중심",
+      "서울 도심",
+      "유학생 다수"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Yonsei University",
+     "overview": "Yonsei University (연세대학교) is a private university founded in 1885, located in Seodaemun-gu, Seoul. It has around 38,000 students, including 5,200 international students from over 80 countries.\n\nVietnamese students choose Yonsei University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Research-led",
+      "Central Seoul",
+      "Large international community"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "korea-university",
+   "abbr": "KU",
+   "ko": "고려대학교",
+   "n": {
+    "vi": "Đại học Korea",
+    "ko": "고려대학교",
+    "en": "Korea University"
+   },
+   "region": "SEOUL",
+   "city": "Seongbuk-gu, Seoul",
+   "addr": "145 Anam-ro, Seongbuk-gu, Seoul",
+   "tier": "TOP1",
+   "own": "PRIVATE",
+   "founded": 1905,
+   "students": 37000,
+   "intl": 4800,
+   "dorm": true,
+   "dormFee": [
+    1700000,
+    2800000
+   ],
+   "appFee": 150000,
+   "featured": 0,
+   "c": [
+    "#7A1426",
+    "#B8324A"
+   ],
+   "str": [
+    "RES",
+    "BIZ",
+    "JOB"
+   ],
+   "web": "korea.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1800000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BIZ",
+     "fee": 5000000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "ECON",
+     "fee": 4700000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "INTL",
+     "fee": 5900000,
+     "period": "PER_SEMESTER",
+     "topik": 0,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "ENGLISH"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     30
+    ],
+    [
+     "GPA",
+     40
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Korea",
+     "overview": "Đại học Korea (고려대학교) là trường tư thục thành lập năm 1905, toạ lạc tại Seongbuk-gu, Seoul. Trường có khoảng 37.000 sinh viên, trong đó 4.800 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Korea vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Nghiên cứu hàng đầu",
+      "Mạnh Kinh doanh",
+      "Tỉ lệ việc làm cao"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Seoul.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "고려대학교",
+     "overview": "고려대학교는 1905년에 설립된 사립 대학으로 Seongbuk-gu, Seoul에 위치해 있습니다. 재학생 약 37,000명, 80여 개국 출신 유학생 4,800명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "연구 중심",
+      "경영 강세",
+      "높은 취업률"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Korea University",
+     "overview": "Korea University (고려대학교) is a private university founded in 1905, located in Seongbuk-gu, Seoul. It has around 37,000 students, including 4,800 international students from over 80 countries.\n\nVietnamese students choose Korea University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Research-led",
+      "Strong in Business",
+      "High employment rate"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "hanyang",
+   "abbr": "HY",
+   "ko": "한양대학교",
+   "n": {
+    "vi": "Đại học Hanyang",
+    "ko": "한양대학교",
+    "en": "Hanyang University"
+   },
+   "region": "SEOUL",
+   "city": "Seongdong-gu, Seoul",
+   "addr": "222 Wangsimni-ro, Seongdong-gu, Seoul",
+   "tier": "TOP1",
+   "own": "PRIVATE",
+   "founded": 1939,
+   "students": 33000,
+   "intl": 4100,
+   "dorm": true,
+   "dormFee": [
+    1500000,
+    2600000
+   ],
+   "appFee": 130000,
+   "featured": 2,
+   "c": [
+    "#0D4A8F",
+    "#2E8BD8"
+   ],
+   "str": [
+    "ENG",
+    "JOB",
+    "CITY"
+   ],
+   "web": "hanyang.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1750000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MECH",
+     "fee": 5300000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "CS",
+     "fee": 5300000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MEDIA",
+     "fee": 4600000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "MECH",
+     "fee": 6000000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     40
+    ],
+    [
+     "GPA",
+     50
+    ],
+    [
+     "NEW",
+     20
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Hanyang",
+     "overview": "Đại học Hanyang (한양대학교) là trường tư thục thành lập năm 1939, toạ lạc tại Seongdong-gu, Seoul. Trường có khoảng 33.000 sinh viên, trong đó 4.100 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Hanyang vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Mạnh Kỹ thuật",
+      "Tỉ lệ việc làm cao",
+      "Ngay trung tâm Seoul"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Seoul.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "한양대학교",
+     "overview": "한양대학교는 1939년에 설립된 사립 대학으로 Seongdong-gu, Seoul에 위치해 있습니다. 재학생 약 33,000명, 80여 개국 출신 유학생 4,100명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "공학 강세",
+      "높은 취업률",
+      "서울 도심"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Hanyang University",
+     "overview": "Hanyang University (한양대학교) is a private university founded in 1939, located in Seongdong-gu, Seoul. It has around 33,000 students, including 4,100 international students from over 80 countries.\n\nVietnamese students choose Hanyang University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Strong in Engineering",
+      "High employment rate",
+      "Central Seoul"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 20,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kyung-hee",
+   "abbr": "KH",
+   "ko": "경희대학교",
+   "n": {
+    "vi": "Đại học Kyung Hee",
+    "ko": "경희대학교",
+    "en": "Kyung Hee University"
+   },
+   "region": "SEOUL",
+   "city": "Dongdaemun-gu, Seoul",
+   "addr": "26 Kyungheedae-ro, Dongdaemun-gu, Seoul",
+   "tier": "TOP2",
+   "own": "PRIVATE",
+   "founded": 1949,
+   "students": 34000,
+   "intl": 4500,
+   "dorm": true,
+   "dormFee": [
+    1400000,
+    2400000
+   ],
+   "appFee": 120000,
+   "featured": 3,
+   "c": [
+    "#5B1F3A",
+    "#A0466F"
+   ],
+   "str": [
+    "HOSP",
+    "CULT",
+    "INTL"
+   ],
+   "web": "khu.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1700000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "HOSP",
+     "fee": 4400000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "KOR",
+     "fee": 4100000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "DESIGN",
+     "fee": 5200000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "HOSP",
+     "fee": 5400000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     30
+    ],
+    [
+     "NEW",
+     30
+    ],
+    [
+     "LANG",
+     10
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Kyung Hee",
+     "overview": "Đại học Kyung Hee (경희대학교) là trường tư thục thành lập năm 1949, toạ lạc tại Dongdaemun-gu, Seoul. Trường có khoảng 34.000 sinh viên, trong đó 4.500 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Kyung Hee vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Mạnh Du lịch – Khách sạn",
+      "Văn hoá – nghệ thuật",
+      "Đông SV quốc tế"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Seoul.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "경희대학교",
+     "overview": "경희대학교는 1949년에 설립된 사립 대학으로 Dongdaemun-gu, Seoul에 위치해 있습니다. 재학생 약 34,000명, 80여 개국 출신 유학생 4,500명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "호텔관광 강세",
+      "문화·예술",
+      "유학생 다수"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Kyung Hee University",
+     "overview": "Kyung Hee University (경희대학교) is a private university founded in 1949, located in Dongdaemun-gu, Seoul. It has around 34,000 students, including 4,500 international students from over 80 countries.\n\nVietnamese students choose Kyung Hee University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Strong in Hospitality",
+      "Culture & arts",
+      "Large international community"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    },
+    {
+     "key": "LANG",
+     "pct": 10,
+     "n": {
+      "vi": "Học bổng chuyên cần hệ tiếng",
+      "ko": "어학연수 출석 장학금",
+      "en": "Language Attendance Award"
+     },
+     "c": {
+      "vi": "Chuyên cần ≥ 95% và điểm ≥ 85",
+      "ko": "출석률 95%·성적 85점 이상",
+      "en": "Attendance ≥ 95% and score ≥ 85"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sejong",
+   "abbr": "SJ",
+   "ko": "세종대학교",
+   "n": {
+    "vi": "Đại học Sejong",
+    "ko": "세종대학교",
+    "en": "Sejong University"
+   },
+   "region": "SEOUL",
+   "city": "Gwangjin-gu, Seoul",
+   "addr": "209 Neungdong-ro, Gwangjin-gu, Seoul",
+   "tier": "TOP2",
+   "own": "PRIVATE",
+   "founded": 1940,
+   "students": 16000,
+   "intl": 2300,
+   "dorm": true,
+   "dormFee": [
+    1300000,
+    2100000
+   ],
+   "appFee": 100000,
+   "featured": 0,
+   "c": [
+    "#7E1E2E",
+    "#C9474F"
+   ],
+   "str": [
+    "HOSP",
+    "CULT",
+    "SCHOL"
+   ],
+   "web": "sejong.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1600000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "HOSP",
+     "fee": 4200000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "DESIGN",
+     "fee": 4900000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "BIZ",
+     "fee": 5100000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     40
+    ],
+    [
+     "GPA",
+     30
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Sejong",
+     "overview": "Đại học Sejong (세종대학교) là trường tư thục thành lập năm 1940, toạ lạc tại Gwangjin-gu, Seoul. Trường có khoảng 16.000 sinh viên, trong đó 2.300 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Sejong vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Mạnh Du lịch – Khách sạn",
+      "Văn hoá – nghệ thuật",
+      "Nhiều học bổng"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Seoul.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "세종대학교",
+     "overview": "세종대학교는 1940년에 설립된 사립 대학으로 Gwangjin-gu, Seoul에 위치해 있습니다. 재학생 약 16,000명, 80여 개국 출신 유학생 2,300명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "호텔관광 강세",
+      "문화·예술",
+      "장학금 다양"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Sejong University",
+     "overview": "Sejong University (세종대학교) is a private university founded in 1940, located in Gwangjin-gu, Seoul. It has around 16,000 students, including 2,300 international students from over 80 countries.\n\nVietnamese students choose Sejong University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Strong in Hospitality",
+      "Culture & arts",
+      "Many scholarships"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ajou",
+   "abbr": "AJ",
+   "ko": "아주대학교",
+   "n": {
+    "vi": "Đại học Ajou",
+    "ko": "아주대학교",
+    "en": "Ajou University"
+   },
+   "region": "GYEONGGI",
+   "city": "Suwon, Gyeonggi",
+   "addr": "206 Worldcup-ro, Yeongtong-gu, Suwon",
+   "tier": "TOP2",
+   "own": "PRIVATE",
+   "founded": 1973,
+   "students": 15000,
+   "intl": 1600,
+   "dorm": true,
+   "dormFee": [
+    1200000,
+    1900000
+   ],
+   "appFee": 100000,
+   "featured": 4,
+   "c": [
+    "#0B4F6C",
+    "#1E8BB5"
+   ],
+   "str": [
+    "ENG",
+    "MED",
+    "DORM"
+   ],
+   "web": "ajou.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1550000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "CS",
+     "fee": 4800000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MECH",
+     "fee": 4800000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "NURS",
+     "fee": 4600000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "CS",
+     "fee": 5500000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     30
+    ],
+    [
+     "NEW",
+     50
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Ajou",
+     "overview": "Đại học Ajou (아주대학교) là trường tư thục thành lập năm 1973, toạ lạc tại Suwon, Gyeonggi. Trường có khoảng 15.000 sinh viên, trong đó 1.600 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Ajou vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Mạnh Kỹ thuật",
+      "Mạnh Y – Điều dưỡng",
+      "KTX rộng, giá tốt"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Gyeonggi.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "아주대학교",
+     "overview": "아주대학교는 1973년에 설립된 사립 대학으로 Suwon, Gyeonggi에 위치해 있습니다. 재학생 약 15,000명, 80여 개국 출신 유학생 1,600명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "공학 강세",
+      "의학·간호 강세",
+      "넓은 기숙사"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Ajou University",
+     "overview": "Ajou University (아주대학교) is a private university founded in 1973, located in Suwon, Gyeonggi. It has around 15,000 students, including 1,600 international students from over 80 countries.\n\nVietnamese students choose Ajou University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Strong in Engineering",
+      "Strong in Health",
+      "Spacious dorms"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gachon",
+   "abbr": "GC",
+   "ko": "가천대학교",
+   "n": {
+    "vi": "Đại học Gachon",
+    "ko": "가천대학교",
+    "en": "Gachon University"
+   },
+   "region": "GYEONGGI",
+   "city": "Seongnam, Gyeonggi",
+   "addr": "1342 Seongnam-daero, Sujeong-gu, Seongnam",
+   "tier": "TOP3",
+   "own": "PRIVATE",
+   "founded": 1939,
+   "students": 24000,
+   "intl": 2100,
+   "dorm": true,
+   "dormFee": [
+    1100000,
+    1800000
+   ],
+   "appFee": 80000,
+   "featured": 0,
+   "c": [
+    "#123C69",
+    "#3A6EA5"
+   ],
+   "str": [
+    "MED",
+    "COST",
+    "VISA"
+   ],
+   "web": "gachon.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1450000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "NURS",
+     "fee": 4300000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BIZ",
+     "fee": 3800000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BEAUTY",
+     "fee": 4000000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     30
+    ],
+    [
+     "GPA",
+     30
+    ],
+    [
+     "NEW",
+     30
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Gachon",
+     "overview": "Đại học Gachon (가천대학교) là trường tư thục thành lập năm 1939, toạ lạc tại Seongnam, Gyeonggi. Trường có khoảng 24.000 sinh viên, trong đó 2.100 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Gachon vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Mạnh Y – Điều dưỡng",
+      "Học phí hợp lý",
+      "Trường chứng nhận visa"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Gyeonggi.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "가천대학교",
+     "overview": "가천대학교는 1939년에 설립된 사립 대학으로 Seongnam, Gyeonggi에 위치해 있습니다. 재학생 약 24,000명, 80여 개국 출신 유학생 2,100명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "의학·간호 강세",
+      "합리적 학비",
+      "비자 인증 대학"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Gachon University",
+     "overview": "Gachon University (가천대학교) is a private university founded in 1939, located in Seongnam, Gyeonggi. It has around 24,000 students, including 2,100 international students from over 80 countries.\n\nVietnamese students choose Gachon University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Strong in Health",
+      "Affordable tuition",
+      "Visa-certified school"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kyungpook-national",
+   "abbr": "KNU",
+   "ko": "경북대학교",
+   "n": {
+    "vi": "Đại học Quốc gia Kyungpook",
+    "ko": "경북대학교",
+    "en": "Kyungpook National University"
+   },
+   "region": "DAEGU",
+   "city": "Buk-gu, Daegu",
+   "addr": "80 Daehak-ro, Buk-gu, Daegu",
+   "tier": "TOP2",
+   "own": "NATIONAL",
+   "founded": 1946,
+   "students": 31000,
+   "intl": 2600,
+   "dorm": true,
+   "dormFee": [
+    900000,
+    1500000
+   ],
+   "appFee": 60000,
+   "featured": 0,
+   "c": [
+    "#1F4E2C",
+    "#3E8E56"
+   ],
+   "str": [
+    "RES",
+    "COST",
+    "ENG"
+   ],
+   "web": "knu.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1300000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MECH",
+     "fee": 2400000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "ECON",
+     "fee": 2100000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "MECH",
+     "fee": 2800000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "DOCTOR",
+     "major": "ECON",
+     "fee": 3000000,
+     "period": "PER_SEMESTER",
+     "topik": 4,
+     "months": 36,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     50
+    ],
+    [
+     "GPA",
+     50
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Quốc gia Kyungpook",
+     "overview": "Đại học Quốc gia Kyungpook (경북대학교) là trường quốc lập thành lập năm 1946, toạ lạc tại Buk-gu, Daegu. Trường có khoảng 31.000 sinh viên, trong đó 2.600 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Quốc gia Kyungpook vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Nghiên cứu hàng đầu",
+      "Học phí hợp lý",
+      "Mạnh Kỹ thuật"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Daegu.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "경북대학교",
+     "overview": "경북대학교는 1946년에 설립된 국립 대학으로 Buk-gu, Daegu에 위치해 있습니다. 재학생 약 31,000명, 80여 개국 출신 유학생 2,600명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "연구 중심",
+      "합리적 학비",
+      "공학 강세"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Kyungpook National University",
+     "overview": "Kyungpook National University (경북대학교) is a national university founded in 1946, located in Buk-gu, Daegu. It has around 31,000 students, including 2,600 international students from over 80 countries.\n\nVietnamese students choose Kyungpook National University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Research-led",
+      "Affordable tuition",
+      "Strong in Engineering"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "keimyung",
+   "abbr": "KMU",
+   "ko": "계명대학교",
+   "n": {
+    "vi": "Đại học Keimyung",
+    "ko": "계명대학교",
+    "en": "Keimyung University"
+   },
+   "region": "DAEGU",
+   "city": "Dalseo-gu, Daegu",
+   "addr": "1095 Dalgubeol-daero, Dalseo-gu, Daegu",
+   "tier": "TOP3",
+   "own": "PRIVATE",
+   "founded": 1954,
+   "students": 23000,
+   "intl": 1900,
+   "dorm": true,
+   "dormFee": [
+    1000000,
+    1600000
+   ],
+   "appFee": 70000,
+   "featured": 6,
+   "c": [
+    "#3B2A6B",
+    "#6B55B0"
+   ],
+   "str": [
+    "CULT",
+    "DORM",
+    "SCHOL"
+   ],
+   "web": "kmu.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1250000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "DESIGN",
+     "fee": 4100000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "KOR",
+     "fee": 3500000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "HOSP",
+     "fee": 3600000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     40
+    ],
+    [
+     "NEW",
+     30
+    ],
+    [
+     "LANG",
+     20
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Keimyung",
+     "overview": "Đại học Keimyung (계명대학교) là trường tư thục thành lập năm 1954, toạ lạc tại Dalseo-gu, Daegu. Trường có khoảng 23.000 sinh viên, trong đó 1.900 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Keimyung vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Văn hoá – nghệ thuật",
+      "KTX rộng, giá tốt",
+      "Nhiều học bổng"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Daegu.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "계명대학교",
+     "overview": "계명대학교는 1954년에 설립된 사립 대학으로 Dalseo-gu, Daegu에 위치해 있습니다. 재학생 약 23,000명, 80여 개국 출신 유학생 1,900명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "문화·예술",
+      "넓은 기숙사",
+      "장학금 다양"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Keimyung University",
+     "overview": "Keimyung University (계명대학교) is a private university founded in 1954, located in Dalseo-gu, Daegu. It has around 23,000 students, including 1,900 international students from over 80 countries.\n\nVietnamese students choose Keimyung University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Culture & arts",
+      "Spacious dorms",
+      "Many scholarships"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    },
+    {
+     "key": "LANG",
+     "pct": 20,
+     "n": {
+      "vi": "Học bổng chuyên cần hệ tiếng",
+      "ko": "어학연수 출석 장학금",
+      "en": "Language Attendance Award"
+     },
+     "c": {
+      "vi": "Chuyên cần ≥ 95% và điểm ≥ 85",
+      "ko": "출석률 95%·성적 85점 이상",
+      "en": "Attendance ≥ 95% and score ≥ 85"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "pusan-national",
+   "abbr": "PNU",
+   "ko": "부산대학교",
+   "n": {
+    "vi": "Đại học Quốc gia Pusan",
+    "ko": "부산대학교",
+    "en": "Pusan National University"
+   },
+   "region": "BUSAN",
+   "city": "Geumjeong-gu, Busan",
+   "addr": "2 Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan",
+   "tier": "TOP2",
+   "own": "NATIONAL",
+   "founded": 1946,
+   "students": 28000,
+   "intl": 2400,
+   "dorm": true,
+   "dormFee": [
+    900000,
+    1400000
+   ],
+   "appFee": 60000,
+   "featured": 5,
+   "c": [
+    "#0E3D6B",
+    "#2C7FC1"
+   ],
+   "str": [
+    "SEA",
+    "COST",
+    "RES"
+   ],
+   "web": "pusan.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1350000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MECH",
+     "fee": 2500000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BIZ",
+     "fee": 2200000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "INTL",
+     "fee": 2900000,
+     "period": "PER_SEMESTER",
+     "topik": 0,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN_ENGLISH"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     50
+    ],
+    [
+     "GPA",
+     40
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Quốc gia Pusan",
+     "overview": "Đại học Quốc gia Pusan (부산대학교) là trường quốc lập thành lập năm 1946, toạ lạc tại Geumjeong-gu, Busan. Trường có khoảng 28.000 sinh viên, trong đó 2.400 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Quốc gia Pusan vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Thành phố biển",
+      "Học phí hợp lý",
+      "Nghiên cứu hàng đầu"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Busan.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "부산대학교",
+     "overview": "부산대학교는 1946년에 설립된 국립 대학으로 Geumjeong-gu, Busan에 위치해 있습니다. 재학생 약 28,000명, 80여 개국 출신 유학생 2,400명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "해양 도시",
+      "합리적 학비",
+      "연구 중심"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Pusan National University",
+     "overview": "Pusan National University (부산대학교) is a national university founded in 1946, located in Geumjeong-gu, Busan. It has around 28,000 students, including 2,400 international students from over 80 countries.\n\nVietnamese students choose Pusan National University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Coastal city",
+      "Affordable tuition",
+      "Research-led"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "dong-a",
+   "abbr": "DA",
+   "ko": "동아대학교",
+   "n": {
+    "vi": "Đại học Dong-A",
+    "ko": "동아대학교",
+    "en": "Dong-A University"
+   },
+   "region": "BUSAN",
+   "city": "Saha-gu, Busan",
+   "addr": "37 Nakdong-daero 550beon-gil, Saha-gu, Busan",
+   "tier": "TOP3",
+   "own": "PRIVATE",
+   "founded": 1946,
+   "students": 22000,
+   "intl": 1500,
+   "dorm": true,
+   "dormFee": [
+    1000000,
+    1500000
+   ],
+   "appFee": 70000,
+   "featured": 0,
+   "c": [
+    "#1C3F5E",
+    "#3F7AA6"
+   ],
+   "str": [
+    "SEA",
+    "SCHOL",
+    "COST"
+   ],
+   "web": "donga.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1200000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "HOSP",
+     "fee": 3400000,
+     "period": "PER_SEMESTER",
+     "topik": 2,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "MEDIA",
+     "fee": 3600000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     40
+    ],
+    [
+     "NEW",
+     40
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Dong-A",
+     "overview": "Đại học Dong-A (동아대학교) là trường tư thục thành lập năm 1946, toạ lạc tại Saha-gu, Busan. Trường có khoảng 22.000 sinh viên, trong đó 1.500 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Dong-A vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Thành phố biển",
+      "Nhiều học bổng",
+      "Học phí hợp lý"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Busan.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "동아대학교",
+     "overview": "동아대학교는 1946년에 설립된 사립 대학으로 Saha-gu, Busan에 위치해 있습니다. 재학생 약 22,000명, 80여 개국 출신 유학생 1,500명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "해양 도시",
+      "장학금 다양",
+      "합리적 학비"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Dong-A University",
+     "overview": "Dong-A University (동아대학교) is a private university founded in 1946, located in Saha-gu, Busan. It has around 22,000 students, including 1,500 international students from over 80 countries.\n\nVietnamese students choose Dong-A University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Coastal city",
+      "Many scholarships",
+      "Affordable tuition"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "NEW",
+     "pct": 40,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "chungnam-national",
+   "abbr": "CNU",
+   "ko": "충남대학교",
+   "n": {
+    "vi": "Đại học Quốc gia Chungnam",
+    "ko": "충남대학교",
+    "en": "Chungnam National University"
+   },
+   "region": "OTHER",
+   "city": "Yuseong-gu, Daejeon",
+   "addr": "99 Daehak-ro, Yuseong-gu, Daejeon",
+   "tier": "TOP3",
+   "own": "NATIONAL",
+   "founded": 1952,
+   "students": 26000,
+   "intl": 2000,
+   "dorm": true,
+   "dormFee": [
+    850000,
+    1300000
+   ],
+   "appFee": 50000,
+   "featured": 0,
+   "c": [
+    "#24476B",
+    "#4E86B8"
+   ],
+   "str": [
+    "COST",
+    "RES",
+    "DORM"
+   ],
+   "web": "cnu.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1200000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "CS",
+     "fee": 2300000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "MASTER",
+     "major": "CS",
+     "fee": 2700000,
+     "period": "PER_SEMESTER",
+     "topik": 3,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "TOPIK",
+     50
+    ],
+    [
+     "GPA",
+     30
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Quốc gia Chungnam",
+     "overview": "Đại học Quốc gia Chungnam (충남대학교) là trường quốc lập thành lập năm 1952, toạ lạc tại Yuseong-gu, Daejeon. Trường có khoảng 26.000 sinh viên, trong đó 2.000 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Quốc gia Chungnam vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Học phí hợp lý",
+      "Nghiên cứu hàng đầu",
+      "KTX rộng, giá tốt"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD\n\n• Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0\n• TOPIK 4 trở lên hoặc IELTS 6.0\n• Kế hoạch học tập & 2 thư giới thiệu",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ],
+      "POSTGRAD": [
+       "Bằng cử nhân/thạc sỹ, GPA ≥ 2.8/4.0",
+       "TOPIK 4 trở lên hoặc IELTS 6.0",
+       "Kế hoạch học tập & 2 thư giới thiệu"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Daejeon.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "충남대학교",
+     "overview": "충남대학교는 1952년에 설립된 국립 대학으로 Yuseong-gu, Daejeon에 위치해 있습니다. 재학생 약 26,000명, 80여 개국 출신 유학생 2,000명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "합리적 학비",
+      "연구 중심",
+      "넓은 기숙사"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상\n\n• 학사/석사 학위, GPA 2.8/4.0 이상\n• TOPIK 4급 이상 또는 IELTS 6.0\n• 학업계획서 및 추천서 2부",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ],
+      "POSTGRAD": [
+       "학사/석사 학위, GPA 2.8/4.0 이상",
+       "TOPIK 4급 이상 또는 IELTS 6.0",
+       "학업계획서 및 추천서 2부"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Chungnam National University",
+     "overview": "Chungnam National University (충남대학교) is a national university founded in 1952, located in Yuseong-gu, Daejeon. It has around 26,000 students, including 2,000 international students from over 80 countries.\n\nVietnamese students choose Chungnam National University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Affordable tuition",
+      "Research-led",
+      "Spacious dorms"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD\n\n• Bachelor/Master degree, GPA ≥ 2.8/4.0\n• TOPIK 4+ or IELTS 6.0\n• Study plan & 2 recommendation letters",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ],
+      "POSTGRAD": [
+       "Bachelor/Master degree, GPA ≥ 2.8/4.0",
+       "TOPIK 4+ or IELTS 6.0",
+       "Study plan & 2 recommendation letters"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "TOPIK",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng TOPIK",
+      "ko": "TOPIK 장학금",
+      "en": "TOPIK Scholarship"
+     },
+     "c": {
+      "vi": "Có TOPIK 4 trở lên khi nhập học",
+      "ko": "입학 시 TOPIK 4급 이상",
+      "en": "TOPIK level 4+ at admission"
+     }
+    },
+    {
+     "key": "GPA",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng thành tích",
+      "ko": "성적 우수 장학금",
+      "en": "Merit Scholarship"
+     },
+     "c": {
+      "vi": "GPA kỳ trước ≥ 3.5/4.5",
+      "ko": "직전 학기 GPA 3.5/4.5 이상",
+      "en": "Previous term GPA ≥ 3.5/4.5"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "woosong",
+   "abbr": "WS",
+   "ko": "우송대학교",
+   "n": {
+    "vi": "Đại học Woosong",
+    "ko": "우송대학교",
+    "en": "Woosong University"
+   },
+   "region": "OTHER",
+   "city": "Dong-gu, Daejeon",
+   "addr": "171 Dongdaejeon-ro, Dong-gu, Daejeon",
+   "tier": null,
+   "own": "PRIVATE",
+   "founded": 1954,
+   "students": 11000,
+   "intl": 2800,
+   "dorm": true,
+   "dormFee": [
+    1100000,
+    1700000
+   ],
+   "appFee": 50000,
+   "featured": 0,
+   "c": [
+    "#0F5257",
+    "#2A9D8F"
+   ],
+   "str": [
+    "INTL",
+    "HOSP",
+    "COST"
+   ],
+   "web": "wsu.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1150000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "JUNE",
+      "SEPTEMBER",
+      "DECEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "HOSP",
+     "fee": 3500000,
+     "period": "PER_SEMESTER",
+     "topik": 0,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "ENGLISH"
+    },
+    {
+     "level": "BACHELOR",
+     "major": "BIZ",
+     "fee": 3300000,
+     "period": "PER_SEMESTER",
+     "topik": 2,
+     "months": 48,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "NEW",
+     50
+    ],
+    [
+     "LANG",
+     10
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Đại học Woosong",
+     "overview": "Đại học Woosong (우송대학교) là trường tư thục thành lập năm 1954, toạ lạc tại Dong-gu, Daejeon. Trường có khoảng 11.000 sinh viên, trong đó 2.800 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Đại học Woosong vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Đông SV quốc tế",
+      "Mạnh Du lịch – Khách sạn",
+      "Học phí hợp lý"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT, GPA ≥ 7.0\n• TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)\n• Chứng minh tài chính ≥ 20.000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "BACHELOR": [
+       "Tốt nghiệp THPT, GPA ≥ 7.0",
+       "TOPIK 3–4 trở lên (hoặc IELTS 5.5 cho ngành dạy bằng tiếng Anh)",
+       "Chứng minh tài chính ≥ 20.000 USD"
+      ]
+     },
+     "dorm": "Ký túc xá trong khuôn viên, phòng 2–4 người, có bếp chung và phòng giặt. Chi phí sinh hoạt ngoài KTX ước tính 700.000 – 1.000.000 ₩/tháng tại Daejeon.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "우송대학교",
+     "overview": "우송대학교는 1954년에 설립된 사립 대학으로 Dong-gu, Daejeon에 위치해 있습니다. 재학생 약 11,000명, 80여 개국 출신 유학생 2,800명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "유학생 다수",
+      "호텔관광 강세",
+      "합리적 학비"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업, GPA 7.0 이상\n• TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)\n• 재정 증명 20,000 USD 이상",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "BACHELOR": [
+       "고등학교 졸업, GPA 7.0 이상",
+       "TOPIK 3–4급 이상 (영어 트랙은 IELTS 5.5)",
+       "재정 증명 20,000 USD 이상"
+      ]
+     },
+     "dorm": "캠퍼스 내 기숙사(2–4인실), 공용 주방과 세탁실을 갖추고 있습니다. 생활비는 월 70만–100만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Woosong University",
+     "overview": "Woosong University (우송대학교) is a private university founded in 1954, located in Dong-gu, Daejeon. It has around 11,000 students, including 2,800 international students from over 80 countries.\n\nVietnamese students choose Woosong University for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Large international community",
+      "Strong in Hospitality",
+      "Affordable tuition"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma, GPA ≥ 7.0\n• TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)\n• Proof of funds ≥ 20,000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "BACHELOR": [
+       "High school diploma, GPA ≥ 7.0",
+       "TOPIK 3–4+ (or IELTS 5.5 for English-taught majors)",
+       "Proof of funds ≥ 20,000 USD"
+      ]
+     },
+     "dorm": "On-campus dormitories (2–4 per room) with shared kitchens and laundry. Living costs outside the dorm are about ₩700,000–1,000,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "NEW",
+     "pct": 50,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    },
+    {
+     "key": "LANG",
+     "pct": 10,
+     "n": {
+      "vi": "Học bổng chuyên cần hệ tiếng",
+      "ko": "어학연수 출석 장학금",
+      "en": "Language Attendance Award"
+     },
+     "c": {
+      "vi": "Chuyên cần ≥ 95% và điểm ≥ 85",
+      "ko": "출석률 95%·성적 85점 이상",
+      "en": "Attendance ≥ 95% and score ≥ 85"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "daelim",
+   "abbr": "DL",
+   "ko": "대림대학교",
+   "n": {
+    "vi": "Cao đẳng Daelim",
+    "ko": "대림대학교",
+    "en": "Daelim University College"
+   },
+   "region": "GYEONGGI",
+   "city": "Anyang, Gyeonggi",
+   "addr": "29 Imgok-ro, Dongan-gu, Anyang",
+   "tier": null,
+   "own": "PRIVATE",
+   "founded": 1977,
+   "students": 8000,
+   "intl": 600,
+   "dorm": false,
+   "dormFee": null,
+   "appFee": 50000,
+   "featured": 0,
+   "c": [
+    "#3D3D6B",
+    "#6D6DB0"
+   ],
+   "str": [
+    "TECH",
+    "JOB",
+    "COST"
+   ],
+   "web": "daelim.ac.kr",
+   "pr": [
+    {
+     "level": "LANGUAGE",
+     "major": null,
+     "fee": 1100000,
+     "period": "PER_TERM",
+     "topik": 0,
+     "months": 12,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "COLLEGE",
+     "major": "AUTO",
+     "fee": 3200000,
+     "period": "PER_SEMESTER",
+     "topik": 2,
+     "months": 24,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "COLLEGE",
+     "major": "BEAUTY",
+     "fee": 3300000,
+     "period": "PER_SEMESTER",
+     "topik": 2,
+     "months": 24,
+     "intakes": [
+      "MARCH",
+      "SEPTEMBER"
+     ],
+     "lang": "KOREAN"
+    },
+    {
+     "level": "COLLEGE",
+     "major": "MECH",
+     "fee": 3200000,
+     "period": "PER_SEMESTER",
+     "topik": 1,
+     "months": 24,
+     "intakes": [
+      "MARCH"
+     ],
+     "lang": "KOREAN"
+    }
+   ],
+   "sc": [
+    [
+     "NEW",
+     30
+    ]
+   ],
+   "loc": {
+    "vi": {
+     "name": "Cao đẳng Daelim",
+     "overview": "Cao đẳng Daelim (대림대학교) là trường tư thục thành lập năm 1977, toạ lạc tại Anyang, Gyeonggi. Trường có khoảng 8.000 sinh viên, trong đó 600 sinh viên quốc tế đến từ hơn 80 quốc gia.\n\nSinh viên Việt Nam thường chọn Cao đẳng Daelim vì chất lượng đào tạo ổn định, môi trường quốc tế và lộ trình rõ ràng từ hệ tiếng lên chuyên ngành ngay tại trường.",
+     "highlights": [
+      "Thực hành nghề",
+      "Tỉ lệ việc làm cao",
+      "Học phí hợp lý"
+     ],
+     "admission": "• Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)\n• Hộ chiếu còn hạn ≥ 6 tháng\n• Chứng minh tài chính ≥ 10.000 USD\n\n• Tốt nghiệp THPT\n• TOPIK theo yêu cầu ngành hoặc hoàn thành hệ tiếng tại trường\n• Chứng minh tài chính ≥ 16.000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "Tốt nghiệp THPT (GPA ≥ 6.5 khuyến nghị)",
+       "Hộ chiếu còn hạn ≥ 6 tháng",
+       "Chứng minh tài chính ≥ 10.000 USD"
+      ],
+      "COLLEGE": [
+       "Tốt nghiệp THPT",
+       "TOPIK theo yêu cầu ngành hoặc hoàn thành hệ tiếng tại trường",
+       "Chứng minh tài chính ≥ 16.000 USD"
+      ]
+     },
+     "dorm": "Trường không có ký túc xá; NKO hỗ trợ tìm phòng trọ/one-room gần trường. Chi phí sinh hoạt ước tính 800.000 – 1.100.000 ₩/tháng.",
+     "gallery": [
+      "Khuôn viên chính",
+      "Thư viện",
+      "Ký túc xá",
+      "Giảng đường",
+      "Lễ hội trường"
+     ]
+    },
+    "ko": {
+     "name": "대림대학교",
+     "overview": "대림대학교는 1977년에 설립된 사립 대학으로 Anyang, Gyeonggi에 위치해 있습니다. 재학생 약 8,000명, 80여 개국 출신 유학생 600명이 함께 공부합니다.\n\n안정적인 교육 품질과 국제적인 환경, 어학연수에서 학위과정으로 이어지는 명확한 진학 경로로 베트남 학생들에게 인기가 높습니다.",
+     "highlights": [
+      "실무 중심",
+      "높은 취업률",
+      "합리적 학비"
+     ],
+     "admission": "• 고등학교 졸업 (GPA 6.5 이상 권장)\n• 유효기간 6개월 이상 여권\n• 재정 증명 10,000 USD 이상\n\n• 고등학교 졸업\n• 전공별 TOPIK 또는 본교 어학과정 수료\n• 재정 증명 16,000 USD 이상",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "고등학교 졸업 (GPA 6.5 이상 권장)",
+       "유효기간 6개월 이상 여권",
+       "재정 증명 10,000 USD 이상"
+      ],
+      "COLLEGE": [
+       "고등학교 졸업",
+       "전공별 TOPIK 또는 본교 어학과정 수료",
+       "재정 증명 16,000 USD 이상"
+      ]
+     },
+     "dorm": "기숙사가 없으며 NKO가 학교 근처 원룸을 찾아 드립니다. 생활비는 월 80만–110만 원 정도입니다.",
+     "gallery": [
+      "메인 캠퍼스",
+      "도서관",
+      "기숙사",
+      "강의실",
+      "학교 축제"
+     ]
+    },
+    "en": {
+     "name": "Daelim University College",
+     "overview": "Daelim University College (대림대학교) is a private university founded in 1977, located in Anyang, Gyeonggi. It has around 8,000 students, including 600 international students from over 80 countries.\n\nVietnamese students choose Daelim University College for its consistent teaching quality, international environment and a clear pathway from the Korean language program to degree programs on the same campus.",
+     "highlights": [
+      "Hands-on training",
+      "High employment rate",
+      "Affordable tuition"
+     ],
+     "admission": "• High school diploma (GPA ≥ 6.5 recommended)\n• Passport valid ≥ 6 months\n• Proof of funds ≥ 10,000 USD\n\n• High school diploma\n• TOPIK as required by major, or completion of the on-campus language program\n• Proof of funds ≥ 16,000 USD",
+     "admissionByLevel": {
+      "LANGUAGE": [
+       "High school diploma (GPA ≥ 6.5 recommended)",
+       "Passport valid ≥ 6 months",
+       "Proof of funds ≥ 10,000 USD"
+      ],
+      "COLLEGE": [
+       "High school diploma",
+       "TOPIK as required by major, or completion of the on-campus language program",
+       "Proof of funds ≥ 16,000 USD"
+      ]
+     },
+     "dorm": "No dormitory; NKO helps find a one-room near campus. Living costs are about ₩800,000–1,100,000 per month.",
+     "gallery": [
+      "Main campus",
+      "Library",
+      "Dormitory",
+      "Lecture hall",
+      "Campus festival"
+     ]
+    }
+   },
+   "scholarships": [
+    {
+     "key": "NEW",
+     "pct": 30,
+     "n": {
+      "vi": "Học bổng tân sinh viên",
+      "ko": "신입생 장학금",
+      "en": "Freshman Scholarship"
+     },
+     "c": {
+      "vi": "Áp dụng học kỳ đầu cho SV quốc tế",
+      "ko": "외국인 신입생 첫 학기",
+      "en": "First term for international freshmen"
+     }
+    }
+   ]
+  }
+ ]
+}

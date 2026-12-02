@@ -1,0 +1,102 @@
+/* Production adjustments on top of the ported mockup styles:
+   the mockup rendered inside a scrolling frame (#scr) — the real site scrolls the window. */
+html { scroll-padding-top: 96px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--fb); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+.hdr { position: sticky; top: 0; z-index: 50; }
+.fab { position: fixed; }
+.has-tray .fab { bottom: 110px; }
+.toast { position: fixed; animation: toastIn var(--dur-slow) var(--ease-out); }
+.modal-bg, .sheet-bg { position: fixed; }
+.drawer { position: fixed; }
+.tray-mini { position: fixed; z-index: 47; }
+.dock { position: sticky; bottom: 0; z-index: 48; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 1001; background: var(--brand); color: var(--on-brand); padding: 10px 14px; }
+.skip-link:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.fab a.zalo { background: #0068FF; } .fab a.msg { background: linear-gradient(135deg, #0099FF, #A033FF); } .fab a.call { background: var(--ok); }
+.scene-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.75) sepia(.12); }
+.art .ph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) sepia(.1); transition: transform .5s ease; }
+.scard:hover .art .ph-img { transform: scale(1.04); }
+.art .ph-img ~ .roof, .art .ph-img ~ .gl { display: none; }
+.lang .dd, .menu > li .dd { display: none; }
+.lang.open .dd, .menu > li:hover .dd, .menu > li:focus-within .dd { display: block; }
+.dd a { cursor: pointer; }
+.input-err { border-color: var(--danger) !important; }
+.lead-card.flash { animation: flash 1.2s ease-out; }
+.gallery button { border: 0; padding: 0; position: relative; overflow: hidden; cursor: zoom-in; background: var(--surface3); }
+.gallery button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery button:first-child { grid-row: span 2; }
+.lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(14, 13, 10, .92); display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+.lightbox img { max-width: min(1200px, 100%); max-height: 80vh; object-fit: contain; }
+.lightbox .lb-btn { position: absolute; color: var(--paper); background: none; border: 1px solid rgba(243, 238, 227, .4); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.prose-nko p + p { margin-top: 10px; }
+.prose-nko { white-space: pre-line; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 920px) {
+  .has-tray .fab { bottom: 170px; }
+  .tray-mini { bottom: 76px; }
+}
+@media (min-width: 921px) { .tabbar, .dcta, .mobile-only { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .toast, .lead-card.flash { animation: none; } .scard:hover .art .ph-img { transform: none; } }
+/* School card: whole card opens the detail via a stretched link; inner controls stay clickable. */
+.scard { position: relative; }
+.scard .stretch { color: inherit; }
+.scard .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.scard .fav { z-index: 3; }
+.scard .cmp-btn, .scard .foot .btn, .scard .tuition { position: relative; z-index: 2; }
+.scard .stretch:focus-visible { outline: none; }
+.scard:has(.stretch:focus-visible) { outline: 1.5px solid var(--brand); outline-offset: 3px; }
+/* Radix dropdowns reuse the .dd look but are positioned by Radix (portal). */
+.dd.dd-pop { display: block; position: relative; top: auto; left: auto; right: auto; min-width: 180px; z-index: 60; }
+.dd.dd-pop [role="menuitem"], .dd.dd-pop [role="menuitemradio"] { display: flex; gap: 12px; padding: 10px 12px; align-items: center; cursor: pointer; outline: none; color: var(--on-dark); font-size: 14px; }
+.dd.dd-pop [role="menuitemradio"][data-highlighted], .dd.dd-pop [role="menuitem"][data-highlighted] { background: #2A2721; }
+.dd.dd-pop [data-state="checked"] { background: #2A2721; font-weight: 700; }
+
+/* Profile-type radio cards: keep the native radio focusable (mockup hid it with display:none). */
+.ptype label{position:relative}
+.ptype input{display:block;position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ptype label:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.ptype .i{width:22px;height:22px;color:var(--brand-ink)}
+.auth-alert{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.auth-alert.danger{background:var(--danger-soft);color:var(--danger)}
+.auth-alert.info{background:var(--info-soft);color:var(--ink)}
+.gbtn:disabled{opacity:.6;cursor:not-allowed}
+.acc .side button{display:flex;gap:10px;align-items:center;padding:11px 14px;font-weight:600;width:100%;background:none;border:0;text-align:left;cursor:pointer}
+.field-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+
+/* CMS: full-height app frame (mockup was a fixed-height canvas). */
+.cms{min-height:100vh}
+@media (min-width:921px){ .cms .sb{position:sticky;top:0;height:100vh;overflow:auto} }
+@media (max-width:920px){ .cms.sbopen .sb{position:fixed} }
+.cms-scrim{position:fixed;inset:0;background:rgba(20,19,15,.45);z-index:65;border:0}
+.cms .sb .me button{display:flex;gap:8px;align-items:center;background:none;border:0;color:inherit;padding:0;margin-top:8px;cursor:pointer;font-weight:600}
+.cms .sb a:focus-visible,.cms .sb button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.cms .crumb a{color:var(--brand-ink);text-decoration:underline}
+.cms table.t tr.clickable{cursor:pointer}
+.cms table.t tr.clickable:hover td{background:var(--surface2)}
+.tgl{border:0;padding:0}
+.tgl:disabled{opacity:.4;cursor:not-allowed}
+.tgl:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.drawer{z-index:80}
+.drawer-bg{position:fixed;inset:0;background:rgba(20,19,15,.35);z-index:79}
+.ttab button{all:unset;cursor:pointer}
+.upload{cursor:pointer}
+.upload.drag{border-color:var(--brand);background:var(--brand-soft)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--surface2);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.square{aspect-ratio:1/1}
+.thumb.square img{object-fit:contain;padding:10px}
+.sortable li.dragging{opacity:.5}
+.sortable li.drop-target{outline:2px dashed var(--brand)}
+.kpi .d.up{color:var(--ok)}
+.kpi .d.down{color:var(--danger)}
+.bar-track{height:4px;background:var(--surface2);margin-top:4px}
+.bar-fill{height:4px;background:var(--brand)}
+.modal.confirm{max-width:420px}
+.modal.wide{max-width:720px}
+.cms-logo{width:36px;height:36px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);color:var(--heading);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex:none;overflow:hidden}
+.cms-logo img{width:80%;height:80%;object-fit:contain}
+.media-row{display:flex;align-items:center;gap:10px}
+.media-row img{width:96px;height:60px;object-fit:cover;border-radius:6px;flex:none;background:var(--surface2)}
+.tabs .tdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:var(--warn)}
+.tabs .tdot.err{background:var(--danger)}

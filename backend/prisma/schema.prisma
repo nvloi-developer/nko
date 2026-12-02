@@ -1,0 +1,573 @@
+// NKO v1 — source of truth for the DB schema (design: docs/DATABASE_DESIGN.md).
+// Things Prisma cannot express (generated columns, trigram indexes, check constraints,
+// auth trigger, RLS) live in SQL inside the migrations.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Locale {
+  vi
+  ko
+  en
+
+  @@map("locale")
+}
+
+enum UserRole {
+  student
+  admin
+  super_admin
+
+  @@map("user_role")
+}
+
+enum Track {
+  STUDY_FROM_VN
+  MAJOR_IN_KR
+
+  @@map("track")
+}
+
+enum StudyLevel {
+  LANGUAGE
+  COLLEGE
+  BACHELOR
+  MASTER
+  DOCTOR
+
+  @@map("study_level")
+}
+
+enum ProgramType {
+  LANGUAGE
+  MAJOR
+
+  @@map("program_type")
+}
+
+enum SchoolTopTier {
+  TOP1
+  TOP2
+  TOP3
+
+  @@map("school_top_tier")
+}
+
+enum SchoolOwnership {
+  NATIONAL
+  PUBLIC
+  PRIVATE
+
+  @@map("school_ownership")
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("content_status")
+}
+
+enum TuitionPeriod {
+  PER_TERM
+  PER_SEMESTER
+  PER_YEAR
+
+  @@map("tuition_period")
+}
+
+enum IntakeMonth {
+  MARCH
+  JUNE
+  SEPTEMBER
+  DECEMBER
+
+  @@map("intake_month")
+}
+
+enum InstructionLanguage {
+  KOREAN
+  ENGLISH
+  KOREAN_ENGLISH
+
+  @@map("instruction_language")
+}
+
+enum VisaType {
+  D4
+  D2
+
+  @@map("visa_type")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  CLOSED
+
+  @@map("lead_status")
+}
+
+enum LeadSource {
+  HOME_HERO
+  SERVICE_PACKAGE
+  SCHOOL_DETAIL
+  SCHOOL_COMPARE
+
+  @@map("lead_source")
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  RESTORE
+  STATUS_CHANGE
+  EXPORT
+  PERMISSION_CHANGE
+  LOGIN
+
+  @@map("audit_action")
+}
+
+enum AnalyticsEventType {
+  PAGE_VIEW
+  SCHOOL_SEARCH
+  SCHOOL_SEARCH_CLICK
+  SCHOOL_VIEW
+
+  @@map("analytics_event_type")
+}
+
+// ───────────── Users, permissions, audit ─────────────
+
+model Profile {
+  id              String    @id @db.Uuid
+  email           String    @unique
+  fullName        String    @map("full_name")
+  phone           String?
+  role            UserRole  @default(student)
+  profileType     Track?    @map("profile_type")
+  preferredLocale Locale    @default(vi) @map("preferred_locale")
+  isLocked        Boolean   @default(false) @map("is_locked")
+  lastLoginAt     DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  permissions        UserPermission[] @relation("PermissionHolder")
+  grantedPermissions UserPermission[] @relation("PermissionGranter")
+  auditLogs          AuditLog[]
+  leads              Lead[]
+  favoriteSchools    FavoriteSchool[]
+
+  @@index([role, createdAt(sort: Desc)])
+  @@index([profileType])
+  @@map("profiles")
+}
+
+model Permission {
+  code      String @id
+  resource  String
+  action    String
+  sortOrder Int    @default(0) @map("sort_order")
+
+  grants UserPermission[]
+
+  @@map("permissions")
+}
+
+model UserPermission {
+  userId         String   @map("user_id") @db.Uuid
+  permissionCode String   @map("permission_code")
+  grantedBy      String?  @map("granted_by") @db.Uuid
+  grantedAt      DateTime @default(now()) @map("granted_at") @db.Timestamptz(6)
+
+  user       Profile    @relation("PermissionHolder", fields: [userId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionCode], references: [code], onDelete: Cascade)
+  granter    Profile?   @relation("PermissionGranter", fields: [grantedBy], references: [id], onDelete: SetNull)
+
+  @@id([userId, permissionCode])
+  @@map("user_permissions")
+}
+
+model AuditLog {
+  id         BigInt      @id @default(autoincrement())
+  actorId    String?     @map("actor_id") @db.Uuid
+  actorEmail String?     @map("actor_email")
+  action     AuditAction
+  resource   String
+  resourceId String?     @map("resource_id")
+  summary    String
+  changes    Json?
+  ipAddress  String?     @map("ip_address") @db.Inet
+  userAgent  String?     @map("user_agent")
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor Profile? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([resource, resourceId])
+  @@map("audit_logs")
+}
+
+// ───────────── Catalog ─────────────
+
+model Region {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code      String    @unique
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  translations RegionTranslation[]
+  schools      School[]
+
+  @@map("regions")
+}
+
+model RegionTranslation {
+  regionId String @map("region_id") @db.Uuid
+  locale   Locale
+  name     String
+
+  region Region @relation(fields: [regionId], references: [id], onDelete: Cascade)
+
+  @@id([regionId, locale])
+  @@map("region_translations")
+}
+
+model Major {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug      String    @unique
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  translations MajorTranslation[]
+  programs     SchoolProgram[]
+
+  @@map("majors")
+}
+
+model MajorTranslation {
+  majorId String @map("major_id") @db.Uuid
+  locale  Locale
+  name    String
+
+  major Major @relation(fields: [majorId], references: [id], onDelete: Cascade)
+
+  @@id([majorId, locale])
+  @@map("major_translations")
+}
+
+// ───────────── Schools ─────────────
+
+model School {
+  id                    String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug                  String           @unique
+  koreanName            String           @map("korean_name")
+  regionId              String           @map("region_id") @db.Uuid
+  city                  String?
+  address               String?
+  googleMapsUrl         String?          @map("google_maps_url")
+  websiteUrl            String?          @map("website_url")
+  ownership             SchoolOwnership?
+  foundedYear           Int?             @map("founded_year") @db.SmallInt
+  topTier               SchoolTopTier?   @map("top_tier")
+  totalStudents         Int?             @map("total_students")
+  internationalStudents Int?             @map("international_students")
+  hasDormitory          Boolean          @default(false) @map("has_dormitory")
+  dormitoryFeeMin       Int?             @map("dormitory_fee_min")
+  dormitoryFeeMax       Int?             @map("dormitory_fee_max")
+  applicationFee        Int?             @map("application_fee")
+  logoUrl               String?          @map("logo_url")
+  coverUrl              String?          @map("cover_url")
+  isFeatured            Boolean          @default(false) @map("is_featured")
+  featuredOrder         Int?             @map("featured_order") @db.SmallInt
+  status                ContentStatus    @default(DRAFT)
+  publishedAt           DateTime?        @map("published_at") @db.Timestamptz(6)
+  sortOrder             Int              @default(0) @map("sort_order")
+  createdBy             String?          @map("created_by") @db.Uuid
+  updatedBy             String?          @map("updated_by") @db.Uuid
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt             DateTime?        @map("deleted_at") @db.Timestamptz(6)
+
+  region        Region              @relation(fields: [regionId], references: [id])
+  translations  SchoolTranslation[]
+  programs      SchoolProgram[]
+  scholarships  SchoolScholarship[]
+  media         SchoolMedia[]
+  favorites     FavoriteSchool[]
+  leadInterests LeadInterest[]
+
+  @@index([status, isFeatured, featuredOrder])
+  @@index([regionId])
+  @@index([topTier])
+  @@index([status, sortOrder])
+  @@map("schools")
+}
+
+model SchoolTranslation {
+  schoolId              String   @map("school_id") @db.Uuid
+  locale                Locale
+  name                  String
+  shortDescription      String?  @map("short_description")
+  overview              String?
+  highlights            String[] @default([])
+  admissionRequirements String?  @map("admission_requirements")
+  dormitoryInfo         String?  @map("dormitory_info")
+  seoTitle              String?  @map("seo_title")
+  seoDescription        String?  @map("seo_description")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@id([schoolId, locale])
+  @@map("school_translations")
+}
+
+model SchoolProgram {
+  id                  String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  schoolId            String              @map("school_id") @db.Uuid
+  level               StudyLevel
+  /// Generated column (from level) — never written by the app.
+  programType         ProgramType         @default(dbgenerated()) @map("program_type")
+  majorId             String?             @map("major_id") @db.Uuid
+  tuitionAmount       Int                 @map("tuition_amount")
+  tuitionCurrency     String              @default("KRW") @map("tuition_currency")
+  tuitionPeriod       TuitionPeriod       @map("tuition_period")
+  /// Generated column (tuition normalised to a year) — never written by the app.
+  annualTuitionKrw    Int                 @default(dbgenerated()) @map("annual_tuition_krw")
+  topikMin            Int                 @default(0) @map("topik_min") @db.SmallInt
+  durationMonths      Int?                @map("duration_months") @db.SmallInt
+  intakes             IntakeMonth[]       @default([])
+  instructionLanguage InstructionLanguage @default(KOREAN) @map("instruction_language")
+  isActive            Boolean             @default(true) @map("is_active")
+  sortOrder           Int                 @default(0) @map("sort_order")
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  school       School                     @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  major        Major?                     @relation(fields: [majorId], references: [id])
+  translations SchoolProgramTranslation[]
+
+  @@index([schoolId])
+  @@index([level])
+  @@index([majorId])
+  @@index([annualTuitionKrw])
+  @@index([topikMin])
+  @@index([programType])
+  @@map("school_programs")
+}
+
+model SchoolProgramTranslation {
+  programId   String  @map("program_id") @db.Uuid
+  locale      Locale
+  name        String
+  description String?
+  notes       String?
+
+  program SchoolProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@id([programId, locale])
+  @@map("school_program_translations")
+}
+
+model SchoolScholarship {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  schoolId        String   @map("school_id") @db.Uuid
+  discountPercent Int?     @map("discount_percent") @db.SmallInt
+  sortOrder       Int      @default(0) @map("sort_order")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  school       School                         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  translations SchoolScholarshipTranslation[]
+
+  @@index([schoolId])
+  @@map("school_scholarships")
+}
+
+model SchoolScholarshipTranslation {
+  scholarshipId String  @map("scholarship_id") @db.Uuid
+  locale        Locale
+  name          String
+  criteria      String?
+  benefit       String?
+
+  scholarship SchoolScholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@id([scholarshipId, locale])
+  @@map("school_scholarship_translations")
+}
+
+model SchoolMedia {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  schoolId  String   @map("school_id") @db.Uuid
+  url       String
+  altText   String?  @map("alt_text")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId])
+  @@map("school_media")
+}
+
+// ───────────── Service packages ─────────────
+
+model ServicePackage {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code          String    @unique
+  track         Track
+  isHighlighted Boolean   @default(false) @map("is_highlighted")
+  isPublished   Boolean   @default(true) @map("is_published")
+  sortOrder     Int       @default(0) @map("sort_order")
+  createdBy     String?   @map("created_by") @db.Uuid
+  updatedBy     String?   @map("updated_by") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  translations  ServicePackageTranslation[]
+  items         ServicePackageItem[]
+  leadInterests LeadInterest[]
+
+  @@index([track, isPublished, sortOrder])
+  @@map("service_packages")
+}
+
+model ServicePackageTranslation {
+  packageId String  @map("package_id") @db.Uuid
+  locale    Locale
+  name      String
+  subtitle  String?
+  badge     String?
+
+  package ServicePackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@id([packageId, locale])
+  @@map("service_package_translations")
+}
+
+model ServicePackageItem {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  packageId String @map("package_id") @db.Uuid
+  sortOrder Int    @default(0) @map("sort_order")
+
+  package      ServicePackage                  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  translations ServicePackageItemTranslation[]
+
+  @@index([packageId])
+  @@map("service_package_items")
+}
+
+model ServicePackageItemTranslation {
+  itemId  String @map("item_id") @db.Uuid
+  locale  Locale
+  content String
+
+  item ServicePackageItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, locale])
+  @@map("service_package_item_translations")
+}
+
+// ───────────── Favorites ─────────────
+
+model FavoriteSchool {
+  userId    String   @map("user_id") @db.Uuid
+  schoolId  String   @map("school_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user   Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  school School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@id([userId, schoolId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("favorite_schools")
+}
+
+// ───────────── Leads ─────────────
+
+model Lead {
+  id              String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName        String     @map("full_name")
+  phone           String
+  phoneNormalized String     @map("phone_normalized")
+  track           Track
+  studyLevel      StudyLevel @map("study_level")
+  visaType        VisaType   @map("visa_type")
+  source          LeadSource
+  locale          Locale     @default(vi)
+  lastInterestAt  DateTime   @default(now()) @map("last_interest_at") @db.Timestamptz(6)
+  status          LeadStatus @default(NEW)
+  internalNote    String?    @map("internal_note")
+  consentedAt     DateTime   @map("consented_at") @db.Timestamptz(6)
+  userId          String?    @map("user_id") @db.Uuid
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      Profile?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  interests LeadInterest[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([track, createdAt(sort: Desc)])
+  @@index([source])
+  @@index([phoneNormalized, lastInterestAt(sort: Desc)])
+  @@map("leads")
+}
+
+model LeadInterest {
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  leadId           String     @map("lead_id") @db.Uuid
+  servicePackageId String?    @map("service_package_id") @db.Uuid
+  schoolId         String?    @map("school_id") @db.Uuid
+  source           LeadSource
+  locale           Locale     @default(vi)
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lead           Lead            @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  servicePackage ServicePackage? @relation(fields: [servicePackageId], references: [id], onDelete: SetNull)
+  school         School?         @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+
+  @@index([leadId, createdAt(sort: Desc)])
+  @@index([schoolId])
+  @@index([servicePackageId])
+  @@map("lead_interests")
+}
+
+// ───────────── Analytics ─────────────
+
+model AnalyticsEvent {
+  id           BigInt             @id @default(autoincrement())
+  type         AnalyticsEventType
+  visitorId    String             @map("visitor_id") @db.Uuid
+  sessionId    String             @map("session_id") @db.Uuid
+  path         String
+  locale       Locale             @default(vi)
+  schoolId     String?            @map("school_id") @db.Uuid
+  metadata     Json?
+  referrerHost String?            @map("referrer_host")
+  deviceType   String?            @map("device_type")
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([type, createdAt])
+  @@index([createdAt])
+  @@map("analytics_events")
+}
