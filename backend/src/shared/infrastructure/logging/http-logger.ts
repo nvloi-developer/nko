@@ -3,7 +3,8 @@ import type { NextFunction, Request, Response } from 'express';
 import { redact } from './redact';
 
 const logger = new Logger('HTTP');
-const SKIP = /^\/api\/(docs|v1\/health)/;
+/** Health checks, Swagger and the website's page-view tracking beacon. */
+const SKIP = /^\/api\/(docs|v1\/health|v1\/public\/analytics\/events)/;
 
 /**
  * Dev logging: one block per request — method, path, status, duration, then query and body
