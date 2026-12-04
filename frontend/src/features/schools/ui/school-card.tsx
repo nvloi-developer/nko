@@ -34,7 +34,7 @@ export function SchoolCard({ school: s, onOpen, priority }: SchoolCardProps) {
         <p className="tags">{s.highlights.join(', ')}</p>
         <div className="meta">
           <div><small>{t('from')}</small><span className="fee"><TuitionAmount krw={s.minTuitionKrw} suffix={t('perYear')} /></span></div>
-          <div className="r"><small>{t('topik')}</small><b>{s.minTopik == null ? t('noData') : s.minTopik ? t('topikPlus', { n: s.minTopik }) : t('topikNone')}</b></div>
+          <div className="r"><small>{t('topik')}</small><b className={s.minTopik ? undefined : 'txt'}>{s.minTopik == null ? t('noData') : s.minTopik ? t('topikPlus', { n: s.minTopik }) : t('topikNone')}</b></div>
         </div>
         <div className="foot">
           <CompareToggle school={{ id: s.id, slug: s.slug, name: s.name }} />
