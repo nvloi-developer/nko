@@ -107,3 +107,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--fb); font-si
 .scard .meta > div { white-space: nowrap; }
 .scard .meta .r { margin-left: auto; }
 .scard .meta b.txt { font-size: 16px; }
+/* Names/highlights of different lengths: push price + actions to the bottom so cards in a row line up. */
+.scard .meta { margin-top: auto; }
+.scard .foot { margin-top: 0; }
