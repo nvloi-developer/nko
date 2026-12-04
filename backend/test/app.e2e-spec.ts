@@ -136,6 +136,14 @@ describe('NKO API (e2e)', () => {
     await http.post('/api/v1/public/leads').send({ ...body, consent: false }).expect(400);
   });
 
+  it('admin catalog lists (regions, majors) resolve their use cases', async () => {
+    const auth = { Authorization: `Bearer ${adminToken}` };
+    const regions = await http.get('/api/v1/admin/regions').set(auth).expect(200);
+    expect(regions.body.data.length).toBeGreaterThan(0);
+    const majors = await http.get('/api/v1/admin/majors').set(auth).expect(200);
+    await http.get(`/api/v1/admin/majors/${majors.body.data[0].id}`).set(auth).expect(200);
+  });
+
   it('admin: 401 without token, 403 for students and for missing permissions, ok with permission', async () => {
     await http.get('/api/v1/admin/leads').expect(401);
     await http.get('/api/v1/admin/leads').set('Authorization', `Bearer ${studentToken}`).expect(403);

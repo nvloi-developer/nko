@@ -45,6 +45,10 @@ abstract class CatalogControllerBase {
 @Controller('admin/regions')
 export class AdminRegionsController extends CatalogControllerBase {
   protected readonly kind = 'region' as const;
+  // Own constructor so Nest emits DI metadata (an undecorated abstract base has none → deps were undefined).
+  constructor(listUc: ListCatalogItemsUseCase, getUc: GetCatalogItemUseCase, saveUc: SaveCatalogItemUseCase, deleteUc: DeleteCatalogItemUseCase) {
+    super(listUc, getUc, saveUc, deleteUc);
+  }
   @Get() @RequirePermission(PERMISSIONS.REGION_READ) list() { return this.doList(); }
   @Get(':id') @RequirePermission(PERMISSIONS.REGION_READ) get(@Param('id', ParseUUIDPipe) id: string) { return this.doGet(id); }
   @Post() @RequirePermission(PERMISSIONS.REGION_CREATE)
@@ -59,6 +63,10 @@ export class AdminRegionsController extends CatalogControllerBase {
 @Controller('admin/majors')
 export class AdminMajorsController extends CatalogControllerBase {
   protected readonly kind = 'major' as const;
+  // Own constructor so Nest emits DI metadata (an undecorated abstract base has none → deps were undefined).
+  constructor(listUc: ListCatalogItemsUseCase, getUc: GetCatalogItemUseCase, saveUc: SaveCatalogItemUseCase, deleteUc: DeleteCatalogItemUseCase) {
+    super(listUc, getUc, saveUc, deleteUc);
+  }
   @Get() @RequirePermission(PERMISSIONS.MAJOR_READ) list() { return this.doList(); }
   @Get(':id') @RequirePermission(PERMISSIONS.MAJOR_READ) get(@Param('id', ParseUUIDPipe) id: string) { return this.doGet(id); }
   @Post() @RequirePermission(PERMISSIONS.MAJOR_CREATE)
