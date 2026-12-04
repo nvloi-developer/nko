@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import { LogOut, Star, User } from 'lucide-react';
+import { FolderOpen, LogOut, Star, User } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { LOCALES, LOCALE_LABELS } from '@/shared/config/i18n';
 import { ROUTES } from '@/shared/constants/routes';
@@ -20,8 +21,9 @@ import { PageHead } from '@/features/site/ui/page-head';
 import type { Profile } from '../domain/profile.types';
 import { initials, profileFormSchema, toFormValues, toUpdateInput, type ProfileFormValues } from '../domain/profile-form';
 import { profileRepository } from '../infrastructure/profile.repository';
+import { MyDossiers } from './my-dossiers';
 
-/** /tai-khoan — signed-in only: side menu (profile · favorites · logout) + profile form. */
+/** /tai-khoan — signed-in only: side menu (profile · study-abroad file · favorites · logout) + the chosen section (?tab=ho-so). */
 export function AccountView() {
   const t = useTranslations();
   const { status, profile } = useAuth();
@@ -51,6 +53,7 @@ function AccountBody({ profile }: { profile: Profile }) {
   const { ids } = useFavorites();
   const toast = useToast();
   const router = useRouter();
+  const dossierTab = useSearchParams().get('tab') === 'ho-so';
   const logout = async () => {
     await signOut();
     toast.show(t('toast.logout'), 'success');
@@ -63,11 +66,12 @@ function AccountBody({ profile }: { profile: Profile }) {
           <div className="avatar" aria-hidden>{initials(profile.fullName || profile.email)}</div>
           <div><div className="xs muted">{t('account.hi')}</div><b style={{ color: 'var(--heading)' }}>{profile.fullName || profile.email}</b></div>
         </div>
-        <Link href={ROUTES.account} className="on" aria-current="page"><User className="i" aria-hidden /> {t('account.profile')}</Link>
+        <Link href={ROUTES.account} className={dossierTab ? undefined : 'on'} aria-current={dossierTab ? undefined : 'page'}><User className="i" aria-hidden /> {t('account.profile')}</Link>
+        <Link href={ROUTES.accountDossiers} className={dossierTab ? 'on' : undefined} aria-current={dossierTab ? 'page' : undefined}><FolderOpen className="i" aria-hidden /> {t('myDossier.tab')}</Link>
         <Link href={ROUTES.favorites}><Star className="i" aria-hidden /> {t('account.favs')} <span className="badge b-brand" style={{ marginLeft: 'auto' }}>{ids.length}</span></Link>
         <button type="button" onClick={logout} style={{ color: 'var(--danger)' }}><LogOut className="i" aria-hidden /> {t('account.logout')}</button>
       </aside>
-      <ProfileForm profile={profile} />
+      {dossierTab ? <MyDossiers /> : <ProfileForm profile={profile} />}
     </>
   );
 }

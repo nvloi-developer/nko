@@ -1,4 +1,6 @@
 // Single source of permissions (seeded into `permissions`). Mirrored in frontend/src/shared/constants/permissions.ts.
+// Dossier status config, document library and the sales dashboard are super_admin only, like the screens below.
+// Lead/dossier visibility: an admin only ever sees rows assigned to them, whatever they are granted.
 // "Admins" and "Permissions" screens are NOT here: they are tied to super_admin and can never be granted.
 export const PERMISSION_RESOURCES = {
   DASHBOARD: 'dashboard',
@@ -7,6 +9,7 @@ export const PERMISSION_RESOURCES = {
   REGION: 'region',
   SERVICE_PACKAGE: 'service_package',
   LEAD: 'lead',
+  DOSSIER: 'dossier',
   STUDENT: 'student',
   AUDIT_LOG: 'audit_log',
 } as const;
@@ -30,7 +33,8 @@ export const PERMISSION_MATRIX: Readonly<Record<PermissionResource, readonly Per
   major: CRUD,
   region: CRUD,
   service_package: CRUD,
-  lead: ['read', 'update', 'export'],
+  lead: ['read', 'create', 'update', 'export'],
+  dossier: ['read', 'create', 'update', 'export'],
   student: ['read', 'update', 'export'],
   audit_log: ['read'],
 };
@@ -54,8 +58,13 @@ export const PERMISSIONS = {
   SERVICE_PACKAGE_UPDATE: 'service_package:update',
   SERVICE_PACKAGE_DELETE: 'service_package:delete',
   LEAD_READ: 'lead:read',
+  LEAD_CREATE: 'lead:create',
   LEAD_UPDATE: 'lead:update',
   LEAD_EXPORT: 'lead:export',
+  DOSSIER_READ: 'dossier:read',
+  DOSSIER_CREATE: 'dossier:create',
+  DOSSIER_UPDATE: 'dossier:update',
+  DOSSIER_EXPORT: 'dossier:export',
   STUDENT_READ: 'student:read',
   STUDENT_UPDATE: 'student:update',
   STUDENT_EXPORT: 'student:export',
@@ -81,6 +90,7 @@ export const DEMO_ADMIN_PERMISSIONS: readonly PermissionCode[] = [
   PERMISSIONS.MAJOR_READ, PERMISSIONS.MAJOR_CREATE, PERMISSIONS.MAJOR_UPDATE, PERMISSIONS.MAJOR_DELETE,
   PERMISSIONS.REGION_READ, PERMISSIONS.REGION_CREATE, PERMISSIONS.REGION_UPDATE, PERMISSIONS.REGION_DELETE,
   PERMISSIONS.SERVICE_PACKAGE_READ, PERMISSIONS.SERVICE_PACKAGE_CREATE, PERMISSIONS.SERVICE_PACKAGE_UPDATE, PERMISSIONS.SERVICE_PACKAGE_DELETE,
-  PERMISSIONS.LEAD_READ, PERMISSIONS.LEAD_UPDATE, PERMISSIONS.LEAD_EXPORT,
+  PERMISSIONS.LEAD_READ, PERMISSIONS.LEAD_CREATE, PERMISSIONS.LEAD_UPDATE, PERMISSIONS.LEAD_EXPORT,
+  PERMISSIONS.DOSSIER_READ, PERMISSIONS.DOSSIER_CREATE, PERMISSIONS.DOSSIER_UPDATE, PERMISSIONS.DOSSIER_EXPORT,
   PERMISSIONS.STUDENT_READ, PERMISSIONS.STUDENT_EXPORT,
 ];

@@ -15,6 +15,8 @@ import '@/shared/ui/styles/tokens.css';
 import '@/shared/ui/styles/components.css';
 import '@/shared/ui/styles/overrides.css';
 import '@/shared/ui/styles/utilities.css';
+import '@/shared/ui/styles/dossier.css';
+import '@/shared/ui/styles/radius.css';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

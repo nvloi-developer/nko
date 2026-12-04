@@ -52,7 +52,16 @@ export type InstructionLanguage = (typeof InstructionLanguage)[keyof typeof Inst
 export const VisaType = { D4: 'D4', D2: 'D2' } as const;
 export type VisaType = (typeof VisaType)[keyof typeof VisaType];
 
-export const LeadStatus = { NEW: 'NEW', CONTACTED: 'CONTACTED', CONVERTED: 'CONVERTED', CLOSED: 'CLOSED' } as const;
+export const LeadStatus = {
+  NEW: 'NEW',
+  CONTACTING: 'CONTACTING',
+  CONSULTED: 'CONSULTED',
+  CONSIDERING: 'CONSIDERING',
+  NURTURE: 'NURTURE',
+  LOST: 'LOST',
+  /** Set by "Tạo hồ sơ" only. Converted leads leave the Leads screen but stay for metrics. */
+  CONVERTED: 'CONVERTED',
+} as const;
 export type LeadStatus = (typeof LeadStatus)[keyof typeof LeadStatus];
 
 export const LeadSource = {
@@ -60,8 +69,66 @@ export const LeadSource = {
   SERVICE_PACKAGE: 'SERVICE_PACKAGE',
   SCHOOL_DETAIL: 'SCHOOL_DETAIL',
   SCHOOL_COMPARE: 'SCHOOL_COMPARE',
+  HOTLINE: 'HOTLINE',
+  WALK_IN: 'WALK_IN',
+  REFERRAL: 'REFERRAL',
+  FACEBOOK: 'FACEBOOK',
+  ZALO: 'ZALO',
+  OTHER: 'OTHER',
 } as const;
 export type LeadSource = (typeof LeadSource)[keyof typeof LeadSource];
+/** Sources of the website forms (shown as "Website"); the rest are typed in by staff. */
+export const WEB_LEAD_SOURCES: readonly LeadSource[] = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE'];
+export const MANUAL_LEAD_SOURCES: readonly LeadSource[] = ['HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'];
+
+export const LeadActivityType = {
+  CREATED: 'CREATED',
+  CALL: 'CALL',
+  ZALO: 'ZALO',
+  MEETING: 'MEETING',
+  EMAIL: 'EMAIL',
+  NOTE: 'NOTE',
+  STATUS_CHANGE: 'STATUS_CHANGE',
+  ASSIGN: 'ASSIGN',
+  CONVERTED: 'CONVERTED',
+} as const;
+export type LeadActivityType = (typeof LeadActivityType)[keyof typeof LeadActivityType];
+/** Contact log entries staff can add by hand. The others are written by the system. */
+export const MANUAL_LEAD_ACTIVITY_TYPES: readonly LeadActivityType[] = ['CALL', 'ZALO', 'MEETING', 'EMAIL', 'NOTE'];
+
+export const DossierPhase = { A: 'A', B: 'B', C: 'C', D: 'D', E: 'E', F: 'F', G: 'G' } as const;
+export type DossierPhase = (typeof DossierPhase)[keyof typeof DossierPhase];
+
+export const DossierStatusKind = { NORMAL: 'NORMAL', SUCCESS_END: 'SUCCESS_END', FAIL_END: 'FAIL_END' } as const;
+export type DossierStatusKind = (typeof DossierStatusKind)[keyof typeof DossierStatusKind];
+
+export const DossierEventType = {
+  CREATED: 'CREATED',
+  STATUS_CHANGE: 'STATUS_CHANGE',
+  CALL: 'CALL',
+  EMAIL: 'EMAIL',
+  NOTE: 'NOTE',
+  FLAG: 'FLAG',
+  WITHDRAWN: 'WITHDRAWN',
+  REASSIGNED: 'REASSIGNED',
+  RELINKED: 'RELINKED',
+  DOCUMENT: 'DOCUMENT',
+  EDITED: 'EDITED',
+} as const;
+export type DossierEventType = (typeof DossierEventType)[keyof typeof DossierEventType];
+
+export const DocumentRequirement = { REQUIRED: 'REQUIRED', OPTIONAL: 'OPTIONAL' } as const;
+export type DocumentRequirement = (typeof DocumentRequirement)[keyof typeof DocumentRequirement];
+
+export const DossierDocumentStatus = { MISSING: 'MISSING', SUBMITTED: 'SUBMITTED', APPROVED: 'APPROVED', NEEDS_FIX: 'NEEDS_FIX' } as const;
+export type DossierDocumentStatus = (typeof DossierDocumentStatus)[keyof typeof DossierDocumentStatus];
+
+export const DossierFlag = { NEED_MORE: 'NEED_MORE', ON_HOLD: 'ON_HOLD' } as const;
+export type DossierFlag = (typeof DossierFlag)[keyof typeof DossierFlag];
+
+/** Email templates that are not tied to a status. */
+export const EmailTemplateKey = { NEED_MORE: 'NEED_MORE', WITHDRAWN: 'WITHDRAWN' } as const;
+export type EmailTemplateKey = (typeof EmailTemplateKey)[keyof typeof EmailTemplateKey];
 
 export const AuditAction = {
   CREATE: 'CREATE',

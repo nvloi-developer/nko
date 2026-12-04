@@ -29,10 +29,10 @@ export interface SeededAccounts {
 
 const P = (...codes: string[]) => codes as PermissionCode[];
 const STAFF: { email: string; name: string; locked?: boolean; team: 'consult' | 'content' | 'manager'; perms: PermissionCode[] }[] = [
-  { email: 'tuvan.ha@nko.vn', name: 'Trần Thu Hà', team: 'consult', perms: P('dashboard:read', 'lead:read', 'lead:update', 'lead:export', 'student:read', 'student:update', 'school:read') },
-  { email: 'tuvan.huy@nko.vn', name: 'Lê Quang Huy', team: 'consult', perms: P('dashboard:read', 'lead:read', 'lead:update', 'student:read', 'school:read') },
+  { email: 'tuvan.ha@nko.vn', name: 'Trần Thu Hà', team: 'consult', perms: P('dashboard:read', 'lead:read', 'lead:create', 'lead:update', 'lead:export', 'dossier:read', 'dossier:create', 'dossier:update', 'dossier:export', 'student:read', 'student:update', 'school:read') },
+  { email: 'tuvan.huy@nko.vn', name: 'Lê Quang Huy', team: 'consult', perms: P('dashboard:read', 'lead:read', 'lead:create', 'lead:update', 'dossier:read', 'dossier:create', 'dossier:update', 'student:read', 'school:read') },
   { email: 'noidung.mai@nko.vn', name: 'Phạm Ngọc Mai', team: 'content', perms: P('dashboard:read', 'school:read', 'school:create', 'school:update', 'major:read', 'major:create', 'major:update', 'region:read', 'region:update', 'service_package:read', 'service_package:update') },
-  { email: 'quanly.khoa@nko.vn', name: 'Đỗ Minh Khoa', team: 'manager', perms: P('dashboard:read', 'lead:read', 'lead:export', 'student:read', 'student:export', 'audit_log:read', 'school:read', 'service_package:read') },
+  { email: 'quanly.khoa@nko.vn', name: 'Đỗ Minh Khoa', team: 'manager', perms: P('dashboard:read', 'lead:read', 'lead:export', 'dossier:read', 'dossier:export', 'student:read', 'student:export', 'audit_log:read', 'school:read', 'service_package:read') },
   { email: 'tuvan.tam@nko.vn', name: 'Vũ Thanh Tâm', team: 'consult', locked: true, perms: P('dashboard:read', 'lead:read', 'lead:update', 'student:read') },
 ];
 

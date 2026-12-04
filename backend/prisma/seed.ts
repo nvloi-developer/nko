@@ -1,11 +1,13 @@
 /**
  * Seed (DATABASE_DESIGN §5) — fills nko-dev like a system already in use. Run: npm run seed
  *
- *  Reference data   permissions, 13 regions, 28 majors (1 inactive), 6 service packages, Storage bucket
+ *  Reference data   permissions, 13 regions, 28 majors (1 inactive), 6 service packages, Storage buckets
+ *  Dossier config   24 statuses, 15 document types + requirement matrix, flag/withdraw email templates (only when empty)
  *  Accounts         3 demo accounts (SEED_* env) + 5 staff admins + ~150 demo students (@demo.nko.vn)
  *  Schools          ~74 schools ("[Mẫu]" names — sample numbers), programs, scholarships, galleries;
  *                   6 featured, a few DRAFT / ARCHIVED
- *  Demo activity    favourites, ~450 leads with interests + status history, audit trail, 90 days of analytics
+ *  Demo activity    favourites, ~450 leads (web + typed in, assignee, contact log), dossiers for converted leads,
+ *                   audit trail, 90 days of analytics
  *
  * Idempotent: reference data and schools are upserted; demo activity rows carry a marker (ids "5eed…",
  * audit IP 203.0.113.x) and are replaced on each run. Data created in the CMS/website is never touched.
@@ -17,6 +19,8 @@ import { seedAccounts } from './seed/steps/accounts';
 import { seedSchools } from './seed/steps/schools';
 import { loadRefs, seedAuditTrail, seedFavorites, seedLeads } from './seed/steps/activity';
 import { seedAnalytics } from './seed/steps/analytics';
+import { seedDossierConfig, seedDossierStorage } from './seed/steps/dossier-config';
+import { seedDossiers } from './seed/steps/dossiers';
 
 async function main() {
   const started = Date.now();
@@ -24,6 +28,8 @@ async function main() {
   await seedCatalog();
   await seedPackages();
   await seedStorage();
+  await seedDossierStorage();
+  await seedDossierConfig();
   const accounts = await seedAccounts();
   await seedSchools({ superAdminId: accounts.superAdmin?.id ?? null, editorIds: accounts.contentEditors.map((u) => u.id) });
 
@@ -31,6 +37,7 @@ async function main() {
     const { schools, packages } = await loadRefs();
     await seedFavorites(accounts, schools);
     const leadAudits = await seedLeads(accounts, schools, packages);
+    await seedDossiers(accounts, schools);
     await seedAuditTrail(accounts, leadAudits);
     await seedAnalytics(schools);
   }

@@ -10,6 +10,8 @@ import '@/shared/ui/styles/tokens.css';
 import '@/shared/ui/styles/components.css';
 import '@/shared/ui/styles/overrides.css';
 import '@/shared/ui/styles/utilities.css';
+import '@/shared/ui/styles/dossier.css';
+import '@/shared/ui/styles/radius.css';
 
 export const metadata: Metadata = {
   title: { default: 'CMS NKO', template: '%s · CMS NKO' },

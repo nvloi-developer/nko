@@ -1004,6 +1004,20 @@
             }
           },
           {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "today",
+                "late",
+                "unassigned"
+              ]
+            }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -1011,9 +1025,12 @@
               "type": "string",
               "enum": [
                 "NEW",
-                "CONTACTED",
-                "CONVERTED",
-                "CLOSED"
+                "CONTACTING",
+                "CONSULTED",
+                "CONSIDERING",
+                "NURTURE",
+                "LOST",
+                "CONVERTED"
               ]
             }
           },
@@ -1033,14 +1050,173 @@
             "name": "source",
             "required": false,
             "in": "query",
+            "description": "A LeadSource, or WEBSITE for all web form sources",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid, or \"none\" for unassigned (super_admin only)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (inclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "ISO date (exclusive)",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      },
+      "post": {
+        "operationId": "AdminLeadsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/summary": {
+      "get": {
+        "operationId": "AdminLeadsController_summary_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "tab",
+            "required": false,
+            "in": "query",
             "schema": {
               "type": "string",
               "enum": [
-                "HOME_HERO",
-                "SERVICE_PACKAGE",
-                "SCHOOL_DETAIL",
-                "SCHOOL_COMPARE"
+                "all",
+                "today",
+                "late",
+                "unassigned"
               ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONTACTING",
+                "CONSULTED",
+                "CONSIDERING",
+                "NURTURE",
+                "LOST",
+                "CONVERTED"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "description": "A LeadSource, or WEBSITE for all web form sources",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid, or \"none\" for unassigned (super_admin only)",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1111,6 +1287,20 @@
             }
           },
           {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "today",
+                "late",
+                "unassigned"
+              ]
+            }
+          },
+          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -1118,9 +1308,12 @@
               "type": "string",
               "enum": [
                 "NEW",
-                "CONTACTED",
-                "CONVERTED",
-                "CLOSED"
+                "CONTACTING",
+                "CONSULTED",
+                "CONSIDERING",
+                "NURTURE",
+                "LOST",
+                "CONVERTED"
               ]
             }
           },
@@ -1140,14 +1333,18 @@
             "name": "source",
             "required": false,
             "in": "query",
+            "description": "A LeadSource, or WEBSITE for all web form sources",
             "schema": {
-              "type": "string",
-              "enum": [
-                "HOME_HERO",
-                "SERVICE_PACKAGE",
-                "SCHOOL_DETAIL",
-                "SCHOOL_COMPARE"
-              ]
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid, or \"none\" for unassigned (super_admin only)",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1260,6 +1457,120 @@
         ]
       }
     },
+    "/api/v1/admin/leads/{id}/assignee": {
+      "patch": {
+        "operationId": "AdminLeadsController_assign_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignLeadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}/next-contact": {
+      "patch": {
+        "operationId": "AdminLeadsController_nextContact_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NextContactRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/leads/{id}/activities": {
+      "post": {
+        "operationId": "AdminLeadsController_activity_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadActivityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/leads"
+        ]
+      }
+    },
     "/api/v1/admin/leads/{id}/note": {
       "patch": {
         "operationId": "AdminLeadsController_note_v1",
@@ -1295,6 +1606,1836 @@
         ],
         "tags": [
           "admin/leads"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers": {
+      "get": {
+        "operationId": "AdminDossiersController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "need",
+                "hold",
+                "stale",
+                "closed"
+              ]
+            }
+          },
+          {
+            "name": "phase",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "statusId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid or \"none\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intakeYear",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "intakeMonth",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MARCH",
+                "JUNE",
+                "SEPTEMBER",
+                "DECEMBER"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      },
+      "post": {
+        "operationId": "AdminDossiersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDossierRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/summary": {
+      "get": {
+        "operationId": "AdminDossiersController_summary_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "need",
+                "hold",
+                "stale",
+                "closed"
+              ]
+            }
+          },
+          {
+            "name": "phase",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "statusId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid or \"none\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intakeYear",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "intakeMonth",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MARCH",
+                "JUNE",
+                "SEPTEMBER",
+                "DECEMBER"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/export": {
+      "get": {
+        "operationId": "AdminDossiersController_export_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "need",
+                "hold",
+                "stale",
+                "closed"
+              ]
+            }
+          },
+          {
+            "name": "phase",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "statusId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assigneeId",
+            "required": false,
+            "in": "query",
+            "description": "uuid or \"none\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intakeYear",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "intakeMonth",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MARCH",
+                "JUNE",
+                "SEPTEMBER",
+                "DECEMBER"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/conversion-preview": {
+      "get": {
+        "operationId": "AdminDossiersController_preview_v1",
+        "parameters": [
+          {
+            "name": "leadId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "track",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "STUDY_FROM_VN",
+                "MAJOR_IN_KR"
+              ]
+            }
+          },
+          {
+            "name": "studyLevel",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LANGUAGE",
+                "COLLEGE",
+                "BACHELOR",
+                "MASTER",
+                "DOCTOR"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}": {
+      "get": {
+        "operationId": "AdminDossiersController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminDossiersController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDossierRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/status": {
+      "post": {
+        "operationId": "AdminDossiersController_status_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/undo": {
+      "post": {
+        "operationId": "AdminDossiersController_undo_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UndoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/flags": {
+      "post": {
+        "operationId": "AdminDossiersController_flag_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/withdraw": {
+      "post": {
+        "operationId": "AdminDossiersController_withdraw_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/relink": {
+      "post": {
+        "operationId": "AdminDossiersController_relink_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/assignee": {
+      "patch": {
+        "operationId": "AdminDossiersController_reassign_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReassignRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/student": {
+      "patch": {
+        "operationId": "AdminDossiersController_link_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkStudentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/notes": {
+      "post": {
+        "operationId": "AdminDossiersController_note_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/documents": {
+      "post": {
+        "operationId": "AdminDossiersController_addDocument_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDocumentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/documents/{docId}/review": {
+      "post": {
+        "operationId": "AdminDossiersController_review_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewDocumentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/documents/{docId}/upload-url": {
+      "post": {
+        "operationId": "AdminDossiersController_uploadUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/documents/{docId}/files": {
+      "post": {
+        "operationId": "AdminDossiersController_confirm_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossiers/{id}/files/{fileId}/url": {
+      "get": {
+        "operationId": "AdminDossiersController_fileUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossiers"
+        ]
+      }
+    },
+    "/api/v1/admin/dossier-statuses": {
+      "get": {
+        "operationId": "DossierStatusesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      },
+      "post": {
+        "operationId": "DossierStatusesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      }
+    },
+    "/api/v1/admin/dossier-statuses/order": {
+      "put": {
+        "operationId": "DossierStatusesController_reorder_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      }
+    },
+    "/api/v1/admin/dossier-statuses/templates": {
+      "get": {
+        "operationId": "DossierStatusesController_templates_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      }
+    },
+    "/api/v1/admin/dossier-statuses/templates/{key}": {
+      "patch": {
+        "operationId": "DossierStatusesController_template_v1",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      }
+    },
+    "/api/v1/admin/dossier-statuses/{id}": {
+      "patch": {
+        "operationId": "DossierStatusesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      },
+      "delete": {
+        "operationId": "DossierStatusesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/dossier-statuses"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/types": {
+      "get": {
+        "operationId": "DocumentLibraryController_types_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      },
+      "post": {
+        "operationId": "DocumentLibraryController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTypeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/types/{id}": {
+      "patch": {
+        "operationId": "DocumentLibraryController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentTypeUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/types/{id}/form-upload-url": {
+      "post": {
+        "operationId": "DocumentLibraryController_formUpload_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/types/{id}/form": {
+      "put": {
+        "operationId": "DocumentLibraryController_setForm_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormSetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/types/{id}/form-url": {
+      "get": {
+        "operationId": "DocumentLibraryController_formUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/document-library/matrix": {
+      "get": {
+        "operationId": "DocumentLibraryController_matrix_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      },
+      "put": {
+        "operationId": "DocumentLibraryController_saveMatrix_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatrixRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/document-library"
+        ]
+      }
+    },
+    "/api/v1/admin/sales/dashboard": {
+      "get": {
+        "operationId": "SalesController_get_v1",
+        "parameters": [
+          {
+            "name": "range",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30d",
+                "month",
+                "quarter"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/sales"
+        ]
+      }
+    },
+    "/api/v1/admin/sales/options": {
+      "get": {
+        "operationId": "SalesController_options_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/sales"
+        ]
+      }
+    },
+    "/api/v1/admin/sales/workload/{id}": {
+      "get": {
+        "operationId": "SalesController_workload_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/sales"
+        ]
+      }
+    },
+    "/api/v1/admin/sales/handover": {
+      "post": {
+        "operationId": "SalesController_handover_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandoverRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/sales"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers": {
+      "get": {
+        "operationId": "MyDossiersController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}": {
+      "get": {
+        "operationId": "MyDossiersController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}/consent": {
+      "post": {
+        "operationId": "MyDossiersController_consent_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}/documents/{docId}/upload-url": {
+      "post": {
+        "operationId": "MyDossiersController_uploadUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}/documents/{docId}/files": {
+      "post": {
+        "operationId": "MyDossiersController_confirm_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}/documents/{docId}/form-url": {
+      "get": {
+        "operationId": "MyDossiersController_formUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/dossiers/{id}/files/{fileId}/url": {
+      "get": {
+        "operationId": "MyDossiersController_fileUrl_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
         ]
       }
     },
@@ -2821,7 +4962,13 @@
               "HOME_HERO",
               "SERVICE_PACKAGE",
               "SCHOOL_DETAIL",
-              "SCHOOL_COMPARE"
+              "SCHOOL_COMPARE",
+              "HOTLINE",
+              "WALK_IN",
+              "REFERRAL",
+              "FACEBOOK",
+              "ZALO",
+              "OTHER"
             ]
           },
           "servicePackageId": {
@@ -2848,6 +4995,66 @@
           "consent"
         ]
       },
+      "Object": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateLeadRequest": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "studyLevel": {
+            "type": "string",
+            "enum": [
+              "LANGUAGE",
+              "COLLEGE",
+              "BACHELOR",
+              "MASTER",
+              "DOCTOR"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "HOTLINE",
+              "WALK_IN",
+              "REFERRAL",
+              "FACEBOOK",
+              "ZALO",
+              "OTHER"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "assigneeId": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "fullName",
+          "phone",
+          "track",
+          "studyLevel",
+          "source"
+        ]
+      },
       "ChangeLeadStatusRequest": {
         "type": "object",
         "properties": {
@@ -2855,14 +5062,65 @@
             "type": "string",
             "enum": [
               "NEW",
-              "CONTACTED",
-              "CONVERTED",
-              "CLOSED"
+              "CONTACTING",
+              "CONSULTED",
+              "CONSIDERING",
+              "NURTURE",
+              "LOST"
             ]
+          },
+          "nextContactAt": {
+            "type": "string",
+            "description": "YYYY-MM-DD — required for CONSIDERING / NURTURE"
+          },
+          "lostReason": {
+            "type": "string",
+            "description": "Required for LOST"
           }
         },
         "required": [
           "status"
+        ]
+      },
+      "AssignLeadRequest": {
+        "type": "object",
+        "properties": {
+          "assigneeId": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "NextContactRequest": {
+        "type": "object",
+        "properties": {
+          "nextContactAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "YYYY-MM-DD"
+          }
+        }
+      },
+      "LeadActivityRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "CALL",
+              "ZALO",
+              "MEETING",
+              "EMAIL",
+              "NOTE"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "note"
         ]
       },
       "LeadNoteRequest": {
@@ -2873,6 +5131,585 @@
             "nullable": true
           }
         }
+      },
+      "CreateDossierRequest": {
+        "type": "object",
+        "properties": {
+          "schoolId": {
+            "type": "object",
+            "nullable": true
+          },
+          "major": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeYear": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeMonth": {
+            "type": "string",
+            "enum": [
+              "MARCH",
+              "JUNE",
+              "SEPTEMBER",
+              "DECEMBER"
+            ],
+            "nullable": true
+          },
+          "leadId": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "studyLevel": {
+            "type": "string",
+            "enum": [
+              "LANGUAGE",
+              "COLLEGE",
+              "BACHELOR",
+              "MASTER",
+              "DOCTOR"
+            ]
+          },
+          "email": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "leadId",
+          "track",
+          "studyLevel"
+        ]
+      },
+      "UpdateDossierRequest": {
+        "type": "object",
+        "properties": {
+          "schoolId": {
+            "type": "object",
+            "nullable": true
+          },
+          "major": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeYear": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeMonth": {
+            "type": "string",
+            "enum": [
+              "MARCH",
+              "JUNE",
+              "SEPTEMBER",
+              "DECEMBER"
+            ],
+            "nullable": true
+          },
+          "version": {
+            "type": "number"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "ChangeStatusRequest": {
+        "type": "object",
+        "properties": {
+          "toStatusId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "called": {
+            "type": "boolean"
+          },
+          "callNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "toStatusId",
+          "version"
+        ]
+      },
+      "UndoRequest": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventId"
+        ]
+      },
+      "FlagRequest": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "type": "string",
+            "enum": [
+              "NEED_MORE",
+              "ON_HOLD"
+            ]
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flag",
+          "on"
+        ]
+      },
+      "WithdrawRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "RelinkRequest": {
+        "type": "object",
+        "properties": {
+          "schoolId": {
+            "type": "object",
+            "nullable": true
+          },
+          "major": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeYear": {
+            "type": "object",
+            "nullable": true
+          },
+          "intakeMonth": {
+            "type": "string",
+            "enum": [
+              "MARCH",
+              "JUNE",
+              "SEPTEMBER",
+              "DECEMBER"
+            ],
+            "nullable": true
+          },
+          "keepPaid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "keepPaid"
+        ]
+      },
+      "ReassignRequest": {
+        "type": "object",
+        "properties": {
+          "assigneeId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assigneeId"
+        ]
+      },
+      "LinkStudentRequest": {
+        "type": "object",
+        "properties": {
+          "studentId": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "NoteRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ]
+      },
+      "AddDocumentRequest": {
+        "type": "object",
+        "properties": {
+          "documentTypeId": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string",
+            "enum": [
+              "REQUIRED",
+              "OPTIONAL"
+            ]
+          }
+        },
+        "required": [
+          "documentTypeId",
+          "requirement"
+        ]
+      },
+      "ReviewDocumentRequest": {
+        "type": "object",
+        "properties": {
+          "approve": {
+            "type": "boolean"
+          },
+          "feedback": {
+            "type": "string"
+          },
+          "raiseFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "approve"
+        ]
+      },
+      "FileUploadRequest": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          },
+          "size": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType",
+          "size"
+        ]
+      },
+      "FileConfirmRequest": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          },
+          "size": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType",
+          "size",
+          "path"
+        ]
+      },
+      "StatusCreateRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          },
+          "forVn": {
+            "type": "boolean"
+          },
+          "forKr": {
+            "type": "boolean"
+          },
+          "requiresCall": {
+            "type": "boolean"
+          },
+          "emailEnabled": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "SUCCESS_END",
+              "FAIL_END"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "phase"
+        ]
+      },
+      "ReorderRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "TemplateUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "StatusUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ]
+          },
+          "forVn": {
+            "type": "boolean"
+          },
+          "forKr": {
+            "type": "boolean"
+          },
+          "requiresCall": {
+            "type": "boolean"
+          },
+          "emailEnabled": {
+            "type": "boolean"
+          },
+          "emailSubject": {
+            "type": "string"
+          },
+          "emailBody": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "SUCCESS_END",
+              "FAIL_END"
+            ]
+          },
+          "isHidden": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DocumentTypeRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "DocumentTypeUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "object",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FormUploadRequest": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "application/msword",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ]
+          },
+          "size": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "fileName",
+          "contentType",
+          "size"
+        ]
+      },
+      "FormSetRequest": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "object",
+            "nullable": true
+          },
+          "fileName": {
+            "type": "object",
+            "nullable": true
+          }
+        }
+      },
+      "RuleItem": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "string",
+            "enum": [
+              "STUDY_FROM_VN",
+              "MAJOR_IN_KR"
+            ]
+          },
+          "studyLevel": {
+            "type": "string",
+            "enum": [
+              "LANGUAGE",
+              "COLLEGE",
+              "BACHELOR",
+              "MASTER",
+              "DOCTOR"
+            ]
+          },
+          "documentTypeId": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string",
+            "enum": [
+              "REQUIRED",
+              "OPTIONAL"
+            ]
+          }
+        },
+        "required": [
+          "track",
+          "studyLevel",
+          "documentTypeId",
+          "requirement"
+        ]
+      },
+      "MatrixRequest": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RuleItem"
+            }
+          }
+        },
+        "required": [
+          "rules"
+        ]
+      },
+      "HandoverRequest": {
+        "type": "object",
+        "properties": {
+          "fromId": {
+            "type": "string"
+          },
+          "toId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fromId",
+          "toId"
+        ]
       },
       "UpdateMeRequest": {
         "type": "object",

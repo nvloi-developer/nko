@@ -31,3 +31,25 @@ export const UPLOAD_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'i
 export const STORAGE_BUCKET_PUBLIC_MEDIA = 'public-media';
 
 export const PASSWORD_MIN_LENGTH = 8;
+
+// ───────────── Leads & dossiers ─────────────
+/** A web lead still "Mới" after this long is flagged red. */
+export const LEAD_NEW_FLAG_HOURS = 24;
+/** An open dossier with no status change for this long counts as stale on the dashboard. */
+export const DOSSIER_STALE_DAYS = 7;
+/** Status emails wait this long so staff can undo a wrong move. */
+export const DOSSIER_UNDO_WINDOW_MS = 5 * 60_000;
+export const STORAGE_BUCKET_DOSSIER_FILES = 'dossier-files';
+export const DOSSIER_FILE_MAX_BYTES = 10 * 1024 * 1024;
+export const DOSSIER_FILE_ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'] as const;
+export const DOCUMENT_FORM_ALLOWED_TYPES = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+] as const;
+/** Signed links to view a private file live this long. */
+export const DOSSIER_FILE_VIEW_TTL_SECONDS = 60;
+export const OUTBOX_POLL_INTERVAL_MS = 30_000;
+export const OUTBOX_BATCH_SIZE = 20;
+export const OUTBOX_MAX_ATTEMPTS = 5;
+export const DOSSIER_CODE_PREFIX = 'HS';

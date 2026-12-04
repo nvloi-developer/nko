@@ -110,9 +110,12 @@ enum VisaType {
 
 enum LeadStatus {
   NEW
-  CONTACTED
+  CONTACTING
+  CONSULTED
+  CONSIDERING
+  NURTURE
+  LOST
   CONVERTED
-  CLOSED
 
   @@map("lead_status")
 }
@@ -122,6 +125,12 @@ enum LeadSource {
   SERVICE_PACKAGE
   SCHOOL_DETAIL
   SCHOOL_COMPARE
+  HOTLINE
+  WALK_IN
+  REFERRAL
+  FACEBOOK
+  ZALO
+  OTHER
 
   @@map("lead_source")
 }
@@ -137,6 +146,81 @@ enum AuditAction {
   LOGIN
 
   @@map("audit_action")
+}
+
+enum LeadActivityType {
+  CREATED
+  CALL
+  ZALO
+  MEETING
+  EMAIL
+  NOTE
+  STATUS_CHANGE
+  ASSIGN
+  CONVERTED
+
+  @@map("lead_activity_type")
+}
+
+enum DossierPhase {
+  A
+  B
+  C
+  D
+  E
+  F
+  G
+
+  @@map("dossier_phase")
+}
+
+enum DossierStatusKind {
+  NORMAL
+  SUCCESS_END
+  FAIL_END
+
+  @@map("dossier_status_kind")
+}
+
+enum DossierEventType {
+  CREATED
+  STATUS_CHANGE
+  CALL
+  EMAIL
+  NOTE
+  FLAG
+  WITHDRAWN
+  REASSIGNED
+  RELINKED
+  DOCUMENT
+  EDITED
+
+  @@map("dossier_event_type")
+}
+
+enum DocumentRequirement {
+  REQUIRED
+  OPTIONAL
+
+  @@map("document_requirement")
+}
+
+enum DossierDocumentStatus {
+  MISSING
+  SUBMITTED
+  APPROVED
+  NEEDS_FIX
+
+  @@map("dossier_document_status")
+}
+
+enum EmailOutboxStatus {
+  PENDING
+  CANCELLED
+  SENT
+  FAILED
+
+  @@map("email_outbox_status")
 }
 
 enum AnalyticsEventType {
@@ -168,6 +252,15 @@ model Profile {
   auditLogs          AuditLog[]
   leads              Lead[]
   favoriteSchools    FavoriteSchool[]
+  assignedLeads      Lead[]           @relation("LeadAssignee")
+  createdLeads       Lead[]           @relation("LeadCreator")
+  leadActivities     LeadActivity[]
+  dossiers           Dossier[]        @relation("DossierStudent")
+  assignedDossiers   Dossier[]        @relation("DossierAssignee")
+  createdDossiers    Dossier[]        @relation("DossierCreator")
+  dossierEvents      DossierEvent[]
+  uploadedFiles      DossierFile[]
+  fileAccessLogs     FileAccessLog[]
 
   @@index([role, createdAt(sort: Desc)])
   @@index([profileType])
@@ -314,6 +407,7 @@ model School {
   media         SchoolMedia[]
   favorites     FavoriteSchool[]
   leadInterests LeadInterest[]
+  dossiers      Dossier[]
 
   @@index([status, isFeatured, featuredOrder])
   @@index([regionId])
@@ -518,14 +612,26 @@ model Lead {
   lastInterestAt  DateTime   @default(now()) @map("last_interest_at") @db.Timestamptz(6)
   status          LeadStatus @default(NEW)
   internalNote    String?    @map("internal_note")
-  consentedAt     DateTime   @map("consented_at") @db.Timestamptz(6)
+  /// Web form consent time. Null for leads typed in by staff (hotline, walk-in…).
+  consentedAt     DateTime?  @map("consented_at") @db.Timestamptz(6)
   userId          String?    @map("user_id") @db.Uuid
+  email           String?
+  assigneeId      String?    @map("assignee_id") @db.Uuid
+  nextContactAt   DateTime?  @map("next_contact_at") @db.Date
+  lostReason      String?    @map("lost_reason")
+  createdById     String?    @map("created_by") @db.Uuid
+  convertedAt     DateTime?  @map("converted_at") @db.Timestamptz(6)
   createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  user      Profile?       @relation(fields: [userId], references: [id], onDelete: SetNull)
-  interests LeadInterest[]
+  user       Profile?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  assignee   Profile?       @relation("LeadAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  createdBy  Profile?       @relation("LeadCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  interests  LeadInterest[]
+  activities LeadActivity[]
+  dossiers   Dossier[]
 
+  @@index([assigneeId, status])
   @@index([status, createdAt(sort: Desc)])
   @@index([track, createdAt(sort: Desc)])
   @@index([source])
@@ -550,6 +656,259 @@ model LeadInterest {
   @@index([schoolId])
   @@index([servicePackageId])
   @@map("lead_interests")
+}
+
+model LeadActivity {
+  id         BigInt           @id @default(autoincrement())
+  leadId     String           @map("lead_id") @db.Uuid
+  actorId    String?          @map("actor_id") @db.Uuid
+  type       LeadActivityType
+  fromStatus LeadStatus?      @map("from_status")
+  toStatus   LeadStatus?      @map("to_status")
+  note       String?
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lead  Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  actor Profile? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([leadId, createdAt(sort: Desc)])
+  @@map("lead_activities")
+}
+
+// ───────────── Dossiers (hồ sơ du học) ─────────────
+
+/// Configurable status list (super admin). Each track uses the visible rows flagged for it, in sort order.
+model DossierStatus {
+  id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  phase        DossierPhase
+  sortOrder    Int               @map("sort_order")
+  forVn        Boolean           @default(true) @map("for_vn")
+  forKr        Boolean           @default(true) @map("for_kr")
+  requiresCall Boolean           @default(false) @map("requires_call")
+  emailEnabled Boolean           @default(true) @map("email_enabled")
+  emailSubject String            @map("email_subject")
+  emailBody    String            @map("email_body")
+  kind         DossierStatusKind @default(NORMAL)
+  /// Statuses sharing a group are alternatives (e.g. accepted / conditional / rejected); the first one is the main path.
+  branchGroup  String?           @map("branch_group")
+  /// Reaching it sets the dossier's paid flag (NKO service fee).
+  marksPaid    Boolean           @default(false) @map("marks_paid")
+  /// A setback (rejected, visa refused): staff choose a new linked dossier or a failed end.
+  isSetback    Boolean           @default(false) @map("is_setback")
+  isHidden     Boolean           @default(false) @map("is_hidden")
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  dossiers   Dossier[]
+  eventsFrom DossierEvent[] @relation("EventFromStatus")
+  eventsTo   DossierEvent[] @relation("EventToStatus")
+
+  @@index([sortOrder])
+  @@map("dossier_statuses")
+}
+
+/// Email templates that are not tied to a status: NEED_MORE (flag), WITHDRAWN.
+model EmailTemplate {
+  key       String   @id
+  name      String
+  enabled   Boolean  @default(true)
+  subject   String
+  body      String
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("email_templates")
+}
+
+model DossierCodeCounter {
+  year Int @id @db.SmallInt
+  last Int @default(0)
+
+  @@map("dossier_code_counters")
+}
+
+model Dossier {
+  id                String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code              String       @unique
+  leadId            String?      @map("lead_id") @db.Uuid
+  studentId         String?      @map("student_id") @db.Uuid
+  fullName          String       @map("full_name")
+  phone             String
+  phoneNormalized   String       @map("phone_normalized")
+  email             String?
+  source            LeadSource?
+  track             Track
+  studyLevel        StudyLevel   @map("study_level")
+  schoolId          String?      @map("school_id") @db.Uuid
+  major             String?
+  intakeYear        Int?         @map("intake_year") @db.SmallInt
+  intakeMonth       IntakeMonth? @map("intake_month")
+  statusId          String       @map("status_id") @db.Uuid
+  statusChangedAt   DateTime     @default(now()) @map("status_changed_at") @db.Timestamptz(6)
+  needMore          Boolean      @default(false) @map("need_more")
+  onHold            Boolean      @default(false) @map("on_hold")
+  paid              Boolean      @default(false)
+  withdrawnAt       DateTime?    @map("withdrawn_at") @db.Timestamptz(6)
+  withdrawnReason   String?      @map("withdrawn_reason")
+  closedAt          DateTime?    @map("closed_at") @db.Timestamptz(6)
+  assigneeId        String?      @map("assignee_id") @db.Uuid
+  previousDossierId String?      @unique @map("previous_dossier_id") @db.Uuid
+  uploadConsentedAt DateTime?    @map("upload_consented_at") @db.Timestamptz(6)
+  createdById       String?      @map("created_by") @db.Uuid
+  version           Int          @default(1)
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  lead            Lead?             @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  student         Profile?          @relation("DossierStudent", fields: [studentId], references: [id], onDelete: SetNull)
+  school          School?           @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+  status          DossierStatus     @relation(fields: [statusId], references: [id], onDelete: Restrict)
+  assignee        Profile?          @relation("DossierAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  createdBy       Profile?          @relation("DossierCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  previousDossier Dossier?          @relation("DossierRelink", fields: [previousDossierId], references: [id], onDelete: SetNull)
+  nextDossier     Dossier?          @relation("DossierRelink")
+  events          DossierEvent[]
+  documents       DossierDocument[]
+  outbox          EmailOutbox[]
+
+  @@index([assigneeId, closedAt])
+  @@index([statusId])
+  @@index([studentId])
+  @@index([closedAt, statusChangedAt])
+  @@index([phoneNormalized])
+  @@map("dossiers")
+}
+
+model DossierEvent {
+  id           BigInt           @id @default(autoincrement())
+  dossierId    String           @map("dossier_id") @db.Uuid
+  actorId      String?          @map("actor_id") @db.Uuid
+  /// true when the actor is the student (uploads), false for staff, actor null = system.
+  byStudent    Boolean          @default(false) @map("by_student")
+  type         DossierEventType
+  fromStatusId String?          @map("from_status_id") @db.Uuid
+  toStatusId   String?          @map("to_status_id") @db.Uuid
+  note         String?
+  /// Internal notes and call notes are never shown to the student.
+  isInternal   Boolean          @default(false) @map("is_internal")
+  meta         Json?
+  undoneAt     DateTime?        @map("undone_at") @db.Timestamptz(6)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  dossier    Dossier        @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+  actor      Profile?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  fromStatus DossierStatus? @relation("EventFromStatus", fields: [fromStatusId], references: [id], onDelete: SetNull)
+  toStatus   DossierStatus? @relation("EventToStatus", fields: [toStatusId], references: [id], onDelete: SetNull)
+  outbox     EmailOutbox[]
+
+  @@index([dossierId, createdAt(sort: Desc)])
+  @@map("dossier_events")
+}
+
+/// Global library of document types (super admin).
+model DocumentType {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  guide        String?
+  formFilePath String?  @map("form_file_path")
+  formFileName String?  @map("form_file_name")
+  sortOrder    Int      @default(0) @map("sort_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  requirements DocumentRequirementRule[]
+  documents    DossierDocument[]
+
+  @@map("document_types")
+}
+
+/// Which documents each track × level needs. Copied into a dossier when it is created.
+model DocumentRequirementRule {
+  track          Track
+  studyLevel     StudyLevel          @map("study_level")
+  documentTypeId String              @map("document_type_id") @db.Uuid
+  requirement    DocumentRequirement
+
+  documentType DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+
+  @@id([track, studyLevel, documentTypeId])
+  @@map("document_requirements")
+}
+
+model DossierDocument {
+  id             String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  dossierId      String                @map("dossier_id") @db.Uuid
+  documentTypeId String                @map("document_type_id") @db.Uuid
+  requirement    DocumentRequirement
+  status         DossierDocumentStatus @default(MISSING)
+  feedback       String?
+  sortOrder      Int                   @default(0) @map("sort_order")
+  reviewedAt     DateTime?             @map("reviewed_at") @db.Timestamptz(6)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  dossier      Dossier       @relation(fields: [dossierId], references: [id], onDelete: Cascade)
+  documentType DocumentType  @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+  files        DossierFile[]
+
+  @@unique([dossierId, documentTypeId])
+  @@map("dossier_documents")
+}
+
+model DossierFile {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  documentId   String    @map("document_id") @db.Uuid
+  storagePath  String    @map("storage_path")
+  fileName     String    @map("file_name")
+  mimeType     String    @map("mime_type")
+  sizeBytes    Int       @map("size_bytes")
+  uploadedById String?   @map("uploaded_by") @db.Uuid
+  byStudent    Boolean   @default(false) @map("by_student")
+  deletedAt    DateTime? @map("deleted_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  document   DossierDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  uploadedBy Profile?        @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  accessLogs FileAccessLog[]
+
+  @@index([documentId, createdAt(sort: Desc)])
+  @@map("dossier_files")
+}
+
+model FileAccessLog {
+  id        BigInt   @id @default(autoincrement())
+  fileId    String   @map("file_id") @db.Uuid
+  actorId   String?  @map("actor_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  file  DossierFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  actor Profile?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([fileId, createdAt(sort: Desc)])
+  @@map("file_access_logs")
+}
+
+/// Emails wait here until send_after (5-minute undo window), then the worker sends them over SMTP.
+model EmailOutbox {
+  id        BigInt            @id @default(autoincrement())
+  dossierId String?           @map("dossier_id") @db.Uuid
+  eventId   BigInt?           @map("event_id")
+  toEmail   String            @map("to_email")
+  subject   String
+  body      String
+  status    EmailOutboxStatus @default(PENDING)
+  sendAfter DateTime          @map("send_after") @db.Timestamptz(6)
+  attempts  Int               @default(0)
+  lastError String?           @map("last_error")
+  sentAt    DateTime?         @map("sent_at") @db.Timestamptz(6)
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  dossier Dossier?      @relation(fields: [dossierId], references: [id], onDelete: SetNull)
+  event   DossierEvent? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([status, sendAfter])
+  @@map("email_outbox")
 }
 
 // ───────────── Analytics ─────────────

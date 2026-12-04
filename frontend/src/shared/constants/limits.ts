@@ -30,3 +30,15 @@ export const TUITION_RANGE_KEYS = Object.keys(TUITION_RANGES) as TuitionRange[];
 
 /** Revalidate window for public data; CMS edits revalidate tags immediately. */
 export const PUBLIC_REVALIDATE_SECONDS = 3600;
+
+// Hồ sơ du học — mirrors backend shared/domain/constants/limits.ts
+export const DOSSIER_FILE_MAX_BYTES = 10 * 1024 * 1024;
+export const DOSSIER_FILE_ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'] as const;
+export const DOCUMENT_FORM_ALLOWED_TYPES = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+] as const;
+/** A status change can be undone (and its email cancelled) for this long. */
+export const DOSSIER_UNDO_WINDOW_MS = 5 * 60_000;
+export const DOSSIER_STALE_DAYS = 7;

@@ -149,7 +149,10 @@ describe('NKO API (e2e)', () => {
     await http.get('/api/v1/admin/leads').set('Authorization', `Bearer ${studentToken}`).expect(403);
     await http.get('/api/v1/admin/audit-logs').set('Authorization', `Bearer ${adminToken}`).expect(403); // not granted to demo admin
     await http.get('/api/v1/admin/admins').set('Authorization', `Bearer ${adminToken}`).expect(403); // super admin only
-    const leads = await http.get('/api/v1/admin/leads').set('Authorization', `Bearer ${adminToken}`).expect(200);
+    // web leads are unassigned: only super_admin sees them until they are given to a consultant
+    const mine = await http.get('/api/v1/admin/leads').set('Authorization', `Bearer ${adminToken}`).expect(200);
+    expect(mine.body.meta.total).toBe(0);
+    const leads = await http.get('/api/v1/admin/leads').set('Authorization', `Bearer ${superToken}`).expect(200);
     expect(leads.body.meta.total).toBe(2);
     const merged = leads.body.data.find((l: { phone: string }) => l.phone === '+84987654321');
     expect(merged.interestCount).toBe(2);
@@ -157,15 +160,16 @@ describe('NKO API (e2e)', () => {
 
   it('admin: lead status flow + audit log in the same transaction', async () => {
     const lead = await prisma.lead.findFirstOrThrow({ where: { phoneNormalized: '+84911222333' } });
-    const auth = { Authorization: `Bearer ${adminToken}` };
-    await http.patch(`/api/v1/admin/leads/${lead.id}/status`).set(auth).send({ status: 'CONVERTED' }).expect(422);
-    await http.patch(`/api/v1/admin/leads/${lead.id}/status`).set(auth).send({ status: 'CONTACTED' }).expect(200);
+    const auth = { Authorization: `Bearer ${superToken}` };
+    await http.patch(`/api/v1/admin/leads/${lead.id}/status`).set({ Authorization: `Bearer ${adminToken}` }).send({ status: 'CONTACTING' }).expect(404); // not assigned to them
+    await http.patch(`/api/v1/admin/leads/${lead.id}/status`).set(auth).send({ status: 'CONVERTED' }).expect(400);
+    await http.patch(`/api/v1/admin/leads/${lead.id}/status`).set(auth).send({ status: 'CONTACTING' }).expect(200);
     const log = await prisma.auditLog.findFirst({ where: { resource: 'lead', resourceId: lead.id, action: 'STATUS_CHANGE' } });
     expect(log).not.toBeNull();
   });
 
   it('admin: export xlsx', async () => {
-    const r = await http.get('/api/v1/admin/leads/export').set('Authorization', `Bearer ${adminToken}`)
+    const r = await http.get('/api/v1/admin/leads/export').set('Authorization', `Bearer ${superToken}`)
       .buffer(true).parse((res, cb) => { const chunks: Buffer[] = []; res.on('data', (c: Buffer) => chunks.push(c)); res.on('end', () => cb(null, Buffer.concat(chunks))); })
       .expect(200);
     expect(r.headers['content-type']).toContain('spreadsheetml');

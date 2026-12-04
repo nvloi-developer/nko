@@ -58,7 +58,7 @@ describe('SubmitLeadUseCase', () => {
     await uc.execute({ ...base, source: 'HOME_HERO' }, null);
     now = new Date('2026-12-12T10:00:00Z');
     expect((await uc.execute({ ...base, source: 'HOME_HERO' }, null)).merged).toBe(false);
-    repo.leads[1].status = 'CLOSED';
+    repo.leads[1].status = 'LOST';
     expect((await uc.execute({ ...base, source: 'HOME_HERO' }, null)).merged).toBe(false);
     expect(repo.leads).toHaveLength(3);
   });

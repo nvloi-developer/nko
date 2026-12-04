@@ -1,13 +1,13 @@
 /**
  * Demo activity so the CMS and dashboard look like a system in use:
- * favourites, ~450 leads (with interests and a believable status history) and the audit trail.
+ * favourites, ~450 leads (web + typed in by staff, with assignee, contact log and status history) and the audit trail.
  * Every row it writes is recognisable (lead ids start with "5eed", audit IPs are 203.0.113.x — the
  * RFC 5737 documentation range), so each run first deletes its own previous rows and nothing else.
  */
 import { LeadSource, LeadStatus, Locale, Prisma, StudyLevel, Track, VisaType } from '@prisma/client';
 import { normalizePhone } from '../../../src/modules/leads/domain/lead';
 import { log, NOW, prisma, seedData } from '../lib/context';
-import { chance, createRng, DAY_MS, int, pick, Rng, seedUuid, SEED_UUID_PREFIX, weighted } from '../lib/random';
+import { ascii, chance, createRng, DAY_MS, int, pick, Rng, seedUuid, SEED_UUID_PREFIX, weighted } from '../lib/random';
 import { vietnameseName, vietnamesePhone } from '../data/people';
 import type { SeededAccounts, SeededUser } from './accounts';
 
@@ -66,32 +66,19 @@ export async function seedFavorites(acc: SeededAccounts, schools: SchoolRef[]) {
 
 // ───────────── Leads ─────────────
 
-const NOTES: Record<Exclude<LeadStatus, 'NEW'>, string[]> = {
-  CONTACTED: [
-    'Đã gọi, bạn hẹn tối nay gọi lại để bàn với bố mẹ.',
-    'Đã tư vấn qua Zalo, gửi danh sách 5 trường phù hợp.',
-    'Gọi lần 1 không nghe máy, đã nhắn Zalo.',
-    'Đang chờ bạn gửi bảng điểm THPT để đánh giá hồ sơ.',
-    'Quan tâm hệ tiếng kỳ tháng 3, hỏi kỹ về chứng minh tài chính.',
-    'Hẹn lên văn phòng thứ 7 tuần này.',
-    'Đã gửi báo giá gói hồ sơ, bạn đang cân nhắc.',
-  ],
-  CONVERTED: [
-    'Đã ký hợp đồng gói hồ sơ, đang chuẩn bị giấy tờ.',
-    'Đã đóng phí, nộp hồ sơ kỳ tháng 9.',
-    'Chốt gói trọn gói, phụ huynh đã chuyển khoản đợt 1.',
-    'Đã có thư mời nhập học, chuẩn bị xin visa D-4.',
-    'Ký hợp đồng gói lên chuyên ngành, đang luyện TOPIK 4.',
-  ],
-  CLOSED: [
-    'Gọi 3 lần không liên lạc được.',
-    'Bạn đã chọn trung tâm khác.',
-    'Gia đình chưa đủ điều kiện tài chính, hẹn năm sau.',
-    'Số điện thoại không đúng.',
-    'Bạn đổi ý, muốn đi Nhật.',
-    'Chỉ hỏi thông tin, chưa có nhu cầu.',
-  ],
-};
+const CONTACT_NOTES = [
+  'Đã gọi, bạn hẹn tối nay gọi lại để bàn với bố mẹ.',
+  'Đã tư vấn qua Zalo, gửi danh sách 5 trường phù hợp.',
+  'Gọi lần 1 không nghe máy, đã nhắn Zalo.',
+  'Đang chờ bạn gửi bảng điểm THPT để đánh giá hồ sơ.',
+  'Quan tâm hệ tiếng kỳ tháng 3, hỏi kỹ về chứng minh tài chính.',
+  'Hẹn lên văn phòng thứ 7 tuần này.',
+  'Đã gửi báo giá gói hồ sơ, bạn đang cân nhắc.',
+  'Tư vấn tại văn phòng, so sánh hai trường bạn thích. Cần thêm thời gian cân nhắc học phí.',
+  'Dự định đi năm sau, hẹn liên hệ lại sau Tết.',
+];
+const LOST_REASONS = ['Chọn trung tâm khác', 'Không đủ tài chính', 'Hoãn kế hoạch du học', 'Không liên lạc được', 'Không đủ điều kiện', 'Khác'];
+const MANUAL_SOURCES: LeadSource[] = ['HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'];
 
 function levelFor(r: Rng, track: Track): StudyLevel {
   return track === 'STUDY_FROM_VN'
@@ -100,34 +87,52 @@ function levelFor(r: Rng, track: Track): StudyLevel {
 }
 
 function statusFor(r: Rng, ageDays: number): LeadStatus {
-  if (ageDays < 2) return 'NEW';
-  if (ageDays < 7) return weighted<LeadStatus>(r, [['NEW', 50], ['CONTACTED', 50]]);
-  if (ageDays < 30) return weighted<LeadStatus>(r, [['NEW', 10], ['CONTACTED', 45], ['CONVERTED', 20], ['CLOSED', 25]]);
-  return weighted<LeadStatus>(r, [['NEW', 3], ['CONTACTED', 22], ['CONVERTED', 35], ['CLOSED', 40]]);
+  if (ageDays < 2) return weighted<LeadStatus>(r, [['NEW', 75], ['CONTACTING', 25]]);
+  if (ageDays < 7) return weighted<LeadStatus>(r, [['NEW', 35], ['CONTACTING', 40], ['CONSULTED', 20], ['CONSIDERING', 5]]);
+  if (ageDays < 30) return weighted<LeadStatus>(r, [['NEW', 6], ['CONTACTING', 20], ['CONSULTED', 15], ['CONSIDERING', 12], ['NURTURE', 5], ['CONVERTED', 20], ['LOST', 22]]);
+  return weighted<LeadStatus>(r, [['NEW', 2], ['CONTACTING', 6], ['CONSULTED', 7], ['CONSIDERING', 6], ['NURTURE', 11], ['CONVERTED', 32], ['LOST', 36]]);
+}
+
+/** Steps a lead went through to reach its status (free moves, but a believable order). */
+function pathTo(r: Rng, status: LeadStatus): LeadStatus[] {
+  switch (status) {
+    case 'NEW': return [];
+    case 'CONTACTING': return ['CONTACTING'];
+    case 'CONSULTED': return ['CONTACTING', 'CONSULTED'];
+    case 'CONSIDERING': return ['CONTACTING', 'CONSULTED', 'CONSIDERING'];
+    case 'NURTURE': return ['CONTACTING', 'CONSULTED', 'NURTURE'];
+    case 'CONVERTED': return chance(r, 0.5) ? ['CONTACTING', 'CONSULTED', 'CONSIDERING'] : ['CONTACTING', 'CONSULTED'];
+    case 'LOST': return chance(r, 0.5) ? ['CONTACTING', 'LOST'] : ['CONTACTING', 'CONSULTED', 'LOST'];
+  }
 }
 
 interface AuditRow { at: Date; actor: SeededUser | null; action: Prisma.AuditLogCreateManyInput['action']; resource: string; resourceId?: string | null; summary: string; before?: object | null; after?: object | null }
 
 export async function seedLeads(acc: SeededAccounts, schools: SchoolRef[], packages: PackageRef[]): Promise<AuditRow[]> {
   const r = createRng(23);
+  await prisma.$executeRawUnsafe(`DELETE FROM dossiers WHERE id::text LIKE '${SEED_UUID_PREFIX}%'`);
   await prisma.$executeRawUnsafe(`DELETE FROM leads WHERE id::text LIKE '${SEED_UUID_PREFIX}%'`);
   if (!schools.length) return [];
 
   const leads: Prisma.LeadCreateManyInput[] = [];
   const interests: Prisma.LeadInterestCreateManyInput[] = [];
+  const activities: Prisma.LeadActivityCreateManyInput[] = [];
   const audits: AuditRow[] = [];
   const closedPeople: { fullName: string; phone: string; e164: string }[] = [];
   const consultants = acc.consultants.length ? acc.consultants : [acc.superAdmin].filter((x): x is SeededUser => !!x);
   const lockedSince = NOW.getTime() - 45 * DAY_MS;
+  const today = Date.UTC(NOW.getUTCFullYear(), NOW.getUTCMonth(), NOW.getUTCDate());
+  const dateOnly = (offsetDays: number) => new Date(today + offsetDays * DAY_MS);
 
   for (let i = 0; i < LEAD_COUNT; i++) {
     const id = seedUuid('lead', i);
     const ageDays = Math.floor(180 * Math.pow(r(), 1.5));
-    const dayStart = Date.UTC(NOW.getUTCFullYear(), NOW.getUTCMonth(), NOW.getUTCDate()) - ageDays * DAY_MS;
+    const dayStart = today - ageDays * DAY_MS;
     const createdAt = minDate(vnDaytime(r, dayStart), new Date(NOW.getTime() - 5 * 60_000));
+    const manual = chance(r, 0.3);
 
     // Who: a registered student (25%), a returning person whose old lead was closed (4%), or a new visitor.
-    const student = chance(r, 0.25) ? pick(r, acc.students.filter((s) => s.createdAt < createdAt && s.phone)) : undefined;
+    const student = !manual && chance(r, 0.25) ? pick(r, acc.students.filter((s) => s.createdAt < createdAt && s.phone)) : undefined;
     let person: { fullName: string; phone: string; e164: string };
     if (student?.phone) person = { fullName: student.fullName, phone: student.phone, e164: normalizePhone(student.phone) };
     else if (closedPeople.length && chance(r, 0.04)) person = pick(r, closedPeople);
@@ -136,57 +141,77 @@ export async function seedLeads(acc: SeededAccounts, schools: SchoolRef[], packa
       const ph = vietnamesePhone(r);
       person = { fullName: n.fullName, phone: ph.display, e164: normalizePhone(ph.display) };
     }
+    const email = student?.email ?? (chance(r, 0.55) ? `${ascii(person.fullName).replace(/\s+/g, '.')}${int(r, 1, 99)}@demo.nko.vn` : null);
 
     const track: Track = student?.profileType ?? weighted<Track>(r, [['STUDY_FROM_VN', 75], ['MAJOR_IN_KR', 25]]);
     const studyLevel = levelFor(r, track);
     const visaType: VisaType = chance(r, 0.05) ? (studyLevel === 'LANGUAGE' ? 'D2' : 'D4') : studyLevel === 'LANGUAGE' ? 'D4' : 'D2';
-    const locale: Locale = student?.locale ?? weighted<Locale>(r, [['vi', 90], ['en', 6], ['ko', 4]]);
-
-    // Interests: the first one creates the lead, later ones (within the 7-day merge window) were merged into it.
-    const count = weighted(r, [[1, 65], [2, 25], [3, 10]] as const);
-    let at = createdAt;
-    const trackPackages = packages.filter((p) => p.track === track);
-    for (let k = 0; k < count && at <= NOW; k++) {
-      const source = weighted<LeadSource>(r, [['HOME_HERO', 30], ['SERVICE_PACKAGE', 30], ['SCHOOL_DETAIL', 30], ['SCHOOL_COMPARE', 10]]);
-      interests.push({
-        id: seedUuid('interest', i, k), leadId: id, source, locale, createdAt: at,
-        servicePackageId: source === 'SERVICE_PACKAGE' && trackPackages.length ? pick(r, trackPackages).id : null,
-        schoolId: source === 'SCHOOL_DETAIL' || source === 'SCHOOL_COMPARE' ? pickSchool(r, schools).id : null,
-      });
-      at = new Date(at.getTime() + int(r, 2, 6 * 24) * HOUR);
-    }
-    const mine = interests.filter((x) => x.leadId === id);
-    const lastInterestAt = mine[mine.length - 1].createdAt as Date;
-
-    // Status history → audit trail.
+    const locale: Locale = manual ? 'vi' : (student?.locale ?? weighted<Locale>(r, [['vi', 90], ['en', 6], ['ko', 4]]));
     const status = statusFor(r, ageDays);
-    let updatedAt = lastInterestAt;
-    const actorAt = (t: Date) => pick(r, consultants.filter((c) => !c.isLocked || t.getTime() < lockedSince)) ?? consultants[0];
-    if (status !== 'NEW') {
-      const contactedAt = minDate(new Date(createdAt.getTime() + int(r, 1, 72) * HOUR), new Date(NOW.getTime() - HOUR));
-      const actor = actorAt(contactedAt);
-      audits.push({ at: contactedAt, actor, action: 'STATUS_CHANGE', resource: 'lead', resourceId: id, summary: 'Đổi trạng thái lead NEW → CONTACTED', before: { status: 'NEW' }, after: { status: 'CONTACTED' } });
-      updatedAt = contactedAt;
-      if (status === 'CONVERTED' || status === 'CLOSED') {
-        const doneAt = minDate(new Date(contactedAt.getTime() + int(r, 1, 20) * DAY_MS), new Date(NOW.getTime() - 30 * 60_000));
-        audits.push({ at: doneAt, actor, action: 'STATUS_CHANGE', resource: 'lead', resourceId: id, summary: `Đổi trạng thái lead CONTACTED → ${status}`, before: { status: 'CONTACTED' }, after: { status } });
-        updatedAt = doneAt;
+    const owner = pick(r, consultants.filter((c) => !c.isLocked || createdAt.getTime() < lockedSince)) ?? consultants[0];
+
+    // Interests (web leads only): the first one creates the lead, later ones were merged into it (7-day window).
+    let source: LeadSource = pick(r, MANUAL_SOURCES);
+    let lastInterestAt = createdAt;
+    if (!manual) {
+      const count = weighted(r, [[1, 65], [2, 25], [3, 10]] as const);
+      let at = createdAt;
+      const trackPackages = packages.filter((p) => p.track === track);
+      for (let k = 0; k < count && at <= NOW; k++) {
+        const src = weighted<LeadSource>(r, [['HOME_HERO', 30], ['SERVICE_PACKAGE', 30], ['SCHOOL_DETAIL', 30], ['SCHOOL_COMPARE', 10]]);
+        if (k === 0) source = src;
+        interests.push({
+          id: seedUuid('interest', i, k), leadId: id, source: src, locale, createdAt: at,
+          servicePackageId: src === 'SERVICE_PACKAGE' && trackPackages.length ? pick(r, trackPackages).id : null,
+          schoolId: src === 'SCHOOL_DETAIL' || src === 'SCHOOL_COMPARE' ? pickSchool(r, schools).id : null,
+        });
+        lastInterestAt = at;
+        at = new Date(at.getTime() + int(r, 2, 6 * 24) * HOUR);
       }
     }
-    if (status === 'CLOSED' || status === 'CONVERTED') closedPeople.push(person);
+
+    // Assignment: staff-typed leads belong to their creator; web leads wait for the director to assign them.
+    const assigned = manual || status !== 'NEW' || chance(r, 0.45);
+    const assigneeId = assigned ? owner.id : null;
+    if (manual) activities.push({ leadId: id, actorId: owner.id, type: 'CREATED', toStatus: 'NEW', createdAt });
+    else if (assigned && acc.superAdmin) activities.push({ leadId: id, actorId: acc.superAdmin.id, type: 'ASSIGN', note: owner.id, createdAt: new Date(createdAt.getTime() + int(r, 10, 300) * 60_000) });
+
+    // Status history: a contact log entry before each move.
+    let at = createdAt;
+    let prev: LeadStatus = 'NEW';
+    let updatedAt = lastInterestAt;
+    let lostReason: string | null = null;
+    for (const step of pathTo(r, status)) {
+      at = minDate(new Date(at.getTime() + int(r, 2, step === 'CONTACTING' ? 30 : 96) * HOUR), new Date(NOW.getTime() - (status === 'CONVERTED' ? 2 * DAY_MS : HOUR)));
+      activities.push({ leadId: id, actorId: owner.id, type: weighted(r, [['CALL', 60], ['ZALO', 25], ['MEETING', 15]] as const), note: pick(r, CONTACT_NOTES), createdAt: new Date(at.getTime() - 5 * 60_000) });
+      if (step === 'LOST') lostReason = pick(r, LOST_REASONS);
+      activities.push({ leadId: id, actorId: owner.id, type: 'STATUS_CHANGE', fromStatus: prev, toStatus: step, note: step === 'LOST' ? lostReason : null, createdAt: at });
+      audits.push({ at, actor: owner, action: 'STATUS_CHANGE', resource: 'lead', resourceId: id, summary: `Đổi trạng thái lead ${prev} → ${step}`, before: { status: prev }, after: { status: step } });
+      prev = step;
+      updatedAt = at;
+    }
+    if (status === 'LOST' || status === 'CONVERTED') closedPeople.push(person);
+
+    const nextContactAt =
+      status === 'CONSIDERING' ? dateOnly(int(r, -4, 6))
+      : status === 'NURTURE' ? dateOnly(int(r, 20, 90))
+      : (status === 'CONTACTING' || status === 'CONSULTED') && chance(r, 0.6) ? dateOnly(int(r, -2, 5))
+      : null;
 
     leads.push({
-      id, fullName: person.fullName, phone: person.phone, phoneNormalized: person.e164, track, studyLevel, visaType,
-      source: mine[0].source, locale, lastInterestAt, status, consentedAt: createdAt, createdAt, updatedAt,
-      internalNote: status !== 'NEW' && chance(r, 0.75) ? pick(r, NOTES[status]) : null,
+      id, fullName: person.fullName, phone: person.phone, phoneNormalized: person.e164, email, track, studyLevel, visaType,
+      source, locale, lastInterestAt, status, consentedAt: manual ? null : createdAt, createdAt, updatedAt,
+      assigneeId, createdById: manual ? owner.id : null, nextContactAt, lostReason,
+      internalNote: manual && chance(r, 0.6) ? pick(r, CONTACT_NOTES) : null,
       userId: student?.id ?? null,
     });
   }
 
   for (let k = 0; k < leads.length; k += 1000) await prisma.lead.createMany({ data: leads.slice(k, k + 1000) });
   for (let k = 0; k < interests.length; k += 1000) await prisma.leadInterest.createMany({ data: interests.slice(k, k + 1000) });
+  for (let k = 0; k < activities.length; k += 1000) await prisma.leadActivity.createMany({ data: activities.slice(k, k + 1000) });
   const by = (s: LeadStatus) => leads.filter((l) => l.status === s).length;
-  log(`leads: ${leads.length} (NEW ${by('NEW')}, CONTACTED ${by('CONTACTED')}, CONVERTED ${by('CONVERTED')}, CLOSED ${by('CLOSED')}), interests: ${interests.length}`);
+  log(`leads: ${leads.length} (NEW ${by('NEW')}, CONTACTING ${by('CONTACTING')}, CONSULTED ${by('CONSULTED')}, CONSIDERING ${by('CONSIDERING')}, NURTURE ${by('NURTURE')}, CONVERTED ${by('CONVERTED')}, LOST ${by('LOST')}), interests: ${interests.length}, activities: ${activities.length}`);
   return audits;
 }
 

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -10,14 +10,26 @@ import { formatNumber, percentChange } from '@/shared/lib/format';
 import { Skeleton } from '@/shared/ui/states';
 import { useAdminSession } from '@/features/admin/shared/application/admin-session-provider';
 import { PageHeader } from '@/features/admin/shared/ui/page-header';
+import { PageTabs } from '@/features/admin/shared/ui/work-list';
 import { DASHBOARD_RANGES, KPI_KEYS, type DashboardCounts, type DashboardRange } from '../domain/dashboard';
 import { dashboardRepository } from '../infrastructure/dashboard.repository';
+import { SalesDashboard } from './sales-dashboard';
 
 const TrendChart = dynamic(() => import('./trend-chart').then((m) => m.TrendChart), { ssr: false, loading: () => <Skeleton style={{ height: 260 }} /> });
 const ICONS: Record<keyof DashboardCounts, LucideIcon> = { sessions: Eye, visitors: Users, pageViews: List, schoolSearches: Search, schoolViews: School, newLeads: Inbox, newStudents: User };
 
-/** /admin — KPIs for Today / 7 days / 30 days vs the previous period, 30-day trend, top 5 searched schools. */
+/** /admin — super admins get two tabs: "Tư vấn & hồ sơ" (default) and "Website"; other admins see the website stats. */
 export function DashboardView() {
+  const t = useTranslations('admin.sales');
+  const { session } = useAdminSession();
+  const [tab, setTab] = useState<'sales' | 'website'>('sales');
+  if (!session?.isSuperAdmin) return <WebsiteDashboard />;
+  const tabs = <PageTabs label={t('tabSales')} value={tab} onChange={setTab} items={[{ key: 'sales', label: t('tabSales') }, { key: 'website', label: t('tabWebsite') }]} />;
+  return tab === 'sales' ? <SalesDashboard tabs={tabs} /> : <WebsiteDashboard tabs={tabs} />;
+}
+
+/** Website stats: KPIs for Today / 7 days / 30 days vs the previous period, 30-day trend, top 5 searched schools. */
+function WebsiteDashboard({ tabs }: { tabs?: ReactNode }) {
   const t = useTranslations('admin.dashboard');
   const { can } = useAdminSession();
   const [range, setRange] = useState<DashboardRange>('today');
@@ -33,7 +45,8 @@ export function DashboardView() {
           {DASHBOARD_RANGES.map((r) => <a key={r} role="tab" tabIndex={0} aria-selected={range === r} className={range === r ? 'on' : undefined} onClick={() => setRange(r)} onKeyDown={(e) => e.key === 'Enter' && setRange(r)}>{t(`range.${r}`)}</a>)}
         </div>
       } />
-      <p className="small muted" style={{ margin: '-8px 0 14px' }}>{t('note')}</p>
+      {tabs}
+      <p className="small muted" style={{ margin: tabs ? '0 0 14px' : '-8px 0 14px' }}>{t('note')}</p>
       <div className="grid g4">
         {KPI_KEYS.map((k) => {
           const Icon = ICONS[k];

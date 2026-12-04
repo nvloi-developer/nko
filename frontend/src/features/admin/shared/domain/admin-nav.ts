@@ -3,10 +3,10 @@ import type { AccessRequirement, AdminSession } from './admin-session';
 import { canAccess } from './admin-session';
 
 /** Icon keys are mapped to lucide components in ui/nav-icons.tsx (domain stays framework-free). */
-export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'users' | 'history' | 'shield';
+export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'folder' | 'users' | 'sliders' | 'files' | 'history' | 'shield';
 
 export interface AdminNavItem {
-  key: 'dashboard' | 'schools' | 'majors' | 'regions' | 'packages' | 'leads' | 'students' | 'auditLogs' | 'admins';
+  key: 'dashboard' | 'schools' | 'majors' | 'regions' | 'packages' | 'leads' | 'dossiers' | 'students' | 'dossierStatuses' | 'documentLibrary' | 'auditLogs' | 'admins';
   href: string;
   icon: AdminNavIcon;
   access: AccessRequirement;
@@ -15,7 +15,7 @@ export interface AdminNavItem {
 }
 
 export interface AdminNavGroup {
-  key: 'groupOverview' | 'groupContent' | 'groupBusiness' | 'groupSystem';
+  key: 'groupOverview' | 'groupContent' | 'groupBusiness' | 'groupDossierConfig' | 'groupSystem';
   items: AdminNavItem[];
 }
 
@@ -35,7 +35,15 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     key: 'groupBusiness',
     items: [
       { key: 'leads', href: ADMIN_ROUTES.leads, icon: 'inbox', access: 'lead:read' },
+      { key: 'dossiers', href: ADMIN_ROUTES.dossiers, icon: 'folder', access: 'dossier:read' },
       { key: 'students', href: ADMIN_ROUTES.students, icon: 'users', access: 'student:read' },
+    ],
+  },
+  {
+    key: 'groupDossierConfig',
+    items: [
+      { key: 'dossierStatuses', href: ADMIN_ROUTES.dossierStatuses, icon: 'sliders', access: 'SUPER' },
+      { key: 'documentLibrary', href: ADMIN_ROUTES.documentLibrary, icon: 'files', access: 'SUPER' },
     ],
   },
   {

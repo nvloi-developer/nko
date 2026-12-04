@@ -1,0 +1,21 @@
+/* Soft corners (Ngọc, 05/12/2026) — CMS and website: frames 12px, buttons/inputs/chips 8px, badges 6px.
+   Loaded last so it wins over the square v1.3.0 corners. Round things (avatars, dots, switches) stay round. */
+:root { --r: 12px; --r-s: 8px; --r-xs: 6px; }
+.card, .cms .card, .box, .dhead, .rail, .modal, .ddm, .kpis .card, .tplprev, .upload, .sortable li, .lead-card, .pricing, .scard, .facts,
+.schol, .tscroll, .dd, .vcard, .acc .side, .sheet, .stucard, .tray, .about-art, .gallery div { border-radius: var(--r) !important; }
+.card.panel .tscroll, .cms .card .tscroll { border-radius: 0 !important; }
+.drawer { border-radius: var(--r) 0 0 var(--r) !important; }
+.modal .mh { border-radius: var(--r) var(--r) 0 0; }
+.btn, .btn-xs, .btn-sm, .btn-lg, .inp, select.inp, textarea.inp, .sel, .chip, .fchip, .chipbtn, .ibtn, .icon-btn, .lang-btn, .gbtn, .pager a,
+.undo, .toast, .toast2, .undo button, .backlink, .searchbar, .quick-search, .fsearch, .seg, .seg a, .ttab a, .stepper span, .menu > li > a,
+.dd a, .acc .side a, .cms .sb a, .ptype label, .slot { border-radius: var(--r-s) !important; }
+.abanner, .note-in, .warn-in, .bad-in, .ok-in { border-radius: var(--r-s); }
+.badge, .flagbad, .tagc, .hcnt, .ptabs .tc, .fchip.on .cnt, .var, .cms .sb a .new, .visa-auto, .ribbon, .scard .tags span { border-radius: var(--r-xs) !important; }
+.ptabs a.on { border-radius: var(--r-s) var(--r-s) 0 0; }
+.avatar, .srow .dot, .switch i, .tgl, .fab a, .step .n, .scard .fav { border-radius: 50% !important; }
+.switch i, .tgl { border-radius: 20px !important; }
+.minibar i:first-child { border-radius: 3px 0 0 3px; } .minibar i:last-child { border-radius: 0 3px 3px 0; }
+.hbars .bar { border-radius: 0 6px 6px 0; }
+.phasebar div i { border-radius: 4px; }
+.rail a.on { border-radius: 0; }
+.srow.cur { border-radius: var(--r-xs); }

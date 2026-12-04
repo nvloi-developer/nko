@@ -33,11 +33,34 @@ export type InstructionLanguage = (typeof INSTRUCTION_LANGUAGES)[number];
 export const VISA_TYPES = ['D4', 'D2'] as const;
 export type VisaType = (typeof VISA_TYPES)[number];
 
-export const LEAD_STATUSES = ['NEW', 'CONTACTED', 'CONVERTED', 'CLOSED'] as const;
+export const LEAD_STATUSES = ['NEW', 'CONTACTING', 'CONSULTED', 'CONSIDERING', 'NURTURE', 'LOST', 'CONVERTED'] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
+/** Statuses staff pick on the Leads screen (CONVERTED is set by "Tạo hồ sơ" only). */
+export const MANUAL_LEAD_STATUSES = ['NEW', 'CONTACTING', 'CONSULTED', 'CONSIDERING', 'NURTURE', 'LOST'] as const satisfies readonly LeadStatus[];
 
-export const LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE'] as const;
+export const LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE', 'HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
+/** Website form sources (shown together as "Website"); the rest are typed in by staff. */
+export const WEB_LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE'] as const satisfies readonly LeadSource[];
+export const MANUAL_LEAD_SOURCES = ['HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'] as const satisfies readonly LeadSource[];
+export const isWebSource = (s: LeadSource) => (WEB_LEAD_SOURCES as readonly LeadSource[]).includes(s);
+
+export const LEAD_ACTIVITY_TYPES = ['CREATED', 'CALL', 'ZALO', 'MEETING', 'EMAIL', 'NOTE', 'STATUS_CHANGE', 'ASSIGN', 'CONVERTED'] as const;
+export type LeadActivityType = (typeof LEAD_ACTIVITY_TYPES)[number];
+export const MANUAL_LEAD_ACTIVITY_TYPES = ['CALL', 'ZALO', 'MEETING', 'EMAIL', 'NOTE'] as const satisfies readonly LeadActivityType[];
+
+export const DOSSIER_PHASES = ['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const;
+export type DossierPhase = (typeof DOSSIER_PHASES)[number];
+export const DOSSIER_STATUS_KINDS = ['NORMAL', 'SUCCESS_END', 'FAIL_END'] as const;
+export type DossierStatusKind = (typeof DOSSIER_STATUS_KINDS)[number];
+export const DOSSIER_EVENT_TYPES = ['CREATED', 'STATUS_CHANGE', 'CALL', 'EMAIL', 'NOTE', 'FLAG', 'WITHDRAWN', 'REASSIGNED', 'RELINKED', 'DOCUMENT', 'EDITED'] as const;
+export type DossierEventType = (typeof DOSSIER_EVENT_TYPES)[number];
+export const DOCUMENT_REQUIREMENTS = ['REQUIRED', 'OPTIONAL'] as const;
+export type DocumentRequirement = (typeof DOCUMENT_REQUIREMENTS)[number];
+export const DOSSIER_DOCUMENT_STATUSES = ['MISSING', 'SUBMITTED', 'NEEDS_FIX', 'APPROVED'] as const;
+export type DossierDocumentStatus = (typeof DOSSIER_DOCUMENT_STATUSES)[number];
+export const DOSSIER_FLAGS = ['NEED_MORE', 'ON_HOLD'] as const;
+export type DossierFlag = (typeof DOSSIER_FLAGS)[number];
 
 export const SCHOOL_SORTS = ['RELEVANCE', 'TOP_TIER', 'TUITION_ASC', 'TUITION_DESC', 'TOPIK_ASC', 'TOPIK_DESC', 'NAME_ASC'] as const;
 export type SchoolSort = (typeof SCHOOL_SORTS)[number];
