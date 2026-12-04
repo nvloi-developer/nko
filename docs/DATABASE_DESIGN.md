@@ -1,0 +1,318 @@
+# NKO — Thiết kế cơ sở dữ liệu v1 (BẢN NHÁP v0.3)
+
+> Trạng thái: **NHÁP — chờ Ngọc chốt** cùng MASTER_PROMPT v0.3.
+> DB: Supabase PostgreSQL (Singapore). ORM: Prisma. Nguồn sự thật khi code: `backend/prisma/schema.prisma` — file này là bản thiết kế để duyệt.
+> Quy ước: bảng `snake_case` số nhiều, cột `snake_case`, khoá chính `uuid` (trừ bảng log dùng `bigint identity`), mọi bảng nghiệp vụ có `created_at`, `updated_at` (`timestamptz`).
+
+---
+
+## 1. Nguyên tắc thiết kế
+
+| Nguyên tắc | Áp dụng |
+|---|---|
+| **Chuẩn hoá (3NF)** | Dữ liệu không lặp: khu vực, ngành là bảng danh mục; học phí/TOPIK nằm ở chương trình, không chép lên trường. |
+| **Đa ngôn ngữ bằng bảng `_translations`** | Mỗi thực thể có nội dung hiển thị có một bảng dịch `(entity_id, locale)` với `vi` bắt buộc, `ko`/`en` tuỳ chọn → thiếu bản dịch thì API fallback `vi`. Thêm ngôn ngữ mới ở v2 không cần đổi schema (chỉ thêm giá trị enum `locale`). |
+| **Toàn vẹn ở tầng DB** | Khoá ngoại, `unique`, `check` (vd `topik_min between 0 and 6`, `tuition_amount >= 0`). Không chỉ dựa vào validate ở app. |
+| **ACID** | Ghi nhiều bảng (trường + bản dịch + chương trình + audit log) trong **một transaction** (Unit of Work ở backend). |
+| **Soft delete cho dữ liệu nghiệp vụ** | `schools`, `majors`, `regions`, `service_packages` có `deleted_at`; dữ liệu đã có lead tham chiếu không bị mất. Log/thống kê thì append-only. |
+| **Tiền là số nguyên** | `integer`/`bigint` theo đơn vị nhỏ nhất + `currency`. Không dùng float. |
+| **Lọc nhanh** | Index cho mọi cột lọc/sắp xếp của màn Tìm trường; GIN cho tìm kiếm tên (`pg_trgm`). |
+| **Audit** | Cột `created_by`/`updated_by` trên bảng nội dung + bảng `audit_logs` lưu trước/sau. |
+| **RLS bật trên mọi bảng `public`** | Chỉ backend (role service) truy cập; anon key không đọc/ghi được bảng nghiệp vụ. |
+
+---
+
+## 2. Enum (đồng bộ với constants ở frontend & backend)
+
+| Enum | Giá trị |
+|---|---|
+| `locale` | `vi`, `ko`, `en` |
+| `user_role` | `student`, `admin`, `super_admin` |
+| `track` (= loại hồ sơ) | `STUDY_FROM_VN`, `MAJOR_IN_KR` |
+| `study_level` | `LANGUAGE`, `COLLEGE`, `BACHELOR`, `MASTER`, `DOCTOR` |
+| `program_type` | `LANGUAGE`, `MAJOR` (suy ra từ `study_level`: `LANGUAGE` → `LANGUAGE`, còn lại → `MAJOR`) |
+| `school_top_tier` | `TOP1`, `TOP2`, `TOP3` — hạng của trường tại Hàn Quốc, admin chọn khi CRUD trường; null = chưa xếp hạng |
+| `school_ownership` | `NATIONAL`, `PUBLIC`, `PRIVATE` |
+| `content_status` | `DRAFT`, `PUBLISHED`, `ARCHIVED` |
+| `tuition_period` | `PER_TERM` (khoá tiếng 10 tuần), `PER_SEMESTER`, `PER_YEAR` |
+| `intake_month` | `MARCH`, `JUNE`, `SEPTEMBER`, `DECEMBER` |
+| `instruction_language` | `KOREAN`, `ENGLISH`, `KOREAN_ENGLISH` |
+| `visa_type` | `D4`, `D2` |
+| `lead_status` | `NEW`, `CONTACTED`, `CONVERTED`, `CLOSED` |
+| `lead_source` | `HOME_HERO`, `SERVICE_PACKAGE`, `SCHOOL_DETAIL`, `SCHOOL_COMPARE` |
+| `audit_action` | `CREATE`, `UPDATE`, `DELETE`, `RESTORE`, `STATUS_CHANGE`, `EXPORT`, `PERMISSION_CHANGE`, `LOGIN` |
+| `analytics_event_type` | `PAGE_VIEW`, `SCHOOL_SEARCH`, `SCHOOL_SEARCH_CLICK` (bấm mở trường từ kết quả tìm kiếm), `SCHOOL_VIEW` |
+
+---
+
+## 3. Sơ đồ quan hệ (rút gọn)
+
+```
+auth.users 1─1 profiles 1─n user_permissions n─1 permissions
+                 │
+                 ├─< audit_logs (actor_id)
+                 ├─< leads (user_id, nullable)
+                 └─< favorite_schools >── schools
+
+regions 1─n region_translations          majors 1─n major_translations
+   │                                         │
+   └─< schools >─ school_translations        │
+          │                                  │
+          ├─< school_programs >──────────────┘ (major_id, nullable cho LANGUAGE)
+          │       └─< school_program_translations
+          ├─< school_scholarships ─< school_scholarship_translations
+          ├─< school_media
+          └─< lead_interests (school_id, nullable)
+
+service_packages ─< service_package_translations
+       └─< service_package_items ─< service_package_item_translations
+       └─< lead_interests (service_package_id, nullable)
+
+leads 1─n lead_interests (mỗi lần gửi form = 1 dòng quan tâm)
+
+analytics_events (độc lập, append-only)
+```
+
+---
+
+## 4. Chi tiết bảng
+
+### 4.1 Người dùng, quyền, nhật ký
+
+**`profiles`** — 1–1 với `auth.users` (Supabase Auth quản lý mật khẩu, OAuth).
+| Cột | Kiểu | Ràng buộc / ghi chú |
+|---|---|---|
+| id | uuid | PK, = `auth.users.id`, FK on delete cascade |
+| email | text | unique, bản sao để tìm kiếm/xuất Excel |
+| full_name | text | not null |
+| phone | text | null |
+| role | user_role | not null, default `student` |
+| profile_type | track | null cho tới khi onboarding (chỉ student) |
+| preferred_locale | locale | default `vi` |
+| is_locked | boolean | default false |
+| last_login_at | timestamptz | null |
+| created_at / updated_at | timestamptz | |
+- Index: `(role, created_at desc)`, `(profile_type)`.
+- Trigger `on auth.users insert` → tạo `profiles` (role `student`). Admin do backend tạo qua Supabase Admin API rồi set role.
+
+**`permissions`** — danh mục quyền, **seed từ constants `PERMISSIONS`** (không sửa tay).
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| code | text | PK, dạng `resource:action`, vd `school:create` |
+| resource | text | `dashboard`, `school`, `major`, `region`, `service_package`, `lead`, `student`, `audit_log` |
+| action | text | `read`, `create`, `update`, `delete`, `export` |
+| sort_order | int | thứ tự hiển thị ma trận |
+- Danh sách v1 (19 quyền): `dashboard:read` · `school:read|create|update|delete` · `major:read|create|update|delete` · `region:read|create|update|delete` · `service_package:read|create|update|delete` · `lead:read|update|export` · `student:read|update|export` · `audit_log:read`.
+- Quản trị viên & Phân quyền **không** nằm trong bảng này — gắn cứng với role `super_admin` (không cấp được cho admin, tránh leo thang quyền).
+
+**`user_permissions`** — quyền cấp cho từng admin.
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| user_id | uuid | FK profiles, on delete cascade |
+| permission_code | text | FK permissions |
+| granted_by | uuid | FK profiles |
+| granted_at | timestamptz | default now() |
+- PK `(user_id, permission_code)`. Cập nhật quyền = thay toàn bộ tập quyền của user trong 1 transaction + 1 dòng audit `PERMISSION_CHANGE` (before/after).
+
+**`audit_logs`** — append-only, không update/delete.
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | bigint identity | PK |
+| actor_id | uuid | FK profiles, null nếu hệ thống |
+| actor_email | text | snapshot tại thời điểm thao tác |
+| action | audit_action | |
+| resource | text | trùng `permissions.resource` hoặc `admin`, `permission`, `auth` |
+| resource_id | text | id bản ghi bị tác động |
+| summary | text | mô tả ngắn, vd "Đổi trạng thái lead NEW → CONTACTED" |
+| changes | jsonb | `{ before: {...}, after: {...} }` — chỉ các field thay đổi; **không** lưu mật khẩu/token |
+| ip_address | inet | |
+| user_agent | text | |
+| created_at | timestamptz | |
+- Index: `(created_at desc)`, `(actor_id, created_at desc)`, `(resource, resource_id)`.
+
+### 4.2 Danh mục
+
+**`regions`**: id, `code` (unique: `SEOUL`, `GYEONGGI`, `DAEGU`, `BUSAN`, `OTHER`), sort_order, is_active, timestamps, deleted_at.
+**`region_translations`**: region_id, locale, name — PK `(region_id, locale)`.
+
+**`majors`**: id, `slug` (unique), sort_order, is_active, timestamps, deleted_at.
+**`major_translations`**: major_id, locale, name — PK `(major_id, locale)`; index trigram trên `name` để tìm trong bộ lọc.
+
+### 4.3 Trường (trọng tâm — phục vụ Tìm trường + Chi tiết trường)
+
+**`schools`** — dữ liệu không phụ thuộc ngôn ngữ.
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | uuid | PK |
+| slug | text | unique, URL `/truong-nganh/{slug}` |
+| korean_name | text | tên gốc tiếng Hàn (luôn hiển thị) |
+| region_id | uuid | FK regions |
+| city | text | thành phố/quận |
+| address | text | địa chỉ đầy đủ |
+| google_maps_url | text | null |
+| website_url | text | null |
+| ownership | school_ownership | null |
+| founded_year | smallint | check 1800–năm hiện tại |
+| top_tier | school_top_tier | null = chưa xếp hạng; dùng cho bộ lọc Top tier và sắp xếp "Phù hợp nhất" |
+| total_students | int | null |
+| international_students | int | null |
+| has_dormitory | boolean | default false |
+| dormitory_fee_min / dormitory_fee_max | int | KRW / học kỳ, null |
+| application_fee | int | KRW, null |
+| logo_url / cover_url | text | Supabase Storage |
+| is_featured | boolean | default false — nguồn cho API "trường nổi bật" |
+| featured_order | smallint | null; thứ tự trong 6 trường nổi bật |
+| status | content_status | default `DRAFT`; website chỉ thấy `PUBLISHED` |
+| published_at | timestamptz | null |
+| sort_order | int | default 0 |
+| created_by / updated_by | uuid | FK profiles |
+| created_at / updated_at / deleted_at | timestamptz | |
+- Index: `(status, is_featured, featured_order)`, `(region_id)`, `(top_tier)`, `(status, sort_order)`, trigram `korean_name`.
+- Check: `featured_order is null or is_featured = true`.
+
+**`school_translations`**
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| school_id | uuid | FK, cascade |
+| locale | locale | |
+| name | text | not null — tên theo ngôn ngữ |
+| short_description | text | 1–2 câu cho thẻ trường & SEO |
+| overview | text | tổng quan (văn bản nhiều đoạn, markdown-lite: đoạn + gạch đầu dòng) |
+| highlights | text[] | thế mạnh (gạch đầu dòng) |
+| admission_requirements | text | điều kiện tuyển sinh |
+| dormitory_info | text | KTX & chi phí sinh hoạt |
+| seo_title / seo_description | text | null → sinh từ name/short_description |
+- PK `(school_id, locale)`; trigram index trên `name` (tìm từ khoá theo cả 3 ngôn ngữ).
+
+**`school_programs`** — chương trình đào tạo; **đơn vị lọc của màn Tìm trường**.
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | uuid | PK |
+| school_id | uuid | FK, cascade |
+| level | study_level | |
+| program_type | program_type | **generated column** từ `level` |
+| major_id | uuid | FK majors; **bắt buộc null khi `level = LANGUAGE`**, not null khi khác (check) |
+| tuition_amount | int | ≥ 0 |
+| tuition_currency | text | `KRW` (mặc định) |
+| tuition_period | tuition_period | |
+| annual_tuition_krw | int | **generated/tính trong use case**: quy đổi về năm (PER_TERM ×4, PER_SEMESTER ×2) — dùng cho lọc & sắp xếp học phí |
+| topik_min | smallint | 0 = không yêu cầu; check 0–6 |
+| duration_months | smallint | null |
+| intakes | intake_month[] | kỳ nhập học |
+| instruction_language | instruction_language | default `KOREAN` |
+| is_active | boolean | default true |
+| sort_order | int | |
+| timestamps | | |
+- Index: `(school_id)`, `(level)`, `(major_id)`, `(annual_tuition_krw)`, `(topik_min)`, `(program_type)`.
+
+**`school_program_translations`**: program_id, locale, `name` (vd "Khoá tiếng Hàn chính quy", tên ngành tuỳ biến), `description`, `notes` (hạn nộp hồ sơ, yêu cầu riêng). PK `(program_id, locale)`.
+
+**`school_scholarships`**: id, school_id, `discount_percent` (smallint null, 0–100), sort_order, timestamps.
+**`school_scholarship_translations`**: scholarship_id, locale, `name`, `criteria`, `benefit`. PK `(scholarship_id, locale)`.
+
+**`school_media`**: id, school_id, `url`, `alt_text`, `sort_order`, created_at. (thư viện ảnh)
+
+#### Cách truy vấn Tìm trường (để duyệt logic)
+- Trường phải `status = PUBLISHED and deleted_at is null`.
+- `regionIds`, `topTiers`: lọc trực tiếp trên `schools` (OR trong nhóm).
+- `programTypes`, `levels`, `majorIds`, `tuitionRanges`, `topikLevels`: gom thành **một** điều kiện `EXISTS (select 1 from school_programs p where p.school_id = s.id and p.is_active and <tất cả điều kiện chương trình>)` → đảm bảo khớp cùng một chương trình.
+- `topikLevels`: **so khớp đúng mức** — `p.topik_min = any(:topikLevels)`; "Không yêu cầu" = `0`.
+- `keyword`: `ILIKE`/trigram trên `school_translations.name` (mọi locale) + `schools.korean_name`.
+- Dữ liệu thẻ (học phí từ, TOPIK từ) = `min(annual_tuition_krw)`, `min(topik_min)` của các chương trình active — tính trong query, không lưu trùng.
+- Bậc "Sau ĐH" = `MASTER` + `DOCTOR` (map ở tầng application, không phải ở DB).
+- Học phí và TOPIK dùng để **sắp xếp** = giá trị nhỏ nhất trong các chương trình **khớp bộ lọc** (không có lọc chương trình thì lấy mọi chương trình active).
+- Sắp xếp `RELEVANCE` (mặc định): `top_tier asc nulls last, is_featured desc, min_tuition asc nulls last, min_topik asc nulls last, name asc`. Các lựa chọn khác: `TOP_TIER`, `TUITION_ASC`, `TUITION_DESC`, `TOPIK_ASC`, `TOPIK_DESC`, `NAME_ASC` (enum trong constants, không nhận giá trị lạ).
+
+### 4.4 Gói dịch vụ
+**`service_packages`**: id, `code` (unique, vd `VN_BASIC`, `VN_FULL`, `VN_HARD_CASE`, `KR_BASIC`, `KR_FULL`, `KR_PREMIUM`), `track`, `is_highlighted`, `is_published`, `sort_order`, created_by/updated_by, timestamps, deleted_at. Index `(track, is_published, sort_order)`.
+**`service_package_translations`**: package_id, locale, `name`, `subtitle` (null), `badge` (null, vd "Phổ biến nhất"). PK `(package_id, locale)`.
+**`service_package_items`**: id, package_id (cascade), `sort_order`.
+**`service_package_item_translations`**: item_id, locale, `content`. PK `(item_id, locale)`.
+- Không có cột giá (v1 không hiển thị giá — YAGNI). Thêm ở v2 bằng migration.
+
+### 4.5 Lead
+**`leads`**
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | uuid | PK |
+| full_name | text | not null |
+| phone | text | not null |
+| track | track | not null |
+| study_level | study_level | not null |
+| visa_type | visa_type | suy ra từ study_level (domain rule) |
+| phone_normalized | text | not null, SĐT chuẩn E.164 (`+84…`, `+82…`) — khoá để gộp |
+| source | lead_source | nguồn của **lần gửi đầu tiên** |
+| locale | locale | ngôn ngữ lần gửi gần nhất |
+| last_interest_at | timestamptz | thời điểm gửi gần nhất (cập nhật khi gộp) |
+| status | lead_status | default `NEW` |
+| internal_note | text | null |
+| consented_at | timestamptz | thời điểm đồng ý chính sách (NĐ 13) |
+| user_id | uuid | FK profiles, null (khi học viên đang đăng nhập) |
+| created_at / updated_at | timestamptz | |
+- Index: `(status, created_at desc)`, `(track, created_at desc)`, `(source)`, `(phone_normalized, last_interest_at desc)`.
+
+**`lead_interests`** — lịch sử quan tâm của một lead (v0.6, Ngọc chốt a+b+c).
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | uuid | PK |
+| lead_id | uuid | FK leads, cascade |
+| service_package_id | uuid | FK, null |
+| school_id | uuid | FK, null (từ trang So sánh: N dòng, mỗi trường 1 dòng, cùng `created_at`) |
+| source | lead_source | |
+| locale | locale | |
+| created_at | timestamptz | |
+- Index: `(lead_id, created_at desc)`, `(school_id)`, `(service_package_id)`.
+- **Quy tắc gộp** (domain service `LeadMergePolicy`, chạy trong `SubmitLeadUseCase`, **một transaction**):
+  1. Chuẩn hoá SĐT → `phone_normalized`; `select pg_advisory_xact_lock(hashtext(phone_normalized))` để hai lần gửi cùng lúc không tạo 2 lead.
+  2. Tìm lead có cùng `phone_normalized`, `last_interest_at` trong **`LEAD_MERGE_WINDOW_DAYS = 7`** ngày và `status in (NEW, CONTACTED)`.
+  3. Có → thêm dòng `lead_interests`, cập nhật `last_interest_at`, `locale`, họ tên/tuyến/bậc học/visa theo lần gửi mới (giữ `status`, `internal_note`). Không có → tạo lead mới + dòng `lead_interests` đầu tiên.
+  4. Lead đã `CONVERTED`/`CLOSED` hoặc quá 7 ngày → luôn tạo lead mới (đợt tư vấn mới).
+- Response chỉ trả `{ ok: true, merged: boolean }` — không lộ thông tin lead cũ cho người gửi.
+- Chuyển trạng thái hợp lệ do **domain entity `Lead`** kiểm (`NEW→CONTACTED→CONVERTED|CLOSED`, `NEW→CLOSED`), không phải controller.
+
+### 4.6 Trường yêu thích
+**`favorite_schools`** — chỉ cho người dùng đã đăng nhập (khách lưu trên trình duyệt, gộp vào đây khi đăng nhập).
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| user_id | uuid | FK profiles, cascade |
+| school_id | uuid | FK schools, cascade |
+| created_at | timestamptz | |
+- PK `(user_id, school_id)` → thêm trùng là no-op (idempotent, gộp danh sách khách an toàn bằng `insert … on conflict do nothing` trong một transaction).
+- Index `(user_id, created_at desc)`. ✅ Không giới hạn số trường yêu thích mỗi người (Ngọc chốt).
+- **So sánh trường không lưu DB** (chỉ trên trình duyệt).
+
+### 4.7 Thống kê
+**`analytics_events`** — append-only, ẩn danh.
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | bigint identity | PK |
+| type | analytics_event_type | |
+| visitor_id | uuid | cookie first-party ẩn danh (1 năm) |
+| session_id | uuid | cookie phiên (hết hạn sau 30 phút không hoạt động) |
+| path | text | không chứa query nhạy cảm; chỉ path website (không bao giờ `/admin`) |
+| locale | locale | |
+| school_id | uuid | null; cho `SCHOOL_VIEW`, `SCHOOL_SEARCH_CLICK` |
+| metadata | jsonb | cho `SCHOOL_SEARCH`: bộ lọc + số kết quả |
+| referrer_host | text | null |
+| device_type | text | `mobile`/`desktop`/`tablet` |
+| created_at | timestamptz | |
+- Index: `(type, created_at)`, `(created_at)`, `(school_id, created_at)` partial where `type in ('SCHOOL_VIEW','SCHOOL_SEARCH_CLICK')`.
+- Top 5 trường được tìm kiếm nhiều nhất = đếm `SCHOOL_SEARCH_CLICK` theo `school_id` trong 30 ngày.
+- Không lưu IP, không lưu user agent đầy đủ. Bot lọc ở backend trước khi ghi.
+- Dashboard đếm bằng truy vấn tổng hợp theo khoảng thời gian (đủ nhanh với lưu lượng v1). 🟡 Khi dữ liệu > vài triệu dòng: thêm bảng tổng hợp ngày `analytics_daily` (v2).
+
+---
+
+## 5. Seed dữ liệu
+- `permissions`: từ constants `PERMISSIONS` (idempotent upsert).
+- `regions`: 5 khu vực + bản dịch VI/KO/EN.
+- `majors`: danh mục ngành mẫu (chờ khách cung cấp danh mục thật).
+- `service_packages`: 6 gói theo MASTER_PROMPT §2.3–2.4 (bản `vi`; `ko`/`en` chờ bản dịch).
+- `schools`: 8–12 trường **mẫu, tên có tiền tố `[Mẫu]`** đủ field để demo trang chi tiết, cho tới khi có dữ liệu thật.
+- Tài khoản demo (super_admin, admin + bộ quyền vận hành, student) — email/mật khẩu đọc từ env `SEED_*`, giá trị mặc định ghi ở `docs/HUONG_DAN_SU_DUNG.md` và `backend/.env.example`.
+- Bản dịch KO/EN của dữ liệu seed (khu vực, ngành, gói dịch vụ, trường mẫu): Claude dịch, Ngọc review.
+
+## 6. Migration
+- `prisma migrate dev` khi phát triển; `prisma migrate deploy` khi lên production (chạy tay trên VPS trước khi restart pm2).
+- Không sửa migration đã merge. Migration phá huỷ dữ liệu phải được Ngọc duyệt.
+- Phần Prisma chưa hỗ trợ (generated column, trigram index, check constraint, trigger, RLS) viết bằng SQL trong migration (`--create-only` rồi bổ sung).
