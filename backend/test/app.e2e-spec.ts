@@ -1,5 +1,5 @@
 /**
- * e2e against a real Postgres (migrated + seeded): `DATABASE_URL=... npm run test:e2e`.
+ * e2e against a real Postgres (migrated + base seed): `SEED_DEMO_DATA=false npm run seed`, then `DATABASE_URL=... npm run test:e2e`.
  * Tokens are signed with SUPABASE_JWT_SECRET (HS256 path of the verifier) — no Supabase needed.
  */
 import { INestApplication } from '@nestjs/common';

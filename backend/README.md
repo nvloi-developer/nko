@@ -9,7 +9,7 @@ API cho website và CMS, tiền tố `/api/v1`. Swagger (môi trường dev): `/
 | `npm run start:dev` | Chạy dev (watch), cổng 4000 |
 | `npm run build && npm start` | Build & chạy production |
 | `npm run migrate:deploy` | Áp migration Prisma lên DB trong `DIRECT_URL` |
-| `npm run seed` | Dữ liệu mẫu, bucket ảnh `public-media`, tài khoản demo (chạy lại an toàn) |
+| `npm run seed` | Dữ liệu như hệ thống thật: 74 trường, nhân viên, 150 học viên, 450 lead, nhật ký, 90 ngày truy cập; bucket ảnh `public-media` (chạy lại an toàn). `SEED_DEMO_DATA=false` = bộ tối thiểu cho e2e |
 | `npm run typecheck` · `npm run lint` · `npm test` | Kiểm tra |
 | `npm run openapi:export` | Xuất lại `openapi.json` (sau đó `npm run api:types` ở frontend) |
 

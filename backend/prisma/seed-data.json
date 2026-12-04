@@ -33,6 +33,70 @@
    }
   },
   {
+   "code": "INCHEON",
+   "n": {
+    "vi": "Incheon",
+    "ko": "인천",
+    "en": "Incheon"
+   }
+  },
+  {
+   "code": "DAEJEON",
+   "n": {
+    "vi": "Daejeon",
+    "ko": "대전",
+    "en": "Daejeon"
+   }
+  },
+  {
+   "code": "GWANGJU",
+   "n": {
+    "vi": "Gwangju",
+    "ko": "광주",
+    "en": "Gwangju"
+   }
+  },
+  {
+   "code": "ULSAN",
+   "n": {
+    "vi": "Ulsan",
+    "ko": "울산",
+    "en": "Ulsan"
+   }
+  },
+  {
+   "code": "GANGWON",
+   "n": {
+    "vi": "Gangwon",
+    "ko": "강원",
+    "en": "Gangwon"
+   }
+  },
+  {
+   "code": "CHUNGCHEONG",
+   "n": {
+    "vi": "Chungcheong",
+    "ko": "충청",
+    "en": "Chungcheong"
+   }
+  },
+  {
+   "code": "JEOLLA",
+   "n": {
+    "vi": "Jeolla",
+    "ko": "전라",
+    "en": "Jeolla"
+   }
+  },
+  {
+   "code": "JEJU",
+   "n": {
+    "vi": "Jeju",
+    "ko": "제주",
+    "en": "Jeju"
+   }
+  },
+  {
    "code": "OTHER",
    "n": {
     "vi": "Tỉnh khác",
@@ -137,6 +201,135 @@
     "ko": "국제학",
     "en": "International Studies"
    }
+  },
+  {
+   "code": "EE",
+   "n": {
+    "vi": "Kỹ thuật điện – điện tử",
+    "ko": "전기전자공학",
+    "en": "Electrical & Electronic Engineering"
+   }
+  },
+  {
+   "code": "AI",
+   "n": {
+    "vi": "Trí tuệ nhân tạo & Dữ liệu",
+    "ko": "인공지능·데이터사이언스",
+    "en": "AI & Data Science"
+   }
+  },
+  {
+   "code": "CHEM",
+   "n": {
+    "vi": "Kỹ thuật hoá học",
+    "ko": "화학공학",
+    "en": "Chemical Engineering"
+   }
+  },
+  {
+   "code": "CIVIL",
+   "n": {
+    "vi": "Kỹ thuật xây dựng",
+    "ko": "토목공학",
+    "en": "Civil Engineering"
+   }
+  },
+  {
+   "code": "ARCH",
+   "n": {
+    "vi": "Kiến trúc",
+    "ko": "건축학",
+    "en": "Architecture"
+   }
+  },
+  {
+   "code": "LOG",
+   "n": {
+    "vi": "Logistics & Thương mại quốc tế",
+    "ko": "물류·국제무역",
+    "en": "Logistics & International Trade"
+   }
+  },
+  {
+   "code": "ACC",
+   "n": {
+    "vi": "Kế toán – Tài chính",
+    "ko": "회계·재무",
+    "en": "Accounting & Finance"
+   }
+  },
+  {
+   "code": "MKT",
+   "n": {
+    "vi": "Marketing",
+    "ko": "마케팅",
+    "en": "Marketing"
+   }
+  },
+  {
+   "code": "LAW",
+   "n": {
+    "vi": "Luật",
+    "ko": "법학",
+    "en": "Law"
+   }
+  },
+  {
+   "code": "EDU",
+   "n": {
+    "vi": "Sư phạm tiếng Hàn",
+    "ko": "한국어교육",
+    "en": "Korean Language Education"
+   }
+  },
+  {
+   "code": "FOOD",
+   "n": {
+    "vi": "Thực phẩm & Dinh dưỡng",
+    "ko": "식품영양학",
+    "en": "Food & Nutrition"
+   }
+  },
+  {
+   "code": "PERF",
+   "n": {
+    "vi": "Biểu diễn & K-pop",
+    "ko": "실용음악·공연예술",
+    "en": "Performing Arts & K-pop"
+   }
+  },
+  {
+   "code": "FILM",
+   "n": {
+    "vi": "Điện ảnh & Sản xuất nội dung",
+    "ko": "영화·영상콘텐츠",
+    "en": "Film & Content Production"
+   }
+  },
+  {
+   "code": "BIO",
+   "n": {
+    "vi": "Công nghệ sinh học",
+    "ko": "생명공학",
+    "en": "Biotechnology"
+   }
+  },
+  {
+   "code": "GAME",
+   "n": {
+    "vi": "Thiết kế game",
+    "ko": "게임공학",
+    "en": "Game Design"
+   }
+  },
+  {
+   "code": "AGRI",
+   "n": {
+    "vi": "Nông nghiệp thông minh",
+    "ko": "스마트농업",
+    "en": "Smart Agriculture"
+   },
+   "active": false
   }
  ],
  "packages": {
@@ -3081,7 +3274,7 @@
     "ko": "충남대학교",
     "en": "Chungnam National University"
    },
-   "region": "OTHER",
+   "region": "DAEJEON",
    "city": "Yuseong-gu, Daejeon",
    "addr": "99 Daehak-ro, Yuseong-gu, Daejeon",
    "tier": "TOP3",
@@ -3306,7 +3499,7 @@
     "ko": "우송대학교",
     "en": "Woosong University"
    },
-   "region": "OTHER",
+   "region": "DAEJEON",
    "city": "Dong-gu, Daejeon",
    "addr": "171 Dongdaejeon-ro, Dong-gu, Daejeon",
    "tier": null,

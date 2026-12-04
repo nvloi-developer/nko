@@ -70,10 +70,22 @@ Database nko-dev hiện **còn trống**. Lần đầu (và mỗi khi có migrat
 cd backend
 npx prisma generate
 npm run migrate:deploy   # áp migration (an toàn chạy lại)
-npm run seed             # quyền, khu vực, ngành, gói dịch vụ, trường mẫu, bucket ảnh, 3 tài khoản demo
+npm run seed             # đổ đầy dữ liệu như hệ thống đang chạy (mất khoảng 2–3 phút)
 ```
 
-Seed chạy lại nhiều lần được (không nhân đôi dữ liệu). Mật khẩu tài khoản demo sẽ được đặt lại về giá trị trong `.env`.
+Seed tạo sẵn:
+
+| Nhóm | Số lượng |
+|---|---|
+| Khu vực / Ngành | 13 khu vực · 28 ngành (1 ngành đang tắt) |
+| Gói dịch vụ | 6 gói (2 lộ trình) |
+| Trường | 74 trường: 71 đã đăng (6 trường nổi bật), 2 nháp, 1 lưu trữ · ~550 chương trình học · ~190 học bổng · ~340 ảnh |
+| Tài khoản | 3 tài khoản demo (mục 7) · 5 nhân viên với quyền khác nhau (1 đã khoá) · 150 học viên |
+| Hoạt động | ~440 lượt yêu thích trường · 450 lead kèm lịch sử trạng thái và ghi chú · ~1.250 dòng nhật ký thao tác · ~95.000 lượt truy cập trong 90 ngày (dashboard có số liệu ngay) |
+
+- Tên trường thật nhưng **mọi con số (học phí, học bổng, số SV…) là dữ liệu mẫu**, nên tên trường có tiền tố "[Mẫu]".
+- Seed chạy lại nhiều lần được, không nhân đôi: trường được cập nhật theo slug; lead, nhật ký và số liệu truy cập do seed tạo sẽ được thay mới (ngày tháng tính lại theo hôm nay). Dữ liệu Ngọc tự nhập trong CMS hoặc khách gửi trên website **không bị đụng tới**. Mật khẩu tài khoản demo được đặt lại về giá trị trong `.env`.
+- Chỉ muốn dữ liệu tối thiểu (14 trường + 3 tài khoản, dùng cho test tự động): `SEED_DEMO_DATA=false npm run seed`. Đổi số lượng: `SEED_STUDENT_COUNT`, `SEED_LEAD_COUNT`, `SEED_ANALYTICS_DAYS`.
 
 ## 6. Chạy hằng ngày
 
@@ -112,6 +124,8 @@ Có sẵn `ecosystem.config.js` ở thư mục gốc nếu muốn chạy cả ha
 | Học viên mẫu | Demo | student@nko.vn | `Nko@DjuCcfYYiH` | /dang-nhap |
 
 - Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ (xem/thêm/sửa/xoá) · Lead (xem/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
+- Nhân viên mẫu (mật khẩu giống `admin@nko.vn`): `tuvan.ha@nko.vn` (tư vấn: lead, học viên, xuất Excel) · `tuvan.huy@nko.vn` (tư vấn, không xuất Excel) · `noidung.mai@nko.vn` (nội dung: trường, ngành, gói) · `quanly.khoa@nko.vn` (quản lý: xem lead/học viên, xuất Excel, nhật ký) · `tuvan.tam@nko.vn` (đã khoá — thử đăng nhập để thấy bị chặn).
+- 150 học viên mẫu có email dạng `ten.ho@demo.nko.vn`, mật khẩu giống `student@nko.vn`.
 - Email `@nko.vn` chỉ là tên đăng nhập (không cần hộp thư thật vì v1 không gửi email).
 
 ## 8. Kịch bản demo gợi ý
