@@ -13,9 +13,12 @@ const envSchema = z.object({
   SUPABASE_JWKS_URL: z.string().url().optional(),
   SUPABASE_JWT_SECRET: z.string().optional(),
   REVALIDATE_SECRET: z.string().min(8),
+  /** Console logging for development. Unset → on in development, off in test/production. */
+  LOG_HTTP: z.enum(['true', 'false']).optional(),
+  LOG_SQL: z.enum(['true', 'false']).optional(),
 });
 
-export type AppEnv = z.infer<typeof envSchema>;
+export type AppEnv = Omit<z.infer<typeof envSchema>, 'LOG_HTTP' | 'LOG_SQL'> & { LOG_HTTP: boolean; LOG_SQL: boolean };
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
   const parsed = envSchema.safeParse(source);
@@ -23,7 +26,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
     throw new Error(`Invalid environment variables (see backend/.env.example):\n${issues}`);
   }
-  return parsed.data;
+  const flag = (v: 'true' | 'false' | undefined) => (v ? v === 'true' : parsed.data.NODE_ENV === 'development');
+  return { ...parsed.data, LOG_HTTP: flag(parsed.data.LOG_HTTP), LOG_SQL: flag(parsed.data.LOG_SQL) };
 }
 
 export const APP_ENV = Symbol('APP_ENV');

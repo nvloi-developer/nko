@@ -106,6 +106,11 @@ npm run dev              # mở http://localhost:3000
 - Tài liệu API (Swagger): <http://localhost:4000/api/docs>
 - Kiểm tra backend sống: <http://localhost:4000/api/v1/health>
 
+**Log ở terminal backend** (bật sẵn khi `NODE_ENV=development`):
+- `[HTTP]`: mỗi request in ra method, đường dẫn, mã trả về, thời gian, kèm `query` và `body`. Số điện thoại, email, mật khẩu, token được thay bằng `***`.
+- `[SQL]`: từng câu SQL Prisma chạy, kèm tham số và thời gian chạy.
+- Tắt bớt cho đỡ rối: đặt `LOG_SQL=false` hoặc `LOG_HTTP=false` trong `backend/.env` rồi chạy lại backend. Production luôn tắt, trừ khi đặt `true`.
+
 ### Chạy bản production trên máy (demo mượt hơn)
 ```bash
 cd backend && npm run build && npm start
