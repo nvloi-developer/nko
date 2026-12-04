@@ -2,6 +2,7 @@ import createIntlMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 import { routing } from '@/i18n/routing';
 import { applyCookies, refreshSupabaseSession } from '@/features/auth/infrastructure/supabase-middleware';
+import { realmOfPath } from '@/features/auth/domain/auth-realm';
 import { setAnalyticsCookies } from '@/features/analytics/infrastructure/analytics-cookies';
 
 const intl = createIntlMiddleware(routing);
@@ -10,7 +11,8 @@ const intl = createIntlMiddleware(routing);
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isSite = !pathname.startsWith('/admin') && !pathname.startsWith('/auth');
-  const refreshed = await refreshSupabaseSession(req);
+  // Website and CMS keep separate sessions; refresh only the one this page uses.
+  const refreshed = await refreshSupabaseSession(req, realmOfPath(pathname));
   const res = isSite ? intl(req) : NextResponse.next({ request: req });
   applyCookies(res, refreshed);
   if (isSite) setAnalyticsCookies(req, res);

@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useRouter } from 'next/navigation';
 import { isApiError } from '@/shared/api/api-error';
 import { ADMIN_ROUTES } from '@/shared/constants/routes';
-import { supabaseAuthGateway } from '@/features/auth/infrastructure/supabase-auth.gateway';
+import { adminAuthGateway } from '@/features/auth/infrastructure/supabase-auth.gateway';
 import { canAccess, type AccessRequirement, type AdminSession } from '../domain/admin-session';
 import { adminAuthRepository } from '../infrastructure/admin-auth.repository';
 
@@ -33,7 +33,7 @@ export function AdminSessionProvider({ children, fallback }: { children: ReactNo
     } catch (e) {
       if (!isApiError(e) || e.code === 'NETWORK') return; // keep the current view; next focus retries
       const reason: AdminLoginReason = e.code === 'ACCOUNT_LOCKED' ? 'locked' : e.status === 403 ? 'notAdmin' : 'expired';
-      if (reason !== 'expired') await supabaseAuthGateway.signOut();
+      if (reason !== 'expired') await adminAuthGateway.signOut();
       router.replace(adminLoginHref(reason));
     }
   }, [router]);
@@ -46,7 +46,7 @@ export function AdminSessionProvider({ children, fallback }: { children: ReactNo
   }, [refresh]);
 
   const signOut = useCallback(async () => {
-    await supabaseAuthGateway.signOut();
+    await adminAuthGateway.signOut();
     router.replace(ADMIN_ROUTES.login);
   }, [router]);
 

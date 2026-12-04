@@ -11,7 +11,7 @@ import { ADMIN_ROUTES } from '@/shared/constants/routes';
 import { BrandLogo } from '@/shared/ui/brand-logo';
 import { Button } from '@/shared/ui/button';
 import { Field } from '@/shared/ui/field';
-import { supabaseAuthGateway } from '@/features/auth/infrastructure/supabase-auth.gateway';
+import { adminAuthGateway } from '@/features/auth/infrastructure/supabase-auth.gateway';
 import { adminAuthRepository } from '../infrastructure/admin-auth.repository';
 import { firstAllowedHref } from '../domain/admin-nav';
 
@@ -31,13 +31,13 @@ export function AdminLoginForm() {
 
   const onSubmit = handleSubmit(async (v) => {
     setAlert(null);
-    const { error } = await supabaseAuthGateway.signInWithPassword(v.email, v.password);
+    const { error } = await adminAuthGateway.signInWithPassword(v.email, v.password);
     if (error) { setAlert(error === 'NETWORK' ? 'network' : 'badCred'); return; }
     try {
       const me = await adminAuthRepository.me('login');
       router.replace(firstAllowedHref(me) ?? ADMIN_ROUTES.dashboard);
     } catch (e) {
-      await supabaseAuthGateway.signOut();
+      await adminAuthGateway.signOut();
       setAlert(isApiError(e) && e.code === 'ACCOUNT_LOCKED' ? 'locked' : isApiError(e) && e.code === 'NETWORK' ? 'network' : 'notAdmin');
     }
   });

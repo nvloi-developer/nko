@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { isApiError } from '@/shared/api/api-error';
 import type { Profile } from '@/features/account/domain/profile.types';
 import { profileRepository } from '@/features/account/infrastructure/profile.repository';
-import { supabaseAuthGateway } from '../infrastructure/supabase-auth.gateway';
+import { siteAuthGateway } from '../infrastructure/supabase-auth.gateway';
 import type { AuthGateway } from '../domain/auth-gateway';
 
 export type AuthStatus = 'loading' | 'guest' | 'authenticated' | 'locked';
@@ -22,7 +22,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 /** Website session state: Supabase session (gateway) + NKO profile from GET /public/me. */
-export function AuthProvider({ children, gateway = supabaseAuthGateway }: { children: ReactNode; gateway?: AuthGateway }) {
+export function AuthProvider({ children, gateway = siteAuthGateway }: { children: ReactNode; gateway?: AuthGateway }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [profile, setProfileState] = useState<Profile | null>(null);
   const currentId = useRef<string | null>(null);

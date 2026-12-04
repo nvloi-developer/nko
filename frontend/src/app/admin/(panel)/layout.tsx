@@ -8,6 +8,6 @@ export const dynamic = 'force-dynamic';
 
 /** Server gate: no session cookie → login. Role/permissions are checked by GET /admin/auth/me (client) and every API call. */
 export default async function PanelLayout({ children }: { children: ReactNode }) {
-  if (!(await getServerAccessToken())) redirect(ADMIN_ROUTES.login);
+  if (!(await getServerAccessToken('admin'))) redirect(ADMIN_ROUTES.login);
   return <AdminPanel>{children}</AdminPanel>;
 }

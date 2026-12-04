@@ -32,7 +32,7 @@ export async function uploadImage(original: File): Promise<{ url: string } | { e
       method: 'POST',
       body: { fileName: file.name, contentType: file.type, size: file.size },
     });
-    const { error } = await getSupabaseBrowser().storage.from(STORAGE_BUCKET_PUBLIC_MEDIA).uploadToSignedUrl(data.path, data.token, file, { contentType: file.type });
+    const { error } = await getSupabaseBrowser('admin').storage.from(STORAGE_BUCKET_PUBLIC_MEDIA).uploadToSignedUrl(data.path, data.token, file, { contentType: file.type });
     if (error) return { error: 'uploadFailed' };
     return { url: data.publicUrl };
   } catch {

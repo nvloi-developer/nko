@@ -1,19 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { publicEnv } from '@/shared/config/env';
+import { AUTH_COOKIE_NAME, isRealmCookie, type AuthRealm } from '../domain/auth-realm';
 
 type CookieToSet = { name: string; value: string; options?: Parameters<NextResponse['cookies']['set']>[2] };
 
-const hasSupabaseCookie = (req: NextRequest) => req.cookies.getAll().some((c) => c.name.startsWith('sb-'));
+const hasRealmCookie = (req: NextRequest, realm: AuthRealm) => req.cookies.getAll().some((c) => isRealmCookie(c.name, realm));
 
 /**
- * Refreshes an expiring Supabase session before the page renders.
+ * Refreshes the expiring Supabase session of one realm (website or CMS) before the page renders.
  * Updated cookies are written to the request (so this render sees them) and returned for the response.
  */
-export async function refreshSupabaseSession(req: NextRequest): Promise<CookieToSet[]> {
-  if (!hasSupabaseCookie(req)) return [];
+export async function refreshSupabaseSession(req: NextRequest, realm: AuthRealm): Promise<CookieToSet[]> {
+  if (!hasRealmCookie(req, realm)) return [];
   const pending: CookieToSet[] = [];
   const supabase = createServerClient(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+    cookieOptions: { name: AUTH_COOKIE_NAME[realm] },
     cookies: {
       getAll: () => req.cookies.getAll(),
       setAll: (list) => {
