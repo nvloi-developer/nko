@@ -166,6 +166,7 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Tải ảnh trong CMS thất bại | Chưa chạy `npm run seed` (bucket chưa có) hoặc thiếu `SUPABASE_SERVICE_ROLE_KEY`. |
 | Sửa trong CMS nhưng website chưa đổi | `REVALIDATE_SECRET` ở 2 file `.env` không giống nhau. Website vẫn tự cập nhật sau tối đa 1 giờ. |
 | Đăng ký xong không vào được | Supabase còn bật "Confirm email" (xem mục 4.1). |
+| Seed / backend báo `@prisma/client did not initialize yet` | Chưa tạo lại Prisma client sau khi kéo code mới. Chạy `npm install` (tự chạy `prisma generate`) hoặc `npm run prisma:generate` trong `backend`. |
 | Chuyển trạng thái báo "Hồ sơ vừa được người khác cập nhật" | Hai người sửa cùng lúc. Màn tự tải lại, kiểm tra rồi làm lại. |
 | Không mở được file giấy tờ | Link xem file chỉ sống 60 giây; bấm "Xem" lại. Kiểm tra trình duyệt không chặn cửa sổ mới. |
 | Ảnh minh hoạ trang chủ không hiện | Lần chạy đầu cần Internet để tải ảnh nền (`scripts/fetch-images.mjs` chạy tự động trước `dev`/`build`). |
