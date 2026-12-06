@@ -1,4 +1,4 @@
-# NKO — Hướng dẫn sử dụng hệ thống v1 (v1.1 — thêm Hồ sơ du học)
+# NKO — Hướng dẫn sử dụng hệ thống v1 (v1.2 — thêm Hồ sơ du học, Cẩm nang)
 
 > File này chứa mật khẩu **tài khoản demo** (chỉ dùng khi chạy local / demo). Ngọc đổi hoặc xoá các tài khoản này trước khi deploy production. Mật khẩu bên dưới cũng là giá trị env `SEED_*` khi chạy seed.
 
@@ -85,6 +85,7 @@ Seed tạo sẵn:
 | Tài khoản | 3 tài khoản demo (mục 7) · 5 nhân viên với quyền khác nhau (1 đã khoá) · 150 học viên |
 | Hoạt động | ~440 lượt yêu thích trường · 450 lead (từ website và nhập tay) kèm người phụ trách, nhật ký liên hệ · ~1.250 dòng nhật ký thao tác · ~95.000 lượt truy cập trong 90 ngày (dashboard có số liệu ngay) |
 | Hồ sơ du học | 24 trạng thái (2 lộ trình) · 15 loại giấy tờ + bộ giấy tờ theo lộ trình × bậc học · 3 mẫu email cờ/lối thoát · hồ sơ mẫu cho các lead đã "Tạo hồ sơ" (có cuộc gọi, email, giấy tờ, cờ, vài hồ sơ bị từ chối / trượt visa / đã rút). `student@nko.vn` có sẵn 1 hồ sơ để xem trên website. |
+| Cẩm nang | 4 loại bài (Hướng dẫn, Học bổng, Chi phí, Câu chuyện học viên) · 21 bài mẫu của 5 tác giả (có nickname, vai trò, số năm kinh nghiệm): 17 đã đăng (5 bài ghim, 8 bài có bản KO/EN, 1 bài đang có bản sửa chờ duyệt), 1 nháp, 1 chờ duyệt, 1 bị trả lại, 1 hẹn giờ · bài hướng dẫn gắn sẵn cho 6 trạng thái hồ sơ |
 
 - Tên trường thật nhưng **mọi con số (học phí, học bổng, số SV…) là dữ liệu mẫu**, nên tên trường có tiền tố "[Mẫu]".
 - Seed chạy lại nhiều lần được, không nhân đôi: trường được cập nhật theo slug; lead, nhật ký và số liệu truy cập do seed tạo sẽ được thay mới (ngày tháng tính lại theo hôm nay). Dữ liệu Ngọc tự nhập trong CMS hoặc khách gửi trên website **không bị đụng tới**. Mật khẩu tài khoản demo được đặt lại về giá trị trong `.env`.
@@ -131,8 +132,8 @@ Có sẵn `ecosystem.config.js` ở thư mục gốc nếu muốn chạy cả ha
 | Admin (dùng thử) | Khách hàng | admin@nko.vn | `Nko@tE50r48viT` | /admin/login |
 | Học viên mẫu | Demo | student@nko.vn | `Nko@DjuCcfYYiH` | /dang-nhap |
 
-- Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ (xem/thêm/sửa/xoá) · Lead và Hồ sơ du học (xem/thêm/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
-- Nhân viên mẫu (mật khẩu giống `admin@nko.vn`): `tuvan.ha@nko.vn` (tư vấn: lead, học viên, xuất Excel) · `tuvan.huy@nko.vn` (tư vấn, không xuất Excel) · `noidung.mai@nko.vn` (nội dung: trường, ngành, gói) · `quanly.khoa@nko.vn` (quản lý: xem lead/học viên, xuất Excel, nhật ký) · `tuvan.tam@nko.vn` (đã khoá — thử đăng nhập để thấy bị chặn).
+- Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ, Bài viết Cẩm nang (xem/thêm/sửa/xoá) · Lead và Hồ sơ du học (xem/thêm/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
+- Nhân viên mẫu (mật khẩu giống `admin@nko.vn`): `tuvan.ha@nko.vn` (tư vấn: lead, học viên, xuất Excel, viết bài) · `tuvan.huy@nko.vn` (tư vấn, không xuất Excel, viết bài) · `noidung.mai@nko.vn` (nội dung: trường, ngành, gói, bài viết) · `quanly.khoa@nko.vn` (quản lý: xem lead/học viên, xuất Excel, nhật ký) · `tuvan.tam@nko.vn` (đã khoá — thử đăng nhập để thấy bị chặn).
 - 150 học viên mẫu có email dạng `ten.ho@demo.nko.vn`, mật khẩu giống `student@nko.vn`.
 - Email `@nko.vn` chỉ là tên đăng nhập (không cần hộp thư thật). Email trạng thái hồ sơ chỉ gửi khi đã cấu hình SMTP (mục 3.1).
 
@@ -144,8 +145,9 @@ Có sẵn `ecosystem.config.js` ở thư mục gốc nếu muốn chạy cả ha
 4. CMS → **Trường** → sửa nội dung → **Lưu & đăng** → mở lại trang trường trên website thấy cập nhật sau vài giây.
 5. **Lead → Hồ sơ du học**: mở một lead → đổi trạng thái, ghi nhật ký liên hệ → **Tạo hồ sơ** → vào hồ sơ, **Chuyển trạng thái** (bước "gọi trước" bắt buộc tick đã gọi), thấy thanh **Hoàn tác** 5 phút; tab Giấy tờ: xem file, đánh dấu Đạt / Yêu cầu bổ sung. Đăng nhập website bằng `student@nko.vn` → **Tài khoản → Hồ sơ du học** để thấy góc nhìn học viên (đồng ý điều khoản rồi tải giấy tờ).
 6. Super admin → **Cấu hình hồ sơ**: đổi thứ tự / tên trạng thái, tick lộ trình dùng trạng thái, bật email và sửa mẫu; **Thư viện giấy tờ**: bấm ô để đổi bắt buộc / tuỳ chọn. Dashboard tab **Tư vấn & hồ sơ**: KPI, phễu lead, **Bàn giao** việc khi tư vấn viên nghỉ.
-7. Đăng nhập `admin@nko.vn` → menu chỉ hiện màn được cấp quyền. Dùng super_admin bỏ một quyền → admin tải lại trang là mất nút/màn đó.
-8. **Nhật ký thao tác** ghi lại mọi thay đổi (trước/sau).
+7. **Cẩm nang**: website → menu **Cẩm nang** → bấm một ga trên tuyến 6 chặng, lọc loại bài → mở bài (mục lục, câu trả lời nhanh, khối checklist / chi phí / FAQ, thẻ tác giả, form hỏi tác giả) → bấm **Lưu**, xem lại ở **Tài khoản → Đã lưu**. Trang chủ có khối **Hành trình du học Hàn**; trang trường có mục **Bài viết liên quan**. CMS: đăng nhập `admin@nko.vn` → **Bài viết Cẩm nang → Viết bài mới** → chèn khối NKO → **Gửi duyệt**; đăng nhập super admin → tab **Chờ duyệt** → xem trước rồi **Duyệt ngay** / **Hẹn giờ** / **Trả lại** (phải ghi lý do). Gửi form tư vấn trong bài → lead nguồn "Bài viết Cẩm nang" kèm tên bài.
+8. Đăng nhập `admin@nko.vn` → menu chỉ hiện màn được cấp quyền. Dùng super_admin bỏ một quyền → admin tải lại trang là mất nút/màn đó.
+9. **Nhật ký thao tác** ghi lại mọi thay đổi (trước/sau).
 
 ## 9. Lệnh kiểm tra chất lượng
 
@@ -169,6 +171,8 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Seed / backend báo `@prisma/client did not initialize yet` | Chưa tạo lại Prisma client sau khi kéo code mới. Chạy `npm install` (tự chạy `prisma generate`) hoặc `npm run prisma:generate` trong `backend`. |
 | Chuyển trạng thái báo "Hồ sơ vừa được người khác cập nhật" | Hai người sửa cùng lúc. Màn tự tải lại, kiểm tra rồi làm lại. |
 | Không mở được file giấy tờ | Link xem file chỉ sống 60 giây; bấm "Xem" lại. Kiểm tra trình duyệt không chặn cửa sổ mới. |
+| CMS báo lỗi khi mở **Bài viết Cẩm nang**, hoặc website không có trang Cẩm nang | Chưa áp migration mới. Chạy `npm run migrate:deploy` trong `backend` (thêm `npm run seed` nếu muốn bài mẫu). |
+| Trình soạn bài trắng / báo thiếu module `@tiptap/...` | Chưa cài thư viện mới. Chạy `npm install` trong `frontend`. |
 | Ảnh minh hoạ trang chủ không hiện | Lần chạy đầu cần Internet để tải ảnh nền (`scripts/fetch-images.mjs` chạy tự động trước `dev`/`build`). |
 
 ---
@@ -184,7 +188,8 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 6. **So sánh**: tick "So sánh" trên 2–3 trường → bấm "So sánh ngay" ở khay dưới màn hình.
 7. **Giao diện Sáng/Tối**: nút cạnh nút đổi ngôn ngữ.
 8. **Tài khoản**: Đăng ký bằng email hoặc Google, chọn loại hồ sơ; trang Tài khoản để sửa họ tên, SĐT, loại hồ sơ.
-9. **Hồ sơ du học** (Tài khoản → Hồ sơ du học): hiện khi NKO đã tạo hồ sơ với đúng email tài khoản (tự liên kết khi đăng nhập). Xem trạng thái, giai đoạn, tư vấn viên phụ trách, các bước, lịch sử cập nhật; tick đồng ý điều khoản xử lý giấy tờ một lần rồi tải giấy tờ (PDF/JPG/PNG/WEBP, tối đa 10 MB), tải biểu mẫu nếu có, xem lời nhắn khi NKO yêu cầu bổ sung.
+9. **Hồ sơ du học** (Tài khoản → Hồ sơ du học): hiện khi NKO đã tạo hồ sơ với đúng email tài khoản (tự liên kết khi đăng nhập). Xem trạng thái, giai đoạn, tư vấn viên phụ trách, các bước, lịch sử cập nhật; tick đồng ý điều khoản xử lý giấy tờ một lần rồi tải giấy tờ (PDF/JPG/PNG/WEBP, tối đa 10 MB), tải biểu mẫu nếu có, xem lời nhắn khi NKO yêu cầu bổ sung. Nếu trạng thái hiện tại có bài hướng dẫn, hồ sơ hiện link "Đọc hướng dẫn".
+10. **Cẩm nang**: menu "Cẩm nang". Hành trình du học vẽ thành tuyến metro 6 chặng (Tìm hiểu & chọn trường → Làm thêm, tốt nghiệp & sau du học); bấm một ga để xem bài của chặng đó, lọc theo loại bài, tìm theo tiêu đề. Bài không gắn chặng nằm ở kệ "Kinh nghiệm chung". Trong bài: mục lục, câu trả lời nhanh, checklist tick được (nhớ trên máy), bảng chi phí, thẻ trường, câu hỏi thường gặp, nút Lưu / Chia sẻ, bài tiếp theo cùng chặng, form hỏi tác giả. Bài chỉ hiện ở ngôn ngữ đã có bản dịch (tiếng Việt luôn có). Bài đã lưu: **Tài khoản → Đã lưu** (khách chưa đăng nhập lưu trên máy).
 
 ## 12. CMS — dành cho nhân viên NKO
 | Mục | Dùng để | Ai thấy |
@@ -195,8 +200,10 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Gói dịch vụ | Sửa tên gói, quyền lợi, thứ tự cho 2 tuyến | Có quyền Gói dịch vụ |
 | Lead | Tab Đang chăm sóc / Hôm nay / Quá hẹn / Chưa giao (Super admin), chip trạng thái có số (Mới, Đang liên hệ, Đã tư vấn, Đang cân nhắc, Chăm sóc dài hạn, Không thành), tìm nhanh + lọc nâng cao. Mở lead: đổi trạng thái (Đang cân nhắc / Chăm sóc dài hạn cần hẹn ngày, Không thành cần lý do), giao người phụ trách (Super admin), hẹn ngày liên hệ, ghi nhật ký liên hệ, ghi chú, **Tạo hồ sơ**. Thêm lead nhập tay (Hotline, đến văn phòng…), xuất Excel. Admin chỉ thấy lead được giao cho mình | Có quyền Lead |
 | Hồ sơ du học | Tab Đang xử lý / Yêu cầu bổ sung / Tạm hoãn / Quá 7 ngày / Đã đóng, chip giai đoạn, lọc lộ trình, trạng thái, kỳ nhập học. Trong hồ sơ: **Tiến độ** (chuyển trạng thái, được nhảy cóc, quay lại phải ghi lý do, bước "gọi trước" bắt buộc gọi, email gửi sau 5 phút và **Hoàn tác** trong 5 phút), **Giấy tờ** (xem file qua link 60 giây, tải lên thay học viên, Đạt / Yêu cầu bổ sung, thêm giấy tờ ngoài bộ), **Lịch sử**, **Ghi chú nội bộ**, **Thông tin học viên** (sửa, liên kết tài khoản web). Cờ Yêu cầu bổ sung / Tạm hoãn, Học viên rút hồ sơ, Bị từ chối / Trượt visa → tạo hồ sơ mới liên kết. Đổi phụ trách (Super admin) | Có quyền Hồ sơ du học |
-| Cấu hình hồ sơ → Trạng thái | Thêm / đổi tên / sắp xếp trạng thái, tick lộ trình Du học từ VN / Lên chuyên ngành dùng trạng thái nào, bắt buộc gọi trước, bật email và sửa mẫu (chèn biến), loại kết thúc, ẩn / xoá; mẫu email cho cờ Yêu cầu bổ sung, Tạm hoãn, Đã rút | Chỉ Super admin |
+| Cấu hình hồ sơ → Trạng thái | Thêm / đổi tên / sắp xếp trạng thái, tick lộ trình Du học từ VN / Lên chuyên ngành dùng trạng thái nào, bắt buộc gọi trước, bật email và sửa mẫu (chèn biến), loại kết thúc, **bài hướng dẫn (Cẩm nang)** hiện cho học viên ở trạng thái đó, ẩn / xoá; mẫu email cho cờ Yêu cầu bổ sung, Tạm hoãn, Đã rút | Chỉ Super admin |
 | Cấu hình hồ sơ → Thư viện giấy tờ | Loại giấy tờ, hướng dẫn cho học viên, biểu mẫu tải về; bộ giấy tờ theo lộ trình × bậc học (bắt buộc / tuỳ chọn). Thay đổi chỉ áp dụng cho hồ sơ tạo sau đó | Chỉ Super admin |
+| Bài viết Cẩm nang | Tab Chờ duyệt / Nháp / Bị trả lại / Hẹn giờ / Đã đăng / Lưu trữ có số đếm, tìm theo tiêu đề, lọc loại bài; Super admin thấy thêm KPI (lượt đọc, lead từ bài, lead / 100 người đọc, tỉ lệ đọc tiếp). Trình soạn: tiêu đề, tóm tắt, 3 câu trả lời nhanh, nội dung (H2/H3, đậm, nghiêng, danh sách, trích dẫn, link, bảng) và 8 khối NKO (Thẻ trường, Checklist, Bảng chi phí, Học bổng, Mẹo, FAQ, YouTube, Ảnh); tiếng Việt bắt buộc, KO/EN tuỳ chọn; ảnh bìa, loại bài, chặng (0–n, chặng đầu là chặng chính), trường liên quan, đường dẫn; **Xem trước**. Admin **Gửi duyệt**; Super admin **Duyệt ngay** / **Hẹn giờ** / **Trả lại** kèm lý do, ghim bài, lưu trữ. Sửa bài đang hiển thị tạo **bản sửa** chờ duyệt, bài cũ vẫn hiện tới khi duyệt. Nút **Hồ sơ tác giả của tôi**: nickname, vai trò, số năm kinh nghiệm, ảnh (hiện ở đầu và cuối bài). Admin chỉ thấy bài của mình | Có quyền Bài viết |
+| Danh mục bài viết | Thêm / sửa / xoá loại bài (VI bắt buộc, KO/EN tuỳ chọn), thứ tự; xem số bài theo 6 chặng (chặng cố định trong code) | Chỉ Super admin |
 | Học viên | Xem danh sách, khoá/mở tài khoản, xuất Excel | Có quyền Học viên |
 | Nhật ký thao tác | Xem ai đã thay đổi gì, khi nào | Có quyền Nhật ký |
 | Quản trị viên | Tạo/khoá admin, đặt mật khẩu tạm | Chỉ Super admin |
