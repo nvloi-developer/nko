@@ -9,5 +9,6 @@ export interface ServicePackage {
   name: string;
   subtitle: string | null;
   badge: string | null;
+  footnote: string | null;
   items: string[];
 }

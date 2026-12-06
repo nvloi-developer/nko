@@ -29,7 +29,7 @@ export function PackageDialog({ item, track, nextOrder, readOnly, onClose }: { i
     if (Object.keys(e).length) { if (e.name || e.items) setLang('vi'); return; }
     save.mutate(f);
   };
-  const setText = (k: 'name' | 'subtitle' | 'badge', v: string) => setF((s) => ({ ...s, text: { ...s.text, [lang]: { ...s.text[lang], [k]: v } } }));
+  const setText = (k: 'name' | 'subtitle' | 'badge' | 'footnote', v: string) => setF((s) => ({ ...s, text: { ...s.text, [lang]: { ...s.text[lang], [k]: v } } }));
   const err = (k: keyof PackageFormErrors) => (errors[k] ? t(`packages.${errors[k]}` as 'packages.errCode') : undefined);
 
   return (
@@ -48,6 +48,7 @@ export function PackageDialog({ item, track, nextOrder, readOnly, onClose }: { i
           <Field label={t('packages.subtitle')}><input className="inp" lang={lang} value={f.text[lang].subtitle} onChange={(e) => setText('subtitle', e.target.value)} /></Field>
           <Field label={t('packages.badge')}><input className="inp" lang={lang} value={f.text[lang].badge} onChange={(e) => setText('badge', e.target.value)} /></Field>
         </div>
+        <Field label={t('packages.footnote')} hint={t('packages.footnoteHint')}><input className="inp" lang={lang} maxLength={120} placeholder={lang === 'vi' ? undefined : f.text.vi.footnote} value={f.text[lang].footnote} onChange={(e) => setText('footnote', e.target.value)} /></Field>
         <b className="small">{t('packages.items')}</b>
         <SortableList items={f.items} disabled={readOnly} keyOf={(i) => i.key} onReorder={(items) => setF({ ...f, items })} render={(it, idx) => (
           <div className="row" style={{ gap: 6 }}>

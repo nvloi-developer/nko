@@ -25,7 +25,7 @@ export class PrismaServicePackageRepository implements ServicePackageRepository 
       const t = pickTranslation(r.translations, locale);
       return {
         id: r.id, code: r.code, track: r.track, isHighlighted: r.isHighlighted,
-        name: t?.name ?? r.code, subtitle: t?.subtitle ?? null, badge: t?.badge ?? null,
+        name: t?.name ?? r.code, subtitle: t?.subtitle ?? null, badge: t?.badge ?? null, footnote: t?.footnote ?? null,
         items: r.items.map((i) => pickTranslation(i.translations, locale)?.content ?? '').filter(Boolean),
       };
     });
@@ -47,13 +47,13 @@ export class PrismaServicePackageRepository implements ServicePackageRepository 
 
   private toRecord(r: {
     id: string; code: string; track: Track; isHighlighted: boolean; isPublished: boolean; sortOrder: number; updatedAt: Date;
-    translations: { locale: string; name: string; subtitle: string | null; badge: string | null }[];
+    translations: { locale: string; name: string; subtitle: string | null; badge: string | null; footnote: string | null }[];
     items: { translations: { locale: string; content: string }[] }[];
   }): ServicePackageRecord {
     return {
       id: r.id, code: r.code, track: r.track, isHighlighted: r.isHighlighted, isPublished: r.isPublished, sortOrder: r.sortOrder,
       updatedAt: r.updatedAt,
-      translations: r.translations.map((t) => ({ locale: t.locale as Locale, name: t.name, subtitle: t.subtitle, badge: t.badge })),
+      translations: r.translations.map((t) => ({ locale: t.locale as Locale, name: t.name, subtitle: t.subtitle, badge: t.badge, footnote: t.footnote })),
       items: r.items.map((i) => ({ translations: i.translations.map((t) => ({ locale: t.locale as Locale, content: t.content })) })),
     };
   }
@@ -64,7 +64,7 @@ export class PrismaServicePackageRepository implements ServicePackageRepository 
         data: {
           code: p.code, track: p.track, isHighlighted: p.isHighlighted, isPublished: p.isPublished, sortOrder: p.sortOrder,
           createdBy: actorId, updatedBy: actorId,
-          translations: { create: p.translations.map((t) => ({ locale: t.locale, name: t.name, subtitle: t.subtitle ?? null, badge: t.badge ?? null })) },
+          translations: { create: p.translations.map((t) => ({ locale: t.locale, name: t.name, subtitle: t.subtitle ?? null, badge: t.badge ?? null, footnote: t.footnote ?? null })) },
         },
       });
       await this.writeItems(row.id, p);
@@ -86,7 +86,7 @@ export class PrismaServicePackageRepository implements ServicePackageRepository 
     }
     await tx.servicePackageTranslation.deleteMany({ where: { packageId: id } });
     await tx.servicePackageTranslation.createMany({
-      data: p.translations.map((t) => ({ packageId: id, locale: t.locale, name: t.name, subtitle: t.subtitle ?? null, badge: t.badge ?? null })),
+      data: p.translations.map((t) => ({ packageId: id, locale: t.locale, name: t.name, subtitle: t.subtitle ?? null, badge: t.badge ?? null, footnote: t.footnote ?? null })),
     });
     await tx.servicePackageItem.deleteMany({ where: { packageId: id } });
     await this.writeItems(id, p);

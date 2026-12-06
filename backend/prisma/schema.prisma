@@ -586,6 +586,7 @@ model ServicePackageTranslation {
   name      String
   subtitle  String?
   badge     String?
+  footnote  String?
 
   package ServicePackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
 

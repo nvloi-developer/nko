@@ -21,7 +21,7 @@ export function PricingCard({ pkg }: { pkg: ServicePackage }) {
       >
         {isKr ? t('quote') : t('register')}
       </Button>
-      <div className="free">{t('free')}</div>
+      {pkg.footnote && <div className="free">{pkg.footnote}</div>}
     </div>
   );
 }

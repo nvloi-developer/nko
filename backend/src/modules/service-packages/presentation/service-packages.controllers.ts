@@ -17,6 +17,7 @@ class PackageTranslationRequest {
   @ApiProperty() @IsString() @MaxLength(120) name: string;
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(200) subtitle?: string | null;
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(60) badge?: string | null;
+  @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(120) footnote?: string | null;
 }
 class ItemTranslationRequest {
   @ApiProperty({ enum: LOCALES }) @IsIn(LOCALES) locale: Locale;

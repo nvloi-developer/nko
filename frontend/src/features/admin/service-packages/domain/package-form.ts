@@ -11,7 +11,7 @@ export interface AdminServicePackage {
   isPublished: boolean;
   sortOrder: number;
   updatedAt: string;
-  translations: { locale: Locale; name: string; subtitle?: string | null; badge?: string | null }[];
+  translations: { locale: Locale; name: string; subtitle?: string | null; badge?: string | null; footnote?: string | null }[];
   items: { translations: { locale: Locale; content: string }[] }[];
 }
 export type PackagePayload = Omit<AdminServicePackage, 'id' | 'updatedAt'>;
@@ -22,7 +22,7 @@ export interface PackageForm {
   isHighlighted: boolean;
   isPublished: boolean;
   sortOrder: number;
-  text: L<{ name: string; subtitle: string; badge: string }>;
+  text: L<{ name: string; subtitle: string; badge: string; footnote: string }>;
   items: { key: string; text: L<string> }[];
 }
 
@@ -36,8 +36,8 @@ const emptyL = <T,>(v: () => T): L<T> => Object.fromEntries(LOCALES.map((l) => [
 export const emptyItem = (): PackageForm['items'][number] => ({ key: key(), text: emptyL(() => '') });
 
 export function toForm(p: AdminServicePackage | null, track: Track, nextOrder: number): PackageForm {
-  const text = emptyL(() => ({ name: '', subtitle: '', badge: '' }));
-  p?.translations.forEach((t) => { text[t.locale] = { name: t.name ?? '', subtitle: t.subtitle ?? '', badge: t.badge ?? '' }; });
+  const text = emptyL(() => ({ name: '', subtitle: '', badge: '', footnote: '' }));
+  p?.translations.forEach((t) => { text[t.locale] = { name: t.name ?? '', subtitle: t.subtitle ?? '', badge: t.badge ?? '', footnote: t.footnote ?? '' }; });
   return {
     code: p?.code ?? '',
     track: p?.track ?? track,
@@ -67,7 +67,7 @@ export function toPayload(f: PackageForm): PackagePayload {
     isHighlighted: f.isHighlighted,
     isPublished: f.isPublished,
     sortOrder: f.sortOrder,
-    translations: LOCALES.filter((l) => l === 'vi' || f.text[l].name.trim()).map((l) => ({ locale: l, name: f.text[l].name.trim(), subtitle: nn(f.text[l].subtitle), badge: nn(f.text[l].badge) })),
+    translations: LOCALES.filter((l) => l === 'vi' || f.text[l].name.trim()).map((l) => ({ locale: l, name: f.text[l].name.trim(), subtitle: nn(f.text[l].subtitle), badge: nn(f.text[l].badge), footnote: nn(f.text[l].footnote) })),
     items: f.items.filter((i) => i.text.vi.trim()).map((i) => ({ translations: LOCALES.filter((l) => i.text[l].trim()).map((l) => ({ locale: l, content: i.text[l].trim() })) })),
   };
 }

@@ -345,6 +345,8 @@
     "name": "Tên gói",
     "subtitle": "Phụ đề (tuỳ chọn)",
     "badge": "Nhãn (tuỳ chọn)",
+    "footnote": "Dòng mô tả dưới nút",
+    "footnoteHint": "Ví dụ: Tư vấn & đánh giá hồ sơ miễn phí. Để trống thì không hiện dòng này.",
     "items": "Quyền lợi (dùng ↑ ↓ để sắp xếp)",
     "itemPh": "Nội dung quyền lợi",
     "addItem": "Thêm quyền lợi",

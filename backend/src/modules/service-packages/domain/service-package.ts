@@ -8,7 +8,7 @@ export interface ServicePackageProps {
   isHighlighted: boolean;
   isPublished: boolean;
   sortOrder: number;
-  translations: { locale: Locale; name: string; subtitle?: string | null; badge?: string | null }[];
+  translations: { locale: Locale; name: string; subtitle?: string | null; badge?: string | null; footnote?: string | null }[];
   /** Array order = display order (drag & drop in the CMS). */
   items: { translations: { locale: Locale; content: string }[] }[];
 }

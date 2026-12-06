@@ -3439,6 +3439,963 @@
         ]
       }
     },
+    "/api/v1/public/posts": {
+      "get": {
+        "operationId": "PublicPostsController_list_v1",
+        "parameters": [
+          {
+            "name": "stage",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 12,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/posts/suggest": {
+      "get": {
+        "operationId": "PublicPostsController_suggest_v1",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/posts/journey": {
+      "get": {
+        "operationId": "PublicPostsController_journey_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/posts/cards": {
+      "get": {
+        "operationId": "PublicPostsController_cards_v1",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "in": "query",
+            "description": "Comma-separated post ids",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/posts/{slug}": {
+      "get": {
+        "operationId": "PublicPostsController_detail_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "Station the reader came from",
+            "schema": {
+              "type": "number",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/posts/{id}/feedback": {
+      "post": {
+        "operationId": "PublicPostsController_feedback_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostFeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/schools/{id}/posts": {
+      "get": {
+        "operationId": "PublicPostsController_forSchool_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/posts"
+        ]
+      }
+    },
+    "/api/v1/public/me/saved-posts/ids": {
+      "get": {
+        "operationId": "MySavedPostsController_ids_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/saved-posts": {
+      "get": {
+        "operationId": "MySavedPostsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/public/me/saved-posts/{postId}": {
+      "put": {
+        "operationId": "MySavedPostsController_add_v1",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      },
+      "delete": {
+        "operationId": "MySavedPostsController_remove_v1",
+        "parameters": [
+          {
+            "name": "postId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "public/me"
+        ]
+      }
+    },
+    "/api/v1/admin/posts": {
+      "get": {
+        "operationId": "AdminPostsController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "tab",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "IN_REVIEW",
+              "type": "string",
+              "enum": [
+                "IN_REVIEW",
+                "DRAFT",
+                "RETURNED",
+                "SCHEDULED",
+                "PUBLISHED",
+                "ARCHIVED"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoryId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      },
+      "post": {
+        "operationId": "AdminPostsController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/options": {
+      "get": {
+        "operationId": "AdminPostsController_options_v1",
+        "parameters": [
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}": {
+      "get": {
+        "operationId": "AdminPostsController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      },
+      "put": {
+        "operationId": "AdminPostsController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminPostsController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/revision": {
+      "delete": {
+        "operationId": "AdminPostsController_discardRevision_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/approve": {
+      "post": {
+        "operationId": "AdminPostsController_approve_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/schedule": {
+      "post": {
+        "operationId": "AdminPostsController_schedule_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchedulePostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/unschedule": {
+      "post": {
+        "operationId": "AdminPostsController_unschedule_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/return": {
+      "post": {
+        "operationId": "AdminPostsController_returnToAuthor_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnPostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/archive": {
+      "post": {
+        "operationId": "AdminPostsController_archive_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/restore": {
+      "post": {
+        "operationId": "AdminPostsController_restore_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/posts/{id}/pin": {
+      "patch": {
+        "operationId": "AdminPostsController_pin_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PinPostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/posts"
+        ]
+      }
+    },
+    "/api/v1/admin/post-categories": {
+      "get": {
+        "operationId": "PostCategoriesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/post-categories"
+        ]
+      },
+      "post": {
+        "operationId": "PostCategoriesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostCategoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/post-categories"
+        ]
+      }
+    },
+    "/api/v1/admin/post-categories/overview": {
+      "get": {
+        "operationId": "PostCategoriesController_overview_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/post-categories"
+        ]
+      }
+    },
+    "/api/v1/admin/post-categories/{id}": {
+      "put": {
+        "operationId": "PostCategoriesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostCategoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/post-categories"
+        ]
+      },
+      "delete": {
+        "operationId": "PostCategoriesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/post-categories"
+        ]
+      }
+    },
+    "/api/v1/admin/author-profile": {
+      "get": {
+        "operationId": "AuthorProfileController_get_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/author-profile"
+        ]
+      },
+      "patch": {
+        "operationId": "AuthorProfileController_update_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorProfileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/author-profile"
+        ]
+      }
+    },
     "/api/v1/public/me": {
       "get": {
         "operationId": "MeController_get_v1",
@@ -4837,6 +5794,9 @@
           },
           "badge": {
             "type": "object"
+          },
+          "footnote": {
+            "type": "object"
           }
         },
         "required": [
@@ -4968,11 +5928,16 @@
               "REFERRAL",
               "FACEBOOK",
               "ZALO",
-              "OTHER"
+              "OTHER",
+              "BLOG_POST"
             ]
           },
           "servicePackageId": {
             "type": "string"
+          },
+          "postId": {
+            "type": "string",
+            "description": "Cẩm nang post the form was sent from"
           },
           "schoolIds": {
             "maxItems": 3,
@@ -5574,6 +6539,11 @@
           },
           "isHidden": {
             "type": "boolean"
+          },
+          "guidePostId": {
+            "type": "object",
+            "nullable": true,
+            "description": "Cẩm nang guide post"
           }
         }
       },
@@ -5710,6 +6680,206 @@
           "fromId",
           "toId"
         ]
+      },
+      "PostFeedbackRequest": {
+        "type": "object",
+        "properties": {
+          "helpful": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "helpful"
+        ]
+      },
+      "PostTranslationRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "quickAnswers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "type": "object",
+            "description": "Tiptap JSON document (validated against a whitelist)"
+          }
+        },
+        "required": [
+          "locale",
+          "title",
+          "summary",
+          "quickAnswers",
+          "body"
+        ]
+      },
+      "SavePostRequest": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "submit",
+              "publish",
+              "schedule"
+            ]
+          },
+          "scheduledAt": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Empty = generated from the Vietnamese title"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "coverUrl": {
+            "type": "object",
+            "nullable": true
+          },
+          "stages": {
+            "description": "First = primary stage; empty = Kinh nghiệm chung",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "schoolIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostTranslationRequest"
+            }
+          }
+        },
+        "required": [
+          "intent",
+          "categoryId",
+          "stages",
+          "schoolIds",
+          "translations"
+        ]
+      },
+      "SchedulePostRequest": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at"
+        ]
+      },
+      "ReturnPostRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ]
+      },
+      "PinPostRequest": {
+        "type": "object",
+        "properties": {
+          "pinned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pinned"
+        ]
+      },
+      "CategoryNameRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "ko",
+              "en"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale",
+          "name"
+        ]
+      },
+      "PostCategoryRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "translations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryNameRequest"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "sortOrder",
+          "translations"
+        ]
+      },
+      "AuthorProfileRequest": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "object",
+            "nullable": true
+          },
+          "authorTitle": {
+            "type": "object",
+            "nullable": true
+          },
+          "yearsExperience": {
+            "type": "object",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "object",
+            "nullable": true
+          }
+        }
       },
       "UpdateMeRequest": {
         "type": "object",
@@ -5890,7 +7060,8 @@
               "PAGE_VIEW",
               "SCHOOL_SEARCH",
               "SCHOOL_SEARCH_CLICK",
-              "SCHOOL_VIEW"
+              "SCHOOL_VIEW",
+              "POST_VIEW"
             ]
           },
           "path": {
@@ -5905,6 +7076,9 @@
             ]
           },
           "schoolId": {
+            "type": "string"
+          },
+          "postId": {
             "type": "string"
           },
           "metadata": {

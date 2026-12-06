@@ -18,6 +18,8 @@ export interface PublicServicePackage {
   name: string;
   subtitle: string | null;
   badge: string | null;
+  /** Line under the button (e.g. "Tư vấn & đánh giá hồ sơ miễn phí"); null = hidden. */
+  footnote: string | null;
   items: string[];
 }
 

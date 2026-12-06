@@ -31,6 +31,7 @@ export async function seedCatalog() {
 }
 
 const POPULAR: L3 = { vi: 'Phổ biến nhất', ko: '가장 인기', en: 'Most popular' };
+const FOOTNOTE: L3 = { vi: 'Tư vấn & đánh giá hồ sơ miễn phí', ko: '무료 상담 및 서류 평가', en: 'Free advice & profile review' };
 
 export async function seedPackages() {
   let n = 0;
@@ -44,7 +45,7 @@ export async function seedPackages() {
         });
         await tx.servicePackageTranslation.deleteMany({ where: { packageId: row.id } });
         await tx.servicePackageTranslation.createMany({
-          data: LOCALES.map((l) => ({ packageId: row.id, locale: l, name: p.n[l], badge: p.hl ? POPULAR[l] : null })),
+          data: LOCALES.map((l) => ({ packageId: row.id, locale: l, name: p.n[l], badge: p.hl ? POPULAR[l] : null, footnote: FOOTNOTE[l] })),
         });
         await tx.servicePackageItem.deleteMany({ where: { packageId: row.id } });
         for (const [j, item] of p.items.entries()) {
