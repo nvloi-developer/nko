@@ -22,6 +22,8 @@ export interface DossierStatus {
   marksPaid: boolean;
   isSetback: boolean;
   isHidden: boolean;
+  /** Cẩm nang article shown to the student at this step. */
+  guidePostId: string | null;
   usedCount: number;
 }
 

@@ -61,7 +61,7 @@ export class AdminPostsUseCase {
   }
 
   options(q: string | undefined) {
-    return this.repo.options(q, 20);
+    return this.repo.options(q, 100);
   }
 
   async create(cmd: SavePostCommand, actor: Actor): Promise<string> {

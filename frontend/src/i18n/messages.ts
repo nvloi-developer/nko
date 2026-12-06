@@ -12,8 +12,8 @@ export function pickSiteMessages(m: Messages): Messages {
   return m;
 }
 
-/** CMS (/admin, Vietnamese only): its own namespace + the shared enums/errors/common labels. */
+/** CMS (/admin, Vietnamese only): its own namespace + the shared enums/errors/common labels (+ Cẩm nang stage names). */
 export async function loadAdminMessages() {
   const [site, admin] = await Promise.all([loadMessages('vi'), import('../../messages/admin/vi.json').then((x) => x.default as AdminMessages)]);
-  return { admin, enums: site.enums, errors: site.errors, common: site.common };
+  return { admin, enums: site.enums, errors: site.errors, common: site.common, posts: site.posts };
 }

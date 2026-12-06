@@ -3,10 +3,10 @@ import type { AccessRequirement, AdminSession } from './admin-session';
 import { canAccess } from './admin-session';
 
 /** Icon keys are mapped to lucide components in ui/nav-icons.tsx (domain stays framework-free). */
-export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'folder' | 'users' | 'sliders' | 'files' | 'history' | 'shield';
+export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'folder' | 'users' | 'sliders' | 'files' | 'history' | 'shield' | 'news' | 'tag';
 
 export interface AdminNavItem {
-  key: 'dashboard' | 'schools' | 'majors' | 'regions' | 'packages' | 'leads' | 'dossiers' | 'students' | 'dossierStatuses' | 'documentLibrary' | 'auditLogs' | 'admins';
+  key: 'dashboard' | 'schools' | 'posts' | 'postCategories' | 'majors' | 'regions' | 'packages' | 'leads' | 'dossiers' | 'students' | 'dossierStatuses' | 'documentLibrary' | 'auditLogs' | 'admins';
   href: string;
   icon: AdminNavIcon;
   access: AccessRequirement;
@@ -29,6 +29,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { key: 'majors', href: ADMIN_ROUTES.majors, icon: 'book', access: 'major:read' },
       { key: 'regions', href: ADMIN_ROUTES.regions, icon: 'pin', access: 'region:read' },
       { key: 'packages', href: ADMIN_ROUTES.packages, icon: 'box', access: 'service_package:read' },
+      { key: 'posts', href: ADMIN_ROUTES.posts, icon: 'news', access: 'post:read' },
+      { key: 'postCategories', href: ADMIN_ROUTES.postCategories, icon: 'tag', access: 'SUPER' },
     ],
   },
   {

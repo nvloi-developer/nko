@@ -11,6 +11,7 @@ import { Skeleton } from '@/shared/ui/states';
 import { useAdminMutation } from '@/features/admin/shared/application/use-admin-mutation';
 import { PageHeader } from '@/features/admin/shared/ui/page-header';
 import { PageTabs } from '@/features/admin/shared/ui/work-list';
+import { GuidePostSelect } from '@/features/admin/posts/ui/guide-post-select';
 import { EMAIL_VARIABLES, type DossierStatus } from '../domain/dossier-admin';
 import { configRepository, emailTemplatesKey, type EmailTemplate, type StatusPatch } from '../infrastructure/config.repository';
 import { dossierStatusesKey, useDossierStatuses } from '../infrastructure/dossier.repository';
@@ -63,7 +64,7 @@ export function StatusConfigView() {
             <table className="t cfg">
               <thead><tr>
                 <th /><th>#</th><th>{t('dossierStatuses.colName')}</th><th>{t('dossierStatuses.colPhase')}</th><th>{t('dossierStatuses.colVn')}</th><th>{t('dossierStatuses.colKr')}</th>
-                <th>{t('dossierStatuses.colCall')}</th><th>{t('dossierStatuses.colEmail')}</th><th>{t('dossierStatuses.colKind')}</th><th>{t('dossierStatuses.colUsed')}</th><th />
+                <th>{t('dossierStatuses.colCall')}</th><th>{t('dossierStatuses.colEmail')}</th><th>{t('dossierStatuses.colKind')}</th><th>{t('dossierStatuses.colGuide')}</th><th>{t('dossierStatuses.colUsed')}</th><th />
               </tr></thead>
               <tbody>
                 {list.map((s, i) => (
@@ -98,6 +99,7 @@ export function StatusConfigView() {
                         {DOSSIER_STATUS_KINDS.map((k) => <option key={k} value={k}>{t(`statusKind.${k}`)}</option>)}
                       </select>
                     </td>
+                    <td><GuidePostSelect value={s.guidePostId} label={t('dossierStatuses.colGuide')} onChange={(guidePostId) => set(s, { guidePostId })} /></td>
                     <td className="small mono nowrap">{t('dossierStatuses.used', { n: s.usedCount })}</td>
                     <td className="nowrap">
                       {(s.usedCount > 0 || s.isHidden) && <button type="button" className="lnk xs" onClick={() => set(s, { isHidden: !s.isHidden })}>{s.isHidden ? t('dossierStatuses.show') : t('dossierStatuses.hide')}</button>}

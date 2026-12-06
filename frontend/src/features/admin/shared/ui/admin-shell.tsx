@@ -10,6 +10,7 @@ import { BrandLogo } from '@/shared/ui/brand-logo';
 import { useAdminSession } from '../application/admin-session-provider';
 import { firstAllowedHref, isNavActive, visibleNav } from '../domain/admin-nav';
 import { NAV_ICONS } from './nav-icons';
+import { usePendingReviews } from '@/features/admin/posts/application/use-pending-reviews';
 
 /** CMS frame (mockup v1.3.0): charcoal sidebar built from ADMIN_NAV filtered by permission, top bar, content. */
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
   const groups = visibleNav(session);
+  const pending = usePendingReviews();
 
   return (
     <div className={`cms ${open ? 'sbopen' : ''}`}>
@@ -31,7 +33,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               {g.items.map((i) => {
                 const Icon = NAV_ICONS[i.icon];
                 const on = isNavActive(i, pathname);
-                return <Link key={i.key} href={i.href} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined}><Icon className="i" aria-hidden />{t(`nav.${i.key}`)}</Link>;
+                return <Link key={i.key} href={i.href} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined}><Icon className="i" aria-hidden />{t(`nav.${i.key}`)}{i.key === 'posts' && pending > 0 && <span className="new" style={{ background: 'var(--warn)', color: '#fff' }} aria-label={t('nav.pendingReviews', { n: pending })}>{pending}</span>}</Link>;
               })}
             </div>
           ))}

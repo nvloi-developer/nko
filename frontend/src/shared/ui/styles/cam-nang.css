@@ -66,7 +66,7 @@
 .prose h2{font-family:var(--fd);font-weight:500;font-size:1.55em;line-height:1.25;color:var(--heading);margin:34px 0 10px;scroll-margin-top:90px}
 .prose p{margin:0 0 14px}
 .prose a.ilink{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
-.prose ul{padding-left:22px;margin:0 0 14px}
+.prose ul{padding-left:22px;margin:0 0 14px;list-style:disc}
 .lprev{position:absolute;z-index:90;width:300px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;font-size:14px}
 .lprev .pcover{height:80px;border-radius:8px}
 .lprev b{display:block;color:var(--heading);margin:8px 0 4px;line-height:1.35}
@@ -266,7 +266,7 @@
 .hj-row,.hj-more,.nextc,.hj-feat,.resume a,.popular li a{color:inherit;text-decoration:none}
 .popular li a{display:block}
 .prose h3{font-family:var(--fd);font-weight:500;font-size:1.25em;color:var(--heading);margin:26px 0 8px}
-.prose ol{padding-left:22px;margin:0 0 14px}
+.prose ol{padding-left:22px;margin:0 0 14px;list-style:decimal}
 .prose blockquote{margin:18px 0;padding:6px 0 6px 16px;border-left:3px solid var(--brand);color:var(--heading);font-style:italic}
 .prose a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
 .prose hr{border:0;border-top:1px solid var(--line);margin:28px 0}

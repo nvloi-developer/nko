@@ -3,7 +3,7 @@ import { formatIntake, isBackward, nextStatus, progressOf, renderTemplate, stepS
 
 const st = (id: string, sortOrder: number, o: Partial<DossierStatus> = {}): DossierStatus => ({
   id, name: id, phase: 'A', sortOrder, forVn: true, forKr: true, requiresCall: false, emailEnabled: true, emailSubject: '', emailBody: '',
-  kind: 'NORMAL', branchGroup: null, marksPaid: false, isSetback: false, isHidden: false, usedCount: 0, ...o,
+  kind: 'NORMAL', branchGroup: null, marksPaid: false, isSetback: false, isHidden: false, guidePostId: null, usedCount: 0, ...o,
 });
 const ALL = [
   st('a', 1), st('b', 2), st('ok', 3, { branchGroup: 'R' }), st('cond', 4, { branchGroup: 'R' }), st('no', 5, { branchGroup: 'R', isSetback: true }),

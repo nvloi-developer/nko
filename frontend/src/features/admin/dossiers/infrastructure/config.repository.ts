@@ -6,7 +6,7 @@ import type { DocumentTypeRow, DossierStatus } from '../domain/dossier-admin';
 
 const A = API_ROUTES.admin;
 
-export type StatusPatch = Partial<Pick<DossierStatus, 'name' | 'phase' | 'forVn' | 'forKr' | 'requiresCall' | 'emailEnabled' | 'emailSubject' | 'emailBody' | 'kind' | 'isHidden'>>;
+export type StatusPatch = Partial<Pick<DossierStatus, 'name' | 'phase' | 'forVn' | 'forKr' | 'requiresCall' | 'emailEnabled' | 'emailSubject' | 'emailBody' | 'kind' | 'isHidden' | 'guidePostId'>>;
 export interface EmailTemplate { key: 'NEED_MORE' | 'ON_HOLD' | 'WITHDRAWN'; name: string; enabled: boolean; subject: string; body: string }
 export interface RequirementRule { track: Track; studyLevel: StudyLevel; documentTypeId: string; requirement: DocumentRequirement }
 
