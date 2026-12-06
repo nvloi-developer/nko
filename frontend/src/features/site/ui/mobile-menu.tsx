@@ -1,6 +1,6 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, Columns3, Home, School, Star, User } from 'lucide-react';
+import { Box, Columns3, Home, School, Star, User, Newspaper } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/shared/constants/routes';
@@ -35,6 +35,7 @@ export function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange
         {L(ROUTES.packages('STUDY_FROM_VN'), <Box className="i" aria-hidden />, `${t('nav.packages')} · ${t('nav.pkgVn')}`)}
         {L(ROUTES.packages('MAJOR_IN_KR'), <Box className="i" aria-hidden />, `${t('nav.packages')} · ${t('nav.pkgKr')}`)}
         {L(ROUTES.schools, <School className="i" aria-hidden />, t('nav.schools'))}
+        {L(ROUTES.posts, <Newspaper className="i" aria-hidden />, t('nav.posts'))}
         {L(ROUTES.favorites, <Star className="i" aria-hidden />, `${t('nav.fav')} (${ids.length})`)}
         {L(compareHref(items), <Columns3 className="i" aria-hidden />, `${t('nav.compare')} (${items.length})`)}
         {L(status === 'authenticated' ? ROUTES.account : ROUTES.login, <User className="i" aria-hidden />, status === 'authenticated' ? t('nav.account') : t('nav.login'))}

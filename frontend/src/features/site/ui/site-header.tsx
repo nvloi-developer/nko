@@ -38,6 +38,7 @@ export function SiteHeader() {
               </div>
             </li>
             <li><Link className={on('schools')} href={ROUTES.schools}>{t('schools')}</Link></li>
+            <li><Link className={on('posts')} href={ROUTES.posts}>{t('posts')}</Link></li>
           </ul>
         </nav>
         <Link href={ROUTES.home} className="logo center" aria-label="NKO"><BrandLogo tone="dark" /></Link>

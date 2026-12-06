@@ -13,6 +13,8 @@ export interface MyDossier {
   needMore: boolean; onHold: boolean; closedAt: string | null; withdrawnAt: string | null; uploadConsentedAt: string | null;
   consultant: { fullName: string; phone: string | null } | null;
   status: { id: string; name: string; phase: DossierPhase; kind: DossierStatusKind } | null;
+  /** Cẩm nang article set on the current status (only when published); titles per language, no fallback. */
+  guidePost: { slug: string; titles: Partial<Record<'vi' | 'ko' | 'en', string>> } | null;
   steps: MyStep[]; events: MyEvent[]; documents: MyDocument[];
 }
 

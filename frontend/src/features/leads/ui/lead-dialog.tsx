@@ -12,7 +12,7 @@ export function LeadDialog({ context, onClose }: { context: LeadContext; onClose
     <Dialog
       open={open}
       onOpenChange={(v) => { setOpen(v); if (!v) setTimeout(onClose, 200); }}
-      title={context.servicePackage ? t('packages.dialogTitle') : t('leadForm.dialogTitle')}
+      title={context.servicePackage ? t('packages.dialogTitle') : context.post?.author ? t('leadForm.askAuthor', { name: context.post.author }) : t('leadForm.dialogTitle')}
       closeLabel={t('common.close')}
     >
       <LeadForm idPrefix="dlg" {...context} />

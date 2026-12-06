@@ -4,6 +4,10 @@ export const STORAGE_KEYS = {
   compare: 'nko.compare.v1', // [{ id, slug }]
   compareCoachDone: 'nko.compareCoach.v1',
   leadContact: 'nko.leadContact.v1', // { name, phone } after a consented submit
+  savedPosts: 'nko.savedPosts.v1', // guest saved post ids
+  readingProgress: 'nko.reading.v1', // { [postId]: { pct, left, at } } — "Đọc tiếp"
+  postChecklists: 'nko.checklists.v1', // { [postId:index]: boolean[] }
+  postFontSize: 'nko.postFont.v1',
 } as const;
 
 export const COOKIES = {

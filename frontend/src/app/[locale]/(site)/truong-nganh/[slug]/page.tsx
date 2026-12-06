@@ -18,6 +18,7 @@ import { TuitionAmount } from '@/features/schools/ui/tuition-amount';
 import { SchoolHeroActions } from '@/features/schools/ui/detail/school-hero-actions';
 import { SchoolDetailTabs } from '@/features/schools/ui/detail/school-detail-tabs';
 import { DetailMobileCta } from '@/features/schools/ui/detail/detail-mobile-cta';
+import { SchoolPosts } from '@/features/posts/ui/school-posts';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -98,6 +99,7 @@ export default async function SchoolDetailPage({ params }: Props) {
           </div>
         </aside>
       </div>
+      <SchoolPosts schoolId={s.id} />
       <DetailMobileCta school={hero} />
     </>
   );

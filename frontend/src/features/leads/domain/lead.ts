@@ -24,6 +24,8 @@ export interface LeadContext {
   track?: Track;
   servicePackage?: { id: string; name: string; track: Track };
   schools?: { id: string; name: string }[];
+  /** Cẩm nang article the reader asked from (source BLOG_POST). */
+  post?: { id: string; title: string; author?: string };
 }
 
 export interface SubmitLeadInput extends Omit<LeadFormValues, 'consent'> {
@@ -31,6 +33,7 @@ export interface SubmitLeadInput extends Omit<LeadFormValues, 'consent'> {
   source: LeadSource;
   servicePackageId?: string;
   schoolIds?: string[];
+  postId?: string;
 }
 
 export interface SubmitLeadResult {

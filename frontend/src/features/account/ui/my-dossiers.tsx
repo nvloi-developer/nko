@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Download, Eye, Flag, Pause, Upload } from 'lucide-react';
+import { BookOpen, Check, Download, Eye, Flag, Pause, Upload } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { openSignedLink, uploadPrivateFile } from '@/shared/api/private-upload';
 import { useErrorMessage } from '@/shared/api/use-error-message';
@@ -49,11 +49,13 @@ export function MyDossiers() {
 function DossierBody({ id }: { id: string }) {
   const t = useTranslations('myDossier');
   const te = useTranslations('enums');
-  const intl = LOCALE_INTL[toLocale(useLocale())];
+  const locale = toLocale(useLocale());
+  const intl = LOCALE_INTL[locale];
   const q = useQuery({ queryKey: [...myDossiersKey, id], queryFn: () => myDossierRepository.get(id) });
   const d = q.data;
   if (!d) return <><Skeleton style={{ height: 200 }} /><Skeleton style={{ height: 320, marginTop: 16 }} /></>;
 
+  const guideTitle = d.guidePost?.titles[locale];
   const phases = phaseBar(d.steps, d.status?.phase);
   const steps = studentSteps(d.steps, d.status?.id);
   const intake = intakeLabel(d.intakeYear, d.intakeMonth);
@@ -82,6 +84,11 @@ function DossierBody({ id }: { id: string }) {
         {d.closedAt ? <div className="note-in mt16">{d.withdrawnAt ? t('closedWithdrawn') : t('closedDone')}</div> : <>
           {d.needMore && <div className="bad-in mt16"><Flag className="i" aria-hidden /> {t('needMore')}</div>}
           {d.onHold && <div className="warn-in mt16"><Pause className="i" aria-hidden /> {t('onHold')}</div>}
+          {guideTitle && d.guidePost && (
+            <Link className="note-in mt16 row" style={{ gap: 8 }} href={ROUTES.post(d.guidePost.slug)}>
+              <BookOpen className="i" aria-hidden /><span><span className="xs muted">{t('guideRead')}</span><br /><b style={{ color: 'var(--heading)' }}>{guideTitle}</b></span>
+            </Link>
+          )}
         </>}
       </div>
 

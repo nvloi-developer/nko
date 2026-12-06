@@ -25,6 +25,7 @@ export function useSubmitLead(ctx: LeadContext, opts: { rememberContact: boolean
         source: ctx.source,
         servicePackageId: ctx.servicePackage?.id,
         schoolIds: ctx.schools?.map((s) => s.id),
+        postId: ctx.post?.id,
       }, locale);
       if (opts.rememberContact) storage.save({ name: v.fullName.trim(), phone: v.phone.trim() });
       return result;

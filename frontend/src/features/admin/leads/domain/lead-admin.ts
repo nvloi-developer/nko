@@ -5,7 +5,7 @@ import { daysBetween } from '@/shared/lib/vn-date';
 
 export interface PersonRef { id: string; fullName: string }
 export type LeadFlag = 'LATE' | 'OVERDUE';
-export interface LeadInterest { source: LeadSource; packageName: string | null; schoolName: string | null; createdAt: string }
+export interface LeadInterest { source: LeadSource; packageName: string | null; schoolName: string | null; postTitle?: string | null; createdAt: string }
 
 export interface LeadListItem {
   id: string;
@@ -74,4 +74,6 @@ export function dueInfo(l: Pick<LeadListItem, 'flags' | 'nextContactAt'>, today:
 }
 
 /** "Yonsei" / "Gói Trọn gói" / null → general consultation (label decided by the UI). */
-export const interestLabel = (i: Pick<LeadInterest, 'packageName' | 'schoolName'> | null): string | null => i?.schoolName ?? i?.packageName ?? null;
+/** School, else package, else the Cẩm nang article the form was sent from (quoted). */
+export const interestLabel = (i: Pick<LeadInterest, 'packageName' | 'schoolName' | 'postTitle'> | null): string | null =>
+  i?.schoolName ?? i?.packageName ?? (i?.postTitle ? `“${i.postTitle}”` : null);

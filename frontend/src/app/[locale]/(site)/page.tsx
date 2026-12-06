@@ -7,6 +7,8 @@ import { settle } from '@/shared/lib/settle';
 import { ErrorState } from '@/shared/ui/states';
 import { Scene } from '@/features/site/ui/scene';
 import { CtaBand } from '@/features/site/ui/cta-band';
+import { postServerRepository } from '@/features/posts/infrastructure/post.server-repository';
+import { HomeJourney } from '@/features/posts/ui/home-journey';
 import { HeroConsultButton, HOME_LEAD_ID } from '@/features/home/ui/hero-consult-button';
 import { AboutArt } from '@/features/home/ui/about-art';
 import { LeadForm } from '@/features/leads/ui/lead-form';
@@ -28,7 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations();
-  const [featured, packages] = await Promise.all([settle(schoolServerRepository.featured()), settle(servicePackageServerRepository.list('STUDY_FROM_VN'))]);
+  const [featured, packages, journey] = await Promise.all([settle(schoolServerRepository.featured()), settle(servicePackageServerRepository.list('STUDY_FROM_VN')), postServerRepository.journey()]);
 
   return (
     <>
@@ -115,6 +117,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="center mt32"><Link href={ROUTES.packages('MAJOR_IN_KR')} className="ulink">{t('packages.seeKr').replace(/\s*→\s*$/, '')}</Link></p>
         </div>
       </section>
+
+      {journey && <HomeJourney data={journey} />}
 
       <section className="statband">
         <div className="wrap">

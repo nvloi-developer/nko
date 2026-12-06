@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import { Box, Check, Lock, School } from 'lucide-react';
+import { Box, Check, Lock, Newspaper, School } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/shared/ui/button';
 import { Field } from '@/shared/ui/field';
@@ -89,6 +89,9 @@ export function LeadForm({ idPrefix, onSubmitted, ...ctx }: LeadFormProps) {
     <form onSubmit={onSubmit} noValidate>
       {ctx.servicePackage && (
         <div className="field"><label>{t('package')}</label><div className="chip on"><Box className="i" aria-hidden />{tEnum(`track.${ctx.servicePackage.track}`)} · {ctx.servicePackage.name}</div></div>
+      )}
+      {ctx.post && (
+        <div className="leadint"><Newspaper className="i" aria-hidden /><span>{t('fromPost')} <b>{ctx.post.title}</b>{ctx.post.author ? ` · ${t('toAuthor', { name: ctx.post.author })}` : ''}</span></div>
       )}
       {schools.length > 0 && (
         <div className="field"><label>{schools.length > 1 ? t('schools') : t('school')}</label>

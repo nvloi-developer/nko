@@ -38,10 +38,10 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 /** Statuses staff pick on the Leads screen (CONVERTED is set by "Tạo hồ sơ" only). */
 export const MANUAL_LEAD_STATUSES = ['NEW', 'CONTACTING', 'CONSULTED', 'CONSIDERING', 'NURTURE', 'LOST'] as const satisfies readonly LeadStatus[];
 
-export const LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE', 'HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'] as const;
+export const LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE', 'BLOG_POST', 'HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 /** Website form sources (shown together as "Website"); the rest are typed in by staff. */
-export const WEB_LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE'] as const satisfies readonly LeadSource[];
+export const WEB_LEAD_SOURCES = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE', 'BLOG_POST'] as const satisfies readonly LeadSource[];
 export const MANUAL_LEAD_SOURCES = ['HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'] as const satisfies readonly LeadSource[];
 export const isWebSource = (s: LeadSource) => (WEB_LEAD_SOURCES as readonly LeadSource[]).includes(s);
 
@@ -74,5 +74,14 @@ export type UserRole = (typeof USER_ROLES)[number];
 export const AUDIT_ACTIONS = ['CREATE', 'UPDATE', 'DELETE', 'RESTORE', 'STATUS_CHANGE', 'EXPORT', 'PERMISSION_CHANGE', 'LOGIN'] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 
-export const ANALYTICS_EVENT_TYPES = ['PAGE_VIEW', 'SCHOOL_SEARCH', 'SCHOOL_SEARCH_CLICK', 'SCHOOL_VIEW'] as const;
+export const ANALYTICS_EVENT_TYPES = ['PAGE_VIEW', 'SCHOOL_SEARCH', 'SCHOOL_SEARCH_CLICK', 'SCHOOL_VIEW', 'POST_VIEW'] as const;
 export type AnalyticsEventType = (typeof ANALYTICS_EVENT_TYPES)[number];
+
+/* Cẩm nang — mirrors backend enums.ts */
+export const POST_STATUSES = ['DRAFT', 'IN_REVIEW', 'RETURNED', 'SCHEDULED', 'PUBLISHED', 'ARCHIVED'] as const;
+export type PostStatus = (typeof POST_STATUSES)[number];
+export const POST_REVISION_STATUSES = ['DRAFT', 'IN_REVIEW', 'RETURNED', 'SCHEDULED'] as const;
+export type PostRevisionStatus = (typeof POST_REVISION_STATUSES)[number];
+/** Journey stages 1..6 (hard-coded for the demo; names in messages `posts.stages.N`). */
+export const POST_STAGES = [1, 2, 3, 4, 5, 6] as const;
+export type PostStage = (typeof POST_STAGES)[number];

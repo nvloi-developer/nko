@@ -28,6 +28,15 @@ export const schoolServerRepository = {
       throw e;
     }
   },
+  /** Cards by id (school blocks inside Cẩm nang articles). Unpublished ids are dropped. */
+  async cards(ids: string[]): Promise<SchoolCard[]> {
+    if (!ids.length) return [];
+    try {
+      return (await serverApi<SchoolCard[]>(API_ROUTES.public.schoolCards, { query: { ids }, ...cached(CACHE_TAGS.schools) })).data;
+    } catch {
+      return [];
+    }
+  },
   async compare(slugs: string[]): Promise<SchoolCompareColumn[]> {
     if (slugs.length < 2) return [];
     const r = await serverApi<SchoolCompareColumn[]>(API_ROUTES.public.compare, { query: { slugs }, ...cached(CACHE_TAGS.schools) });

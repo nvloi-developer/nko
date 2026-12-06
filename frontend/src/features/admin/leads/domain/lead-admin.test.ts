@@ -14,6 +14,7 @@ describe('lead admin helpers', () => {
     expect(sourceKey('SCHOOL_DETAIL')).toBe('WEBSITE');
     expect(sourceKey('HOTLINE')).toBe('HOTLINE');
     expect(interestLabel({ schoolName: 'Yonsei', packageName: null })).toBe('Yonsei');
+    expect(interestLabel({ schoolName: null, packageName: null, postTitle: 'Visa D-4' })).toBe('“Visa D-4”');
     expect(interestLabel(null)).toBeNull();
   });
 });

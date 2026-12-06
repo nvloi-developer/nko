@@ -5,6 +5,7 @@ export const PERMISSION_MATRIX = {
   major: ['read', 'create', 'update', 'delete'],
   region: ['read', 'create', 'update', 'delete'],
   service_package: ['read', 'create', 'update', 'delete'],
+  post: ['read', 'create', 'update', 'delete'],
   lead: ['read', 'create', 'update', 'export'],
   dossier: ['read', 'create', 'update', 'export'],
   student: ['read', 'update', 'export'],

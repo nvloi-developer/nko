@@ -21,6 +21,7 @@ export function SiteFooter() {
             <li><Link href={ROUTES.packages('STUDY_FROM_VN')}>{t('nav.pkgVn')}</Link></li>
             <li><Link href={ROUTES.packages('MAJOR_IN_KR')}>{t('nav.pkgKr')}</Link></li>
             <li><Link href={ROUTES.schools}>{t('schoolFinder.title')}</Link></li>
+            <li><Link href={ROUTES.posts}>{t('nav.posts')}</Link></li>
             <li><Link href={ROUTES.compare}>{t('footer.compare')}</Link></li>
             <li><Link href={ROUTES.favorites}>{t('footer.favs')}</Link></li>
           </ul>

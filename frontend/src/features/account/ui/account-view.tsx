@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import { FolderOpen, LogOut, Star, User } from 'lucide-react';
+import { Bookmark, FolderOpen, LogOut, Star, User } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { LOCALES, LOCALE_LABELS } from '@/shared/config/i18n';
@@ -18,12 +18,14 @@ import { loginHref } from '@/features/auth/domain/next-path';
 import { ProfileTypePicker } from '@/features/auth/ui/profile-type-picker';
 import { useFavorites } from '@/features/favorites/application/favorites-provider';
 import { PageHead } from '@/features/site/ui/page-head';
+import { useSavedPosts } from '@/features/posts/application/saved-posts-provider';
+import { SavedPostsPanel } from '@/features/posts/ui/saved-posts-panel';
 import type { Profile } from '../domain/profile.types';
 import { initials, profileFormSchema, toFormValues, toUpdateInput, type ProfileFormValues } from '../domain/profile-form';
 import { profileRepository } from '../infrastructure/profile.repository';
 import { MyDossiers } from './my-dossiers';
 
-/** /tai-khoan — signed-in only: side menu (profile · study-abroad file · favorites · logout) + the chosen section (?tab=ho-so). */
+/** /tai-khoan — signed-in only: side menu (profile · study-abroad file · saved articles · favorites · logout) + the chosen section (?tab=ho-so | da-luu). */
 export function AccountView() {
   const t = useTranslations();
   const { status, profile } = useAuth();
@@ -53,7 +55,11 @@ function AccountBody({ profile }: { profile: Profile }) {
   const { ids } = useFavorites();
   const toast = useToast();
   const router = useRouter();
-  const dossierTab = useSearchParams().get('tab') === 'ho-so';
+  const { ids: savedIds } = useSavedPosts();
+  const tab = useSearchParams().get('tab');
+  const dossierTab = tab === 'ho-so';
+  const savedTab = tab === 'da-luu';
+  const profileTab = !dossierTab && !savedTab;
   const logout = async () => {
     await signOut();
     toast.show(t('toast.logout'), 'success');
@@ -66,12 +72,13 @@ function AccountBody({ profile }: { profile: Profile }) {
           <div className="avatar" aria-hidden>{initials(profile.fullName || profile.email)}</div>
           <div><div className="xs muted">{t('account.hi')}</div><b style={{ color: 'var(--heading)' }}>{profile.fullName || profile.email}</b></div>
         </div>
-        <Link href={ROUTES.account} className={dossierTab ? undefined : 'on'} aria-current={dossierTab ? undefined : 'page'}><User className="i" aria-hidden /> {t('account.profile')}</Link>
+        <Link href={ROUTES.account} className={profileTab ? 'on' : undefined} aria-current={profileTab ? 'page' : undefined}><User className="i" aria-hidden /> {t('account.profile')}</Link>
         <Link href={ROUTES.accountDossiers} className={dossierTab ? 'on' : undefined} aria-current={dossierTab ? 'page' : undefined}><FolderOpen className="i" aria-hidden /> {t('myDossier.tab')}</Link>
+        <Link href={ROUTES.accountSaved} className={savedTab ? 'on' : undefined} aria-current={savedTab ? 'page' : undefined}><Bookmark className="i" aria-hidden /> {t('posts.savedShelf')} <span className="badge b-brand" style={{ marginLeft: 'auto' }}>{savedIds.length}</span></Link>
         <Link href={ROUTES.favorites}><Star className="i" aria-hidden /> {t('account.favs')} <span className="badge b-brand" style={{ marginLeft: 'auto' }}>{ids.length}</span></Link>
         <button type="button" onClick={logout} style={{ color: 'var(--danger)' }}><LogOut className="i" aria-hidden /> {t('account.logout')}</button>
       </aside>
-      {dossierTab ? <MyDossiers /> : <ProfileForm profile={profile} />}
+      {dossierTab ? <MyDossiers /> : savedTab ? <SavedPostsPanel /> : <ProfileForm profile={profile} />}
     </>
   );
 }

@@ -9,6 +9,7 @@ export interface TrackPayload {
   locale: string;
   path?: string;
   schoolId?: string;
+  postId?: string;
   metadata?: Record<string, unknown>;
 }
 
@@ -20,6 +21,7 @@ export function trackEvent(type: AnalyticsEventType, p: TrackPayload): void {
     path: p.path ?? window.location.pathname,
     locale: p.locale,
     schoolId: p.schoolId,
+    postId: p.postId,
     metadata: p.metadata,
     referrer: document.referrer || undefined,
     visitorId: readCookie(COOKIES.visitor),

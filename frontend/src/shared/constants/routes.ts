@@ -14,6 +14,10 @@ export const ROUTES = {
   register: '/dang-ky',
   onboarding: '/dang-ky/chon-loai-ho-so',
   privacy: '/chinh-sach-bao-mat',
+  posts: '/cam-nang',
+  postsStage: (stage: number) => `/cam-nang?chang=${stage}`,
+  post: (slug: string, fromStage?: number | null) => `/cam-nang/${slug}${fromStage ? `?tu=${fromStage}` : ''}`,
+  accountSaved: '/tai-khoan?tab=da-luu',
   authCallback: '/auth/callback',
 } as const;
 
@@ -34,6 +38,10 @@ export const ADMIN_ROUTES = {
   dossiers: '/admin/dossiers',
   dossier: (id: string) => `/admin/dossiers/${id}`,
   dossierStatuses: '/admin/dossier-statuses',
+  posts: '/admin/posts',
+  postNew: '/admin/posts/new',
+  post: (id: string) => `/admin/posts/${id}`,
+  postCategories: '/admin/post-categories',
   documentLibrary: '/admin/document-library',
   students: '/admin/students',
   auditLogs: '/admin/audit-logs',
