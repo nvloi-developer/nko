@@ -1,6 +1,7 @@
 // Single source of permissions (seeded into `permissions`). Mirrored in frontend/src/shared/constants/permissions.ts.
 // Dossier status config, document library and the sales dashboard are super_admin only, like the screens below.
 // Lead/dossier visibility: an admin only ever sees rows assigned to them, whatever they are granted.
+// Posts: an admin only sees their own posts; approve / schedule / return / pin are super_admin only.
 // "Admins" and "Permissions" screens are NOT here: they are tied to super_admin and can never be granted.
 export const PERMISSION_RESOURCES = {
   DASHBOARD: 'dashboard',
@@ -8,6 +9,7 @@ export const PERMISSION_RESOURCES = {
   MAJOR: 'major',
   REGION: 'region',
   SERVICE_PACKAGE: 'service_package',
+  POST: 'post',
   LEAD: 'lead',
   DOSSIER: 'dossier',
   STUDENT: 'student',
@@ -33,6 +35,7 @@ export const PERMISSION_MATRIX: Readonly<Record<PermissionResource, readonly Per
   major: CRUD,
   region: CRUD,
   service_package: CRUD,
+  post: CRUD,
   lead: ['read', 'create', 'update', 'export'],
   dossier: ['read', 'create', 'update', 'export'],
   student: ['read', 'update', 'export'],
@@ -57,6 +60,10 @@ export const PERMISSIONS = {
   SERVICE_PACKAGE_CREATE: 'service_package:create',
   SERVICE_PACKAGE_UPDATE: 'service_package:update',
   SERVICE_PACKAGE_DELETE: 'service_package:delete',
+  POST_READ: 'post:read',
+  POST_CREATE: 'post:create',
+  POST_UPDATE: 'post:update',
+  POST_DELETE: 'post:delete',
   LEAD_READ: 'lead:read',
   LEAD_CREATE: 'lead:create',
   LEAD_UPDATE: 'lead:update',
@@ -90,6 +97,7 @@ export const DEMO_ADMIN_PERMISSIONS: readonly PermissionCode[] = [
   PERMISSIONS.MAJOR_READ, PERMISSIONS.MAJOR_CREATE, PERMISSIONS.MAJOR_UPDATE, PERMISSIONS.MAJOR_DELETE,
   PERMISSIONS.REGION_READ, PERMISSIONS.REGION_CREATE, PERMISSIONS.REGION_UPDATE, PERMISSIONS.REGION_DELETE,
   PERMISSIONS.SERVICE_PACKAGE_READ, PERMISSIONS.SERVICE_PACKAGE_CREATE, PERMISSIONS.SERVICE_PACKAGE_UPDATE, PERMISSIONS.SERVICE_PACKAGE_DELETE,
+  PERMISSIONS.POST_READ, PERMISSIONS.POST_CREATE, PERMISSIONS.POST_UPDATE, PERMISSIONS.POST_DELETE,
   PERMISSIONS.LEAD_READ, PERMISSIONS.LEAD_CREATE, PERMISSIONS.LEAD_UPDATE, PERMISSIONS.LEAD_EXPORT,
   PERMISSIONS.DOSSIER_READ, PERMISSIONS.DOSSIER_CREATE, PERMISSIONS.DOSSIER_UPDATE, PERMISSIONS.DOSSIER_EXPORT,
   PERMISSIONS.STUDENT_READ, PERMISSIONS.STUDENT_EXPORT,

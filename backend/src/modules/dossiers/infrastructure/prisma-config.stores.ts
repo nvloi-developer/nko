@@ -69,6 +69,10 @@ export class PrismaStatusConfigStore extends TxStore implements StatusConfigStor
     await this.tx.dossierStatus.delete({ where: { id } });
   }
 
+  async postExists(id: string): Promise<boolean> {
+    return (await this.tx.post.count({ where: { id, deletedAt: null } })) > 0;
+  }
+
   templates(): Promise<EmailTemplateRow[]> {
     return this.tx.emailTemplate.findMany({ orderBy: { key: 'asc' }, select: { key: true, name: true, enabled: true, subject: true, body: true } });
   }
@@ -209,12 +213,23 @@ export class PrismaStudentDossierStore extends TxStore implements StudentDossier
           },
         },
         events: { where: { undoneAt: null }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] },
+        status: {
+          select: {
+            guidePost: {
+              select: { slug: true, status: true, deletedAt: true, publishedAt: true, translations: { select: { locale: true, title: true } } },
+            },
+          },
+        },
       },
     });
+    const gp = d.status.guidePost;
+    const guidePost = gp && gp.status === 'PUBLISHED' && !gp.deletedAt
+      ? { slug: gp.slug, titles: Object.fromEntries(gp.translations.map((t) => [t.locale, t.title])) }
+      : null;
     return {
       id: d.id, code: d.code, track: d.track, studyLevel: d.studyLevel, statusId: d.statusId, schoolName: d.school?.translations[0]?.name ?? null,
       major: d.major, intakeYear: d.intakeYear, intakeMonth: d.intakeMonth, needMore: d.needMore, onHold: d.onHold, closedAt: d.closedAt,
-      withdrawnAt: d.withdrawnAt, uploadConsentedAt: d.uploadConsentedAt, consultant: d.assignee,
+      withdrawnAt: d.withdrawnAt, uploadConsentedAt: d.uploadConsentedAt, consultant: d.assignee, guidePost,
       events: d.events.map((e) => ({ id: e.id.toString(), type: e.type, fromStatusId: e.fromStatusId, toStatusId: e.toStatusId, note: e.note, isInternal: e.isInternal, meta: e.meta, createdAt: e.createdAt })),
       documents: d.documents.map((doc) => ({
         id: doc.id, documentTypeId: doc.documentType.id, name: doc.documentType.name, guide: doc.documentType.guide, hasForm: !!doc.documentType.formFilePath,

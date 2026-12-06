@@ -75,10 +75,11 @@ export const LeadSource = {
   FACEBOOK: 'FACEBOOK',
   ZALO: 'ZALO',
   OTHER: 'OTHER',
+  BLOG_POST: 'BLOG_POST',
 } as const;
 export type LeadSource = (typeof LeadSource)[keyof typeof LeadSource];
 /** Sources of the website forms (shown as "Website"); the rest are typed in by staff. */
-export const WEB_LEAD_SOURCES: readonly LeadSource[] = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE'];
+export const WEB_LEAD_SOURCES: readonly LeadSource[] = ['HOME_HERO', 'SERVICE_PACKAGE', 'SCHOOL_DETAIL', 'SCHOOL_COMPARE', 'BLOG_POST'];
 export const MANUAL_LEAD_SOURCES: readonly LeadSource[] = ['HOTLINE', 'WALK_IN', 'REFERRAL', 'FACEBOOK', 'ZALO', 'OTHER'];
 
 export const LeadActivityType = {
@@ -147,8 +148,26 @@ export const AnalyticsEventType = {
   SCHOOL_SEARCH: 'SCHOOL_SEARCH',
   SCHOOL_SEARCH_CLICK: 'SCHOOL_SEARCH_CLICK',
   SCHOOL_VIEW: 'SCHOOL_VIEW',
+  POST_VIEW: 'POST_VIEW',
 } as const;
 export type AnalyticsEventType = (typeof AnalyticsEventType)[keyof typeof AnalyticsEventType];
+
+export const PostStatus = {
+  DRAFT: 'DRAFT',
+  IN_REVIEW: 'IN_REVIEW',
+  RETURNED: 'RETURNED',
+  SCHEDULED: 'SCHEDULED',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+export type PostStatus = (typeof PostStatus)[keyof typeof PostStatus];
+
+export const PostRevisionStatus = { DRAFT: 'DRAFT', IN_REVIEW: 'IN_REVIEW', RETURNED: 'RETURNED', SCHEDULED: 'SCHEDULED' } as const;
+export type PostRevisionStatus = (typeof PostRevisionStatus)[keyof typeof PostRevisionStatus];
+
+/** Cẩm nang journey stages, hard-coded for the demo (names live in the frontend message files). */
+export const POST_STAGES = [1, 2, 3, 4, 5, 6] as const;
+export type PostStage = (typeof POST_STAGES)[number];
 
 export const SchoolSort = {
   RELEVANCE: 'RELEVANCE',

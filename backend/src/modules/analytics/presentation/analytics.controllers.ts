@@ -16,6 +16,7 @@ class TrackEventRequest {
   @ApiProperty() @IsString() @MaxLength(500) path: string;
   @ApiProperty({ enum: LOCALES }) @IsIn(LOCALES) locale: Locale;
   @ApiPropertyOptional() @IsOptional() @IsUUID() schoolId?: string;
+  @ApiPropertyOptional() @IsOptional() @IsUUID() postId?: string;
   @ApiPropertyOptional() @IsOptional() @IsObject() metadata?: Record<string, unknown>;
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(500) referrer?: string;
   @ApiPropertyOptional({ description: 'Fallback when the cookie is not forwarded' }) @IsOptional() @IsUUID() visitorId?: string;

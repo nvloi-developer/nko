@@ -137,6 +137,7 @@ export class StatusUpdateRequest {
   @ApiPropertyOptional() @IsOptional() @IsString() @MaxLength(10000) emailBody?: string;
   @ApiPropertyOptional({ enum: DossierStatusKind }) @IsOptional() @IsIn(enumValues(DossierStatusKind)) kind?: DossierStatusKind;
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isHidden?: boolean;
+  @ApiPropertyOptional({ nullable: true, description: 'Cẩm nang guide post' }) @IsOptional() @IsUUID() guidePostId?: string | null;
 }
 
 export class ReorderRequest {

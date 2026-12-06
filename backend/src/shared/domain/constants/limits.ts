@@ -13,6 +13,7 @@ export const RATE_LIMITS = {
   DEFAULT: { ttlMs: 60_000, limit: 120 },
   LEAD_SUBMIT: { ttlMs: 10 * 60_000, limit: 5 },
   ANALYTICS: { ttlMs: 60_000, limit: 60 },
+  POST_FEEDBACK: { ttlMs: 10 * 60_000, limit: 10 },
 } as const;
 
 export const ANALYTICS_TIMEZONE = 'Asia/Ho_Chi_Minh';
@@ -52,4 +53,5 @@ export const DOSSIER_FILE_VIEW_TTL_SECONDS = 60;
 export const OUTBOX_POLL_INTERVAL_MS = 30_000;
 export const OUTBOX_BATCH_SIZE = 20;
 export const OUTBOX_MAX_ATTEMPTS = 5;
+export const SCHEDULED_POSTS_POLL_INTERVAL_MS = 60_000;
 export const DOSSIER_CODE_PREFIX = 'HS';

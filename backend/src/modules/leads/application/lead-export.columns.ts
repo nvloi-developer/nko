@@ -6,7 +6,7 @@ const TRACK = { STUDY_FROM_VN: 'Du học từ VN', MAJOR_IN_KR: 'Lên chuyên ng
 const LEVEL = { LANGUAGE: 'Học tiếng Hàn', COLLEGE: 'Cao đẳng', BACHELOR: 'Đại học', MASTER: 'Thạc sỹ', DOCTOR: 'Tiến sỹ' } as const;
 const STATUS = { NEW: 'Mới', CONTACTING: 'Đang liên hệ', CONSULTED: 'Đã tư vấn', CONSIDERING: 'Đang cân nhắc', NURTURE: 'Chăm sóc dài hạn', LOST: 'Không thành', CONVERTED: 'Đã tạo hồ sơ' } as const;
 const SOURCE = {
-  HOME_HERO: 'Website · Trang chủ', SERVICE_PACKAGE: 'Website · Gói dịch vụ', SCHOOL_DETAIL: 'Website · Chi tiết trường', SCHOOL_COMPARE: 'Website · So sánh trường',
+  HOME_HERO: 'Website · Trang chủ', SERVICE_PACKAGE: 'Website · Gói dịch vụ', SCHOOL_DETAIL: 'Website · Chi tiết trường', SCHOOL_COMPARE: 'Website · So sánh trường', BLOG_POST: 'Website · Cẩm nang',
   HOTLINE: 'Hotline', WALK_IN: 'Đến văn phòng', REFERRAL: 'Người quen giới thiệu', FACEBOOK: 'Facebook', ZALO: 'Zalo', OTHER: 'Khác',
 } as const;
 

@@ -7,6 +7,7 @@
 ## Đọc trước khi làm bất cứ việc gì
 1. `MASTER_PROMPT.md` — phạm vi v1, stack, vai trò. Trạng thái: **ĐÃ CHỐT — 02/12/2026** → được viết code theo đúng phạm vi.
    - Giao diện: `docs/mockup-v1.3.0.html` (desktop) + `docs/mockup-v1.3.0-mobile.html` (mobile), mẫu "Đêm Seoul" — mỗi file đủ mọi màn website + CMS.
+   - Cẩm nang (v1.0): `docs/mockup-v3-cam-nang.html` (website + CMS, desktop + điện thoại).
 2. Hai skill áp dụng cho MỌI task:
    - `nko-scope-guard` — làm đúng phạm vi.
    - `nko-clean-architecture` — làm đúng kiến trúc (Clean Architecture, SOLID, ACID, tái sử dụng).

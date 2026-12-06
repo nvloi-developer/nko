@@ -18,6 +18,7 @@ export interface NewInterest {
   source: LeadSource;
   servicePackageId: string | null;
   schoolId: string | null;
+  postId?: string | null;
   locale: Locale;
 }
 
@@ -89,7 +90,7 @@ export interface LeadDetail extends LeadListItem {
   convertedAt: Date | null;
   dossier: { id: string; code: string } | null;
   updatedAt: Date;
-  interests: { id: string; source: LeadSource; locale: Locale; packageName: string | null; schoolName: string | null; schoolSlug: string | null; createdAt: Date }[];
+  interests: { id: string; source: LeadSource; locale: Locale; packageName: string | null; schoolName: string | null; schoolSlug: string | null; postTitle: string | null; postSlug: string | null; createdAt: Date }[];
   activities: LeadActivityView[];
 }
 
@@ -117,7 +118,7 @@ export interface LeadRepository {
   mergeContact(id: string, contact: LeadContact, consentedAt: Date, userId: string | null, at: Date): Promise<void>;
   addInterests(leadId: string, interests: NewInterest[], at: Date): Promise<void>;
   /** Returns ids that do not exist / are not published (to reject bad references). */
-  findInvalidTargets(servicePackageId: string | null, schoolIds: string[]): Promise<string[]>;
+  findInvalidTargets(servicePackageId: string | null, schoolIds: string[], postId?: string | null): Promise<string[]>;
 
   list(filter: LeadFilter): Promise<Paginated<LeadListItem>>;
   summary(filter: Omit<LeadFilter, 'page' | 'pageSize' | 'status'>): Promise<LeadSummary>;

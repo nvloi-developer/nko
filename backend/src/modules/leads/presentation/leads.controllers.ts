@@ -29,6 +29,7 @@ export class SubmitLeadRequest {
   @ApiPropertyOptional({ enum: VisaType }) @IsOptional() @IsIn(enumValues(VisaType)) visaType?: VisaType;
   @ApiProperty({ enum: LeadSource }) @IsIn(enumValues(LeadSource)) source: LeadSource;
   @ApiPropertyOptional() @IsOptional() @IsUUID() servicePackageId?: string;
+  @ApiPropertyOptional({ description: 'Cẩm nang post the form was sent from' }) @IsOptional() @IsUUID() postId?: string;
   @ApiPropertyOptional({ type: [String], maxItems: MAX_COMPARE_SCHOOLS }) @IsOptional() @IsArray() @ArrayMaxSize(MAX_COMPARE_SCHOOLS) @IsUUID('all', { each: true })
   schoolIds?: string[];
   @ApiProperty({ description: 'Privacy-policy consent (Decree 13/2023) — required every time' }) @IsBoolean() consent: boolean;

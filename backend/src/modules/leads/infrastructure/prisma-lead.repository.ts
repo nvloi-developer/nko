@@ -15,6 +15,7 @@ const person = { select: { id: true, fullName: true } } as const;
 const interestInclude = {
   servicePackage: { select: { translations: viName } },
   school: { select: { slug: true, translations: viName } },
+  post: { select: { slug: true, translations: { where: { locale: 'vi' as const }, select: { title: true } } } },
 } satisfies Prisma.LeadInterestInclude;
 
 type InterestRow = Prisma.LeadInterestGetPayload<{ include: typeof interestInclude }>;
@@ -25,6 +26,8 @@ const mapInterest = (i: InterestRow) => ({
   packageName: i.servicePackage?.translations[0]?.name ?? null,
   schoolName: i.school?.translations[0]?.name ?? null,
   schoolSlug: i.school?.slug ?? null,
+  postTitle: i.post?.translations[0]?.title ?? null,
+  postSlug: i.post?.slug ?? null,
   createdAt: i.createdAt,
 });
 
@@ -91,8 +94,12 @@ export class PrismaLeadRepository implements LeadRepository {
     await this.tx.leadInterest.createMany({ data: interests.map((i) => ({ ...i, leadId, createdAt: at })) });
   }
 
-  async findInvalidTargets(servicePackageId: string | null, schoolIds: string[]): Promise<string[]> {
+  async findInvalidTargets(servicePackageId: string | null, schoolIds: string[], postId?: string | null): Promise<string[]> {
     const invalid: string[] = [];
+    if (postId) {
+      const p = await this.tx.post.findFirst({ where: { id: postId, deletedAt: null, status: 'PUBLISHED' }, select: { id: true } });
+      if (!p) invalid.push(postId);
+    }
     if (servicePackageId) {
       const p = await this.tx.servicePackage.findFirst({ where: { id: servicePackageId, deletedAt: null, isPublished: true }, select: { id: true } });
       if (!p) invalid.push(servicePackageId);

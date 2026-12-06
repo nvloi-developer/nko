@@ -303,6 +303,20 @@ analytics_events (độc lập, append-only)
 
 ---
 
+### 4.8 Cẩm nang (v1.0 — 06/12/2026)
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `post_categories` + `_translations` | `code` (unique), `sort_order`; tên VI/KO/EN | 4 loại bài: `guide` Hướng dẫn, `scholarship` Học bổng, `cost` Chi phí, `story` Câu chuyện học viên. Super_admin sửa; không xoá được khi còn bài |
+| `posts` | `slug` (unique), `category_id`, `author_id`, `status` (`DRAFT · IN_REVIEW · RETURNED · SCHEDULED · PUBLISHED · ARCHIVED`), `cover_url`, `is_pinned`, `review_note`, `submitted_at`, `reviewed_by/at`, `scheduled_at`, `published_at`, `content_updated_at`, `deleted_at` | Xoá mềm đổi slug thành `deleted-<id>` để giải phóng slug |
+| `post_translations` | PK (`post_id`, `locale`): `title`, `summary`, `quick_answers text[]` (≤3), `body jsonb` (Tiptap), `reading_minutes` | VI bắt buộc; thiếu KO/EN = bài ẩn ở ngôn ngữ đó (không fallback). `body` lọc theo whitelist node/mark khi lưu, không lưu HTML |
+| `post_stages` | PK (`post_id`, `stage` 1..6), `is_primary` | Chặng cố định trong code (`POST_STAGES`). Không dòng nào = "Kinh nghiệm chung". Partial unique index: tối đa 1 chặng chính/bài |
+| `post_schools` | PK (`post_id`, `school_id`), `sort_order` | "Bài viết liên quan" ở trang trường |
+| `post_revisions` | PK `post_id`, `status` (`DRAFT · IN_REVIEW · RETURNED · SCHEDULED`), `data jsonb`, `editor_id`, `review_note`, `submitted_at`, `scheduled_at` | Sửa bài đã đăng: bản cũ vẫn hiển thị đến khi duyệt |
+| `post_feedback` | `post_id`, `helpful`, `reason` | "Bài này có hữu ích?" ẩn danh, giới hạn tần suất |
+| `saved_posts` | PK (`user_id`, `post_id`) | "Đã lưu" của học viên đăng nhập (khách lưu ở trình duyệt) |
+
+Cột thêm: `profiles.nickname / author_title / years_experience / avatar_url` (byline), `lead_interests.post_id` + nguồn `BLOG_POST`, `dossier_statuses.guide_post_id` (bài hướng dẫn theo trạng thái hồ sơ), `analytics_events.post_id` + loại `POST_VIEW`. RLS bật trên mọi bảng mới (truy cập qua backend).
+
 ## 5. Seed dữ liệu
 - `permissions`: từ constants `PERMISSIONS` (idempotent upsert).
 - `regions`: 5 khu vực + bản dịch VI/KO/EN.

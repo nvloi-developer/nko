@@ -13,6 +13,7 @@ export interface AnalyticsEventRecord {
   path: string;
   locale: Locale;
   schoolId: string | null;
+  postId: string | null;
   metadata: Record<string, unknown> | null;
   referrerHost: string | null;
   deviceType: string;
@@ -41,6 +42,7 @@ export interface TrackEventInput {
   path: string;
   locale: Locale;
   schoolId?: string;
+  postId?: string;
   metadata?: Record<string, unknown>;
   referrer?: string;
   visitorId?: string;
@@ -71,6 +73,7 @@ export class TrackAnalyticsEventUseCase {
         path: sanitizePath(input.path),
         locale: input.locale,
         schoolId: needsSchool ? input.schoolId ?? null : null,
+        postId: input.type === 'POST_VIEW' ? input.postId ?? null : null,
         metadata: input.type === 'SCHOOL_SEARCH' ? input.metadata ?? null : null,
         referrerHost,
         deviceType: deviceTypeFromUserAgent(input.userAgent ?? ''),

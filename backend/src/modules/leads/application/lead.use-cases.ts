@@ -26,6 +26,7 @@ export interface SubmitLeadInput {
   source: LeadSource;
   servicePackageId?: string | null;
   schoolIds?: string[];
+  postId?: string | null;
   consent: boolean;
   locale: Locale;
 }
@@ -46,8 +47,9 @@ export class SubmitLeadUseCase {
     const schoolIds = [...new Set(input.schoolIds ?? [])];
     if (schoolIds.length > MAX_COMPARE_SCHOOLS) throw new ValidationError(`At most ${MAX_COMPARE_SCHOOLS} schools`);
     const packageId = input.servicePackageId ?? null;
-    const invalid = await this.leads.findInvalidTargets(packageId, schoolIds);
-    if (invalid.length) throw new ValidationError('Unknown service package or school', { ids: invalid });
+    const postId = input.postId ?? null;
+    const invalid = await this.leads.findInvalidTargets(packageId, schoolIds, postId);
+    if (invalid.length) throw new ValidationError('Unknown service package, school or post', { ids: invalid });
 
     const now = this.clock.now();
     const phoneNormalized = normalizePhone(input.phone);
@@ -57,8 +59,8 @@ export class SubmitLeadUseCase {
     };
     // one interest row per school (compare page) — or one row for package / home form
     const interests: NewInterest[] = schoolIds.length
-      ? schoolIds.map((schoolId) => ({ source: input.source, schoolId, servicePackageId: null, locale: input.locale }))
-      : [{ source: input.source, schoolId: null, servicePackageId: packageId, locale: input.locale }];
+      ? schoolIds.map((schoolId) => ({ source: input.source, schoolId, servicePackageId: null, postId, locale: input.locale }))
+      : [{ source: input.source, schoolId: null, servicePackageId: packageId, postId, locale: input.locale }];
 
     await this.leads.lockPhone(phoneNormalized);
     const candidate = await this.leads.findLatestByPhone(phoneNormalized);

@@ -17,6 +17,8 @@ export interface StatusDef {
   branchGroup: string | null;
   marksPaid: boolean;
   isSetback: boolean;
+  /** Cẩm nang post shown to the student while the dossier is in this status. */
+  guidePostId?: string | null;
   isHidden: boolean;
 }
 

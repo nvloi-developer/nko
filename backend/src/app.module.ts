@@ -11,6 +11,7 @@ import { SchoolsModule } from './modules/schools/schools.module';
 import { ServicePackagesModule } from './modules/service-packages/service-packages.module';
 import { LeadsModule } from './modules/leads/leads.module';
 import { DossiersModule } from './modules/dossiers/dossiers.module';
+import { PostsModule } from './modules/posts/posts.module';
 import { StudentsModule } from './modules/students/students.module';
 import { AdminsModule } from './modules/admins/admins.module';
 import { AuditLogsModule } from './modules/audit-logs/audit-logs.module';
@@ -28,6 +29,7 @@ import { HealthModule } from './modules/health/health.module';
     ServicePackagesModule,
     LeadsModule,
     DossiersModule,
+    PostsModule,
     StudentsModule,
     AdminsModule,
     AuditLogsModule,

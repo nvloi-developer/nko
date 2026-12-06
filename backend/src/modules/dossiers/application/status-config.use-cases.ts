@@ -64,6 +64,7 @@ export class StatusConfigUseCase {
       const inUse = (await this.store.countOpenInTrack(id, 'STUDY_FROM_VN')) + (await this.store.countOpenInTrack(id, 'MAJOR_IN_KR'));
       if (inUse) throw new ConflictError('STATUS_IN_USE', `${inUse} open dossiers are in this status — move them first`);
     }
+    if (input.guidePostId && !(await this.store.postExists(input.guidePostId))) throw new ValidationError('Unknown post', { field: 'guidePostId' });
     const data: StatusWrite = {
       ...input,
       ...(input.name !== undefined ? { name: input.name.trim() } : {}),

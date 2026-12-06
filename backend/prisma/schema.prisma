@@ -131,6 +131,7 @@ enum LeadSource {
   FACEBOOK
   ZALO
   OTHER
+  BLOG_POST
 
   @@map("lead_source")
 }
@@ -223,11 +224,34 @@ enum EmailOutboxStatus {
   @@map("email_outbox_status")
 }
 
+/// Cẩm nang workflow. RETURNED = sent back by super_admin with a note.
+enum PostStatus {
+  DRAFT
+  IN_REVIEW
+  RETURNED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+
+  @@map("post_status")
+}
+
+/// Pending edit of a published post (the live version stays until approved).
+enum PostRevisionStatus {
+  DRAFT
+  IN_REVIEW
+  RETURNED
+  SCHEDULED
+
+  @@map("post_revision_status")
+}
+
 enum AnalyticsEventType {
   PAGE_VIEW
   SCHOOL_SEARCH
   SCHOOL_SEARCH_CLICK
   SCHOOL_VIEW
+  POST_VIEW
 
   @@map("analytics_event_type")
 }
@@ -243,6 +267,11 @@ model Profile {
   profileType     Track?    @map("profile_type")
   preferredLocale Locale    @default(vi) @map("preferred_locale")
   isLocked        Boolean   @default(false) @map("is_locked")
+  /// Cẩm nang byline (staff only). Falls back to full name when empty.
+  nickname        String?
+  authorTitle     String?   @map("author_title")
+  yearsExperience Int?      @map("years_experience") @db.SmallInt
+  avatarUrl       String?   @map("avatar_url")
   lastLoginAt     DateTime? @map("last_login_at") @db.Timestamptz(6)
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
@@ -261,6 +290,10 @@ model Profile {
   dossierEvents      DossierEvent[]
   uploadedFiles      DossierFile[]
   fileAccessLogs     FileAccessLog[]
+  authoredPosts      Post[]           @relation("PostAuthor")
+  reviewedPosts      Post[]           @relation("PostReviewer")
+  postRevisions      PostRevision[]
+  savedPosts         SavedPost[]
 
   @@index([role, createdAt(sort: Desc)])
   @@index([profileType])
@@ -407,6 +440,7 @@ model School {
   media         SchoolMedia[]
   favorites     FavoriteSchool[]
   leadInterests LeadInterest[]
+  posts         PostSchool[]
   dossiers      Dossier[]
 
   @@index([status, isFeatured, featuredOrder])
@@ -644,6 +678,7 @@ model LeadInterest {
   leadId           String     @map("lead_id") @db.Uuid
   servicePackageId String?    @map("service_package_id") @db.Uuid
   schoolId         String?    @map("school_id") @db.Uuid
+  postId           String?    @map("post_id") @db.Uuid
   source           LeadSource
   locale           Locale     @default(vi)
   createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -651,8 +686,10 @@ model LeadInterest {
   lead           Lead            @relation(fields: [leadId], references: [id], onDelete: Cascade)
   servicePackage ServicePackage? @relation(fields: [servicePackageId], references: [id], onDelete: SetNull)
   school         School?         @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+  post           Post?           @relation(fields: [postId], references: [id], onDelete: SetNull)
 
   @@index([leadId, createdAt(sort: Desc)])
+  @@index([postId])
   @@index([schoolId])
   @@index([servicePackageId])
   @@map("lead_interests")
@@ -697,9 +734,12 @@ model DossierStatus {
   /// A setback (rejected, visa refused): staff choose a new linked dossier or a failed end.
   isSetback    Boolean           @default(false) @map("is_setback")
   isHidden     Boolean           @default(false) @map("is_hidden")
+  /// Cẩm nang post shown to the student while the dossier is at this status.
+  guidePostId  String?           @map("guide_post_id") @db.Uuid
   createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  guidePost  Post?          @relation(fields: [guidePostId], references: [id], onDelete: SetNull)
   dossiers   Dossier[]
   eventsFrom DossierEvent[] @relation("EventFromStatus")
   eventsTo   DossierEvent[] @relation("EventToStatus")
@@ -921,6 +961,7 @@ model AnalyticsEvent {
   path         String
   locale       Locale             @default(vi)
   schoolId     String?            @map("school_id") @db.Uuid
+  postId       String?            @map("post_id") @db.Uuid
   metadata     Json?
   referrerHost String?            @map("referrer_host")
   deviceType   String?            @map("device_type")
@@ -928,5 +969,161 @@ model AnalyticsEvent {
 
   @@index([type, createdAt])
   @@index([createdAt])
+  @@index([postId, createdAt])
   @@map("analytics_events")
+}
+
+// ───────────── Cẩm nang (posts) ─────────────
+
+model PostCategory {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code      String   @unique
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  translations PostCategoryTranslation[]
+  posts        Post[]
+
+  @@map("post_categories")
+}
+
+model PostCategoryTranslation {
+  categoryId String @map("category_id") @db.Uuid
+  locale     Locale
+  name       String
+
+  category PostCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([categoryId, locale])
+  @@map("post_category_translations")
+}
+
+model Post {
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug             String     @unique
+  categoryId       String     @map("category_id") @db.Uuid
+  authorId         String     @map("author_id") @db.Uuid
+  status           PostStatus @default(DRAFT)
+  coverUrl         String?    @map("cover_url")
+  /// "Bắt đầu từ đây" card of its stages (super_admin only).
+  isPinned         Boolean    @default(false) @map("is_pinned")
+  pinnedAt         DateTime?  @map("pinned_at") @db.Timestamptz(6)
+  reviewNote       String?    @map("review_note")
+  submittedAt      DateTime?  @map("submitted_at") @db.Timestamptz(6)
+  reviewedById     String?    @map("reviewed_by") @db.Uuid
+  reviewedAt       DateTime?  @map("reviewed_at") @db.Timestamptz(6)
+  scheduledAt      DateTime?  @map("scheduled_at") @db.Timestamptz(6)
+  publishedAt      DateTime?  @map("published_at") @db.Timestamptz(6)
+  /// Last time the live content changed (shown as "Cập nhật").
+  contentUpdatedAt DateTime   @default(now()) @map("content_updated_at") @db.Timestamptz(6)
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?  @map("deleted_at") @db.Timestamptz(6)
+
+  category      PostCategory      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  author        Profile           @relation("PostAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  reviewedBy    Profile?          @relation("PostReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  translations  PostTranslation[]
+  stages        PostStage[]
+  schools       PostSchool[]
+  revision      PostRevision?
+  feedback      PostFeedback[]
+  savedBy       SavedPost[]
+  leadInterests LeadInterest[]
+  guideFor      DossierStatus[]
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([authorId, status])
+  @@index([status, scheduledAt])
+  @@map("posts")
+}
+
+model PostTranslation {
+  postId         String   @map("post_id") @db.Uuid
+  locale         Locale
+  title          String
+  summary        String
+  /// Up to 3 short lines ("Trả lời nhanh").
+  quickAnswers   String[] @map("quick_answers")
+  /// Editor document (ProseMirror/Tiptap JSON), validated against a whitelist on save.
+  body           Json
+  readingMinutes Int      @default(1) @map("reading_minutes") @db.SmallInt
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([postId, locale])
+  @@map("post_translations")
+}
+
+/// Journey stage 1..6 (hard-coded list for the demo). No row = "Kinh nghiệm chung".
+model PostStage {
+  postId    String  @map("post_id") @db.Uuid
+  stage     Int     @db.SmallInt
+  isPrimary Boolean @default(false) @map("is_primary")
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([postId, stage])
+  @@index([stage])
+  @@map("post_stages")
+}
+
+model PostSchool {
+  postId    String @map("post_id") @db.Uuid
+  schoolId  String @map("school_id") @db.Uuid
+  sortOrder Int    @default(0) @map("sort_order")
+
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@id([postId, schoolId])
+  @@index([schoolId])
+  @@map("post_schools")
+}
+
+/// One open edit per published post. `data` = full editable content (translations, stages, category, schools, cover).
+model PostRevision {
+  postId      String             @id @map("post_id") @db.Uuid
+  status      PostRevisionStatus @default(DRAFT)
+  data        Json
+  editorId    String?            @map("editor_id") @db.Uuid
+  reviewNote  String?            @map("review_note")
+  submittedAt DateTime?          @map("submitted_at") @db.Timestamptz(6)
+  scheduledAt DateTime?          @map("scheduled_at") @db.Timestamptz(6)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  post   Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  editor Profile? @relation(fields: [editorId], references: [id], onDelete: SetNull)
+
+  @@index([status, scheduledAt])
+  @@map("post_revisions")
+}
+
+/// Anonymous "Bài này có hữu ích?" answers.
+model PostFeedback {
+  id        BigInt   @id @default(autoincrement())
+  postId    String   @map("post_id") @db.Uuid
+  helpful   Boolean
+  reason    String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@map("post_feedback")
+}
+
+model SavedPost {
+  userId    String   @map("user_id") @db.Uuid
+  postId    String   @map("post_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("saved_posts")
 }

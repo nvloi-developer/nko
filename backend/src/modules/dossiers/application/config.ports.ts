@@ -18,6 +18,7 @@ export interface StatusWrite {
   emailBody?: string;
   kind?: DossierStatusKind;
   isHidden?: boolean;
+  guidePostId?: string | null;
 }
 export interface EmailTemplateRow {
   key: string;
@@ -38,6 +39,8 @@ export interface StatusConfigStore {
   /** Current dossiers + history rows that reference the status. */
   everUsed(statusId: string): Promise<number>;
   delete(id: string): Promise<void>;
+  /** True when the id is a Cẩm nang post that is not deleted. */
+  postExists(id: string): Promise<boolean>;
   templates(): Promise<EmailTemplateRow[]>;
   findTemplate(key: string): Promise<EmailTemplateRow | null>;
   updateTemplate(key: string, data: Partial<Pick<EmailTemplateRow, 'enabled' | 'subject' | 'body'>>): Promise<void>;
@@ -103,6 +106,8 @@ export interface StudentDossierView {
   id: string; code: string; track: Track; studyLevel: StudyLevel; statusId: string; schoolName: string | null; major: string | null;
   intakeYear: number | null; intakeMonth: IntakeMonth | null; needMore: boolean; onHold: boolean; closedAt: Date | null; withdrawnAt: Date | null;
   uploadConsentedAt: Date | null; consultant: { fullName: string; phone: string | null } | null;
+  /** Guide post of the current status, only when published; titles per locale it is translated into. */
+  guidePost: { slug: string; titles: Partial<Record<'vi' | 'ko' | 'en', string>> } | null;
   events: { id: string; type: string; fromStatusId: string | null; toStatusId: string | null; note: string | null; isInternal: boolean; meta: unknown; createdAt: Date }[];
   documents: { id: string; documentTypeId: string; name: string; guide: string | null; hasForm: boolean; requirement: DocumentRequirement; status: string; feedback: string | null; files: { id: string; fileName: string; createdAt: Date; byStudent: boolean }[] }[];
 }

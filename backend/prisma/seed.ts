@@ -6,6 +6,7 @@
  *  Accounts         3 demo accounts (SEED_* env) + 5 staff admins + ~150 demo students (@demo.nko.vn)
  *  Schools          ~74 schools ("[Mẫu]" names — sample numbers), programs, scholarships, galleries;
  *                   6 featured, a few DRAFT / ARCHIVED
+ *  Cẩm nang       4 post types; demo: ~20 posts (6 stages, all workflow states), bylines, status guide posts, reads
  *  Demo activity    favourites, ~450 leads (web + typed in, assignee, contact log), dossiers for converted leads,
  *                   audit trail, 90 days of analytics
  *
@@ -21,6 +22,7 @@ import { loadRefs, seedAuditTrail, seedFavorites, seedLeads } from './seed/steps
 import { seedAnalytics } from './seed/steps/analytics';
 import { seedDossierConfig, seedDossierStorage } from './seed/steps/dossier-config';
 import { seedDossiers } from './seed/steps/dossiers';
+import { seedPostCategories, seedPosts } from './seed/steps/posts';
 
 async function main() {
   const started = Date.now();
@@ -30,6 +32,7 @@ async function main() {
   await seedStorage();
   await seedDossierStorage();
   await seedDossierConfig();
+  await seedPostCategories();
   const accounts = await seedAccounts();
   await seedSchools({ superAdminId: accounts.superAdmin?.id ?? null, editorIds: accounts.contentEditors.map((u) => u.id) });
 
@@ -40,6 +43,7 @@ async function main() {
     await seedDossiers(accounts, schools);
     await seedAuditTrail(accounts, leadAudits);
     await seedAnalytics(schools);
+    await seedPosts(accounts, schools);
   }
   log(`Seed done in ${Math.round((Date.now() - started) / 1000)}s.`);
 }
