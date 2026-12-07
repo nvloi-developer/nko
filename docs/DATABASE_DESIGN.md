@@ -237,6 +237,9 @@ analytics_events (độc lập, append-only)
 **`service_package_item_translations`**: item_id, locale, `content`. PK `(item_id, locale)`.
 - Không có cột giá (v1 không hiển thị giá — YAGNI). Thêm ở v2 bằng migration.
 
+### 4.4b Cấu hình website (v1.2 — 07/12/2026)
+**`site_settings`**: đúng **1 dòng** (`id` smallint = 1, CHECK). `hotline`, `email`, `hours`, `address`, `license` (text, bắt buộc); `zalo`, `messenger`, `facebook`, `kakao` (text null — null = ẩn nút/link; chỉ `https://`); `hero_stats`, `band_stats` (text[], CHECK đúng 4 phần tử, mỗi giá trị ≤ 12 ký tự kiểm ở domain); `updated_by`, `updated_at`. Một bản cho mọi ngôn ngữ; nhãn các con số nằm trong file i18n. Migration `20261207000000_site_settings` tạo dòng mặc định + quyền `setting:read/update`. RLS bật (chỉ backend truy cập).
+
 ### 4.5 Lead
 **`leads`**
 | Cột | Kiểu | Ghi chú |

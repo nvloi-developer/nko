@@ -6,7 +6,7 @@ import { absoluteUrl, localizedPath } from '@/features/site/seo/alternates';
 import { schoolServerRepository } from '@/features/schools/infrastructure/school.server-repository';
 import { postServerRepository } from '@/features/posts/infrastructure/post.server-repository';
 
-const STATIC_PATHS = [ROUTES.home, ROUTES.packages('STUDY_FROM_VN'), ROUTES.packages('MAJOR_IN_KR'), ROUTES.schools, ROUTES.posts, ROUTES.privacy];
+const STATIC_PATHS = [ROUTES.home, ROUTES.packages('STUDY_FROM_VN'), ROUTES.packages('MAJOR_IN_KR'), ROUTES.schools, ROUTES.posts, ROUTES.about, ROUTES.privacy];
 
 /** Public pages × 3 locales with hreflang alternates. Account/auth/favorites/compare are noindex and left out. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

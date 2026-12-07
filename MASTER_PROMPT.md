@@ -43,11 +43,11 @@ Bạn là **principal engineer** full-stack của một công ty outsourcing, x�
 ## 2. Phạm vi chức năng v1 — Website `nko.vn`
 
 ### 2.1 Khung chung (mọi trang)
-- ✅ **Topbar** (hotline, email, giờ làm việc, MXH) giữ như mockup trang chủ. Giá trị **hard-code trong constants** ở v1 (`SITE_CONTACT`).
+- ✅ **Topbar** (hotline, email, giờ làm việc, MXH) giữ như mockup trang chủ. Giá trị lấy từ CMS **Cấu hình website** (v1.2, §3.1); link MXH để trống thì ẩn.
 - ✅ **Header**: logo NKO · menu **Trang chủ · Gói dịch vụ ▾ · Trường & Ngành** · nút đổi ngôn ngữ · nút Sáng/Tối · ⭐ Yêu thích (số lượng) · Đăng nhập/Tài khoản · nút "Đặt lịch tư vấn".
   - ✅ "Gói dịch vụ ▾" là dropdown 2 lựa chọn: **Du học từ VN** · **Lên chuyên ngành tại HQ**. Chọn mục nào thì mở trang của mục đó.
   - ✅ (v1.0) Menu thêm **Cẩm nang** (sau Tìm trường), footer thêm link Cẩm nang. Xem §2.9.
-  - 🟡 (v1.2, chờ duyệt mockup `Mockup v4 trang chủ`) Menu thêm **Về chúng tôi** (cuối menu, cả menu mobile và footer) → trang `/ve-chung-toi`, xem §2.2.
+  - ✅ (v1.2, Ngọc duyệt mockup v4 07/12/2026) Menu thêm **Về chúng tôi** (cuối menu, cả menu mobile và footer) → trang `/ve-chung-toi`, xem §2.2.
   - ✅ Bỏ khỏi menu v1: **Chi phí** (để v2 — cần công cụ tính phí theo dữ liệu trường). Học bổng và Câu chuyện học viên là **loại bài** trong Cẩm nang.
 - ✅ **Nút bật/tắt giao diện Sáng/Tối (Light/Dark)** đặt cạnh nút đổi ngôn ngữ (desktop + mobile). Mặc định theo hệ điều hành, lưu lựa chọn của người dùng, không nháy màu khi tải trang. Chỉ áp dụng cho website; CMS giữ giao diện sáng ở v1.
 - ✅ **Đa ngôn ngữ VI / KO / EN** cho website ngay từ v1. Nút đổi ngôn ngữ ở header (desktop + mobile). Mặc định `vi`. **Claude tự dịch KO/EN** cho toàn bộ chữ giao diện và dữ liệu seed; Ngọc review sau khi code xong. Xem skill `nko-i18n`.
@@ -68,8 +68,8 @@ Bạn là **principal engineer** full-stack của một công ty outsourcing, x�
   - Ô tìm nhanh (từ khoá) + 6 thẻ **trường nổi bật** từ `GET /api/v1/public/schools/featured?limit=6`.
   - Nút "Tìm trường nâng cao" mở màn **Tìm trường** `/truong-nganh` (mục 2.5). Gõ từ khoá + Enter → `/truong-nganh?keyword=…`.
   - Không dùng thanh lọc cơ bản (Tất cả/Seoul/Busan…) như mockup.
-- ✅ **Section "Gói dịch vụ"**: lấy từ API tuyến *Du học từ VN* (`GET /api/v1/public/service-packages?track=STUDY_FROM_VN`), dùng chung component `PricingCard` với trang gói. Dòng chữ nhỏ dưới nút mỗi gói (mặc định "Tư vấn & đánh giá hồ sơ miễn phí") do admin sửa trong CMS theo từng gói, VI/KO/EN; để trống thì ẩn (v1.1).
-- 🟡 (v1.2 — Ngọc yêu cầu 07/12/2026, **chờ duyệt mockup, chưa code**): bỏ section **"Về NKO"** ngay dưới Hero, thay bằng section **chọn gói dịch vụ** có 2 nút lộ trình (*Du học từ Việt Nam* / *Lên chuyên ngành tại Hàn*); bấm nút nào hiện các gói của lộ trình đó; thẻ gói **luôn căn giữa** dù admin bật bao nhiêu gói. Bỏ section Gói dịch vụ ở cuối trang (tránh lặp). Nội dung "Về NKO" (ảnh, mô tả, 4 cam kết) + Quy trình 5 bước + dải số liệu + CTA lên trang mới **Về chúng tôi** `/ve-chung-toi`.
+- ✅ **Section "Gói dịch vụ"** (v1.2: ngay dưới Hero, có 2 nút lộ trình — xem dòng dưới): lấy từ API theo tuyến (`GET /api/v1/public/service-packages?track=…`), dùng chung component `PricingCard` với trang gói. Dòng chữ nhỏ dưới nút mỗi gói (mặc định "Tư vấn & đánh giá hồ sơ miễn phí") do admin sửa trong CMS theo từng gói, VI/KO/EN; để trống thì ẩn (v1.1).
+- ✅ (v1.2 — Ngọc yêu cầu và duyệt mockup v4 07/12/2026): bỏ section **"Về NKO"** ngay dưới Hero, thay bằng section **chọn gói dịch vụ** có 2 nút lộ trình (*Du học từ Việt Nam* / *Lên chuyên ngành tại Hàn*); bấm nút nào hiện các gói của lộ trình đó; thẻ gói **luôn căn giữa** dù admin bật bao nhiêu gói. Bỏ section Gói dịch vụ ở cuối trang (tránh lặp). Nội dung "Về NKO" (ảnh, mô tả, 4 cam kết) + Quy trình 5 bước + dải số liệu + CTA lên trang mới **Về chúng tôi** `/ve-chung-toi`.
 - ✅ Section tĩnh giữ như mockup, nội dung hard-code qua file message i18n: Vì sao chọn NKO, Quy trình 5 bước, Dải thống kê, Logo đối tác, CTA cuối trang.
 - ✅ Bỏ ở v1: **Công cụ tính chi phí**.
 - ✅ (v1.0) Section **"Hành trình du học Hàn, từng chặng một"** đặt **sau Gói dịch vụ, trước Dải thống kê**: tuyến tàu 6 ga (6 chặng Cẩm nang), bấm ga đổi bài tại chỗ, mỗi ga 1 bài lớn (bài ghim, không có thì bài đọc nhiều nhất 30 ngày) + 2 bài dạng dòng chữ + link "Xem cẩm nang chặng này"; ga chưa có bài thì mờ, không bấm được; cả Cẩm nang dưới 3 bài thì ẩn section. Câu phụ đề phân biệt với Quy trình 5 bước (việc NKO làm ↔ chặng đường của bạn). Giao diện theo `docs/mockup-v3-cam-nang.html` (màn Trang chủ).
@@ -211,7 +211,7 @@ Spec: Claude Doc "Spec v2 Hồ sơ du học"; giao diện theo mockup v2 Hồ s�
 
 - ✅ **Xuất Excel (.xlsx)** cho Lead và Học viên (theo bộ lọc đang chọn). **Không xuất CSV.**
 - ✅ Mọi thao tác ghi trong CMS (tạo/sửa/xoá/đổi trạng thái/xuất file/đổi quyền/đăng nhập admin) ghi **audit log trong cùng transaction**.
-- 🟡 (v1.2 — Ngọc chốt làm trong v1, 07/12/2026; phạm vi + mockup chờ duyệt, **chưa code**) **Cấu hình website** `/admin/site-settings`: thông tin liên hệ (hotline, email, giờ làm việc, địa chỉ, số GP), link mạng xã hội + nút nổi (Facebook, Zalo, Kakao, Messenger), các con số ở Hero và dải số liệu. Thay hằng số `SITE_CONTACT`/`HERO_STATS`/`BAND_STATS` ở website.
+- ✅ (v1.2 — Ngọc chốt phạm vi + duyệt mockup 07/12/2026) **Cấu hình website** `/admin/site-settings`: thông tin liên hệ (hotline, email, giờ làm việc, địa chỉ, số GP), link mạng xã hội + nút nổi (Facebook, Zalo, Kakao, Messenger; để trống = ẩn; chỉ nhận `https://`), 4 con số ở Hero và 4 con số ở dải số liệu (chỉ giá trị, tối đa 12 ký tự; nhãn cố định trong file i18n). Một bản dùng chung cho 3 ngôn ngữ, có khung xem trước. Quyền `setting:read/update` (super_admin cấp cho admin); mỗi lần lưu ghi nhật ký và làm mới website.
 - ⛔ v2: testimonial, page builder, email thông báo ngoài email trạng thái hồ sơ, CSV. (Cẩm nang vào v1.0 — §2.9; Hồ sơ du học vào v1.1 — §2.10.)
 
 ### 3.2 Dashboard thống kê (v1 đơn giản)
@@ -364,4 +364,5 @@ Không còn câu hỏi chặn việc chốt. Các mục 🟡 còn lại là đ�
 | 0.8 | 02/12/2026 | Ngọc + Claude | Theme xanh đậm hơn một bậc nhưng vẫn thoáng: xanh chủ đạo `#1E7BBF` (nút chữ trắng đạt AA), topbar navy mảnh, dải số liệu xanh đậm, hover/focus rõ hơn. Mockup + skill `nko-ui-design-system` cập nhật |
 | 1.0 | 06/12/2026 | Ngọc chốt + Claude | Thêm **Cẩm nang** vào v1 (§2.9, CMS §3.1, section trang chủ §2.2, menu §2.1) theo spec + `docs/mockup-v3-cam-nang.html` đã duyệt: 6 chặng hard-code (không tuyến), 4 loại bài, luồng duyệt super_admin, nickname tác giả, VI bắt buộc/KO-EN tuỳ chọn, Tiptap cho trình soạn thảo |
 | 1.1 | 07/12/2026 | Ngọc chốt + Claude | Ghi nhận **Hồ sơ du học** vào v1 (§2.10, CMS Lead 6 trạng thái + Tạo hồ sơ, Hồ sơ du học, Cấu hình trạng thái, Thư viện giấy tờ, dashboard tab Tư vấn & hồ sơ — chốt 05/12/2026, đã code); dòng mô tả dưới nút gói dịch vụ sửa được trong CMS; 🟡 trang chủ thay khối "Về NKO" bằng khối chọn gói 2 lộ trình + trang Về chúng tôi (chờ duyệt mockup); quên mật khẩu/OTP → v2; 🟡 màn Cấu hình website → v1 (chờ duyệt phạm vi + mockup) |
+| 1.2 | 07/12/2026 | Ngọc duyệt mockup + Claude | Trang chủ: khối chọn gói 2 lộ trình thay "Về NKO", bỏ khối gói cuối trang; trang **Về chúng tôi** `/ve-chung-toi` + menu/footer; màn CMS **Cấu hình website** (bảng `site_settings`, quyền `setting:*`) thay hằng số liên hệ/MXH/con số. Đã code |
 | 0.9 | 02/12/2026 | Khách + Ngọc chốt | Khách chọn mockup **v1.3.0 "Đêm Seoul"** (than/giấy/đồng, Noto Serif Display + Noto Sans) làm giao diện v1; **chốt tài liệu, bắt đầu code**. Skill `nko-ui-design-system` cập nhật token. Không đổi phạm vi chức năng |

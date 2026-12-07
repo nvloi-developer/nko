@@ -15,5 +15,6 @@ export function pickSiteMessages(m: Messages): Messages {
 /** CMS (/admin, Vietnamese only): its own namespace + the shared enums/errors/common labels (+ Cẩm nang stage names). */
 export async function loadAdminMessages() {
   const [site, admin] = await Promise.all([loadMessages('vi'), import('../../messages/admin/vi.json').then((x) => x.default as AdminMessages)]);
-  return { admin, enums: site.enums, errors: site.errors, common: site.common, posts: site.posts };
+  // home.stats/home.band: number labels shown beside the inputs in CMS › Cấu hình website.
+  return { admin, enums: site.enums, errors: site.errors, common: site.common, posts: site.posts, home: { stats: site.home.stats, band: site.home.band } };
 }

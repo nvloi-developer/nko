@@ -1,4 +1,4 @@
-# NKO — Hướng dẫn sử dụng hệ thống v1 (v1.2 — thêm Hồ sơ du học, Cẩm nang)
+# NKO — Hướng dẫn sử dụng hệ thống v1 (v1.3 — thêm Hồ sơ du học, Cẩm nang, Cấu hình website, trang Về chúng tôi)
 
 > File này chứa mật khẩu **tài khoản demo** (chỉ dùng khi chạy local / demo). Ngọc đổi hoặc xoá các tài khoản này trước khi deploy production. Mật khẩu bên dưới cũng là giá trị env `SEED_*` khi chạy seed.
 
@@ -132,7 +132,7 @@ Có sẵn `ecosystem.config.js` ở thư mục gốc nếu muốn chạy cả ha
 | Admin (dùng thử) | Khách hàng | admin@nko.vn | `Nko@tE50r48viT` | /admin/login |
 | Học viên mẫu | Demo | student@nko.vn | `Nko@DjuCcfYYiH` | /dang-nhap |
 
-- Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ, Bài viết Cẩm nang (xem/thêm/sửa/xoá) · Lead và Hồ sơ du học (xem/thêm/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
+- Admin dùng thử được cấp sẵn: Dashboard (xem) · Trường, Ngành, Khu vực, Gói dịch vụ, Bài viết Cẩm nang (xem/thêm/sửa/xoá) · Lead và Hồ sơ du học (xem/thêm/sửa/xuất Excel) · Học viên (xem/xuất Excel). Không có Cấu hình website, Nhật ký thao tác, Quản trị viên, Phân quyền — super admin có thể cấp thêm để khách thử tính năng phân quyền.
 - Nhân viên mẫu (mật khẩu giống `admin@nko.vn`): `tuvan.ha@nko.vn` (tư vấn: lead, học viên, xuất Excel, viết bài) · `tuvan.huy@nko.vn` (tư vấn, không xuất Excel, viết bài) · `noidung.mai@nko.vn` (nội dung: trường, ngành, gói, bài viết) · `quanly.khoa@nko.vn` (quản lý: xem lead/học viên, xuất Excel, nhật ký) · `tuvan.tam@nko.vn` (đã khoá — thử đăng nhập để thấy bị chặn).
 - 150 học viên mẫu có email dạng `ten.ho@demo.nko.vn`, mật khẩu giống `student@nko.vn`.
 - Email `@nko.vn` chỉ là tên đăng nhập (không cần hộp thư thật). Email trạng thái hồ sơ chỉ gửi khi đã cấu hình SMTP (mục 3.1).
@@ -172,6 +172,7 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Chuyển trạng thái báo "Hồ sơ vừa được người khác cập nhật" | Hai người sửa cùng lúc. Màn tự tải lại, kiểm tra rồi làm lại. |
 | Không mở được file giấy tờ | Link xem file chỉ sống 60 giây; bấm "Xem" lại. Kiểm tra trình duyệt không chặn cửa sổ mới. |
 | CMS báo lỗi khi mở **Bài viết Cẩm nang**, hoặc website không có trang Cẩm nang | Chưa áp migration mới. Chạy `npm run migrate:deploy` trong `backend` (thêm `npm run seed` nếu muốn bài mẫu). |
+| CMS báo lỗi khi mở **Cấu hình website**, hoặc thanh trên cùng hiện số mặc định dù đã sửa | Chưa áp migration `site_settings`: chạy `npm run migrate:deploy` trong `backend`. Nếu đã lưu mà website chưa đổi, kiểm tra `REVALIDATE_SECRET` ở backend và frontend giống nhau. |
 | Trình soạn bài trắng / báo thiếu module `@tiptap/...` | Chưa cài thư viện mới. Chạy `npm install` trong `frontend`. |
 | Ảnh minh hoạ trang chủ không hiện | Lần chạy đầu cần Internet để tải ảnh nền (`scripts/fetch-images.mjs` chạy tự động trước `dev`/`build`). |
 
@@ -182,7 +183,8 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 ## 11. Website — dành cho người dùng
 1. **Đổi ngôn ngữ**: nút VI / KO / EN ở góc trên.
 2. **Nhận tư vấn**: điền form ở trang chủ (Họ tên, SĐT/Zalo, Loại hồ sơ, Bậc học) → NKO nhận được trong CMS mục Lead.
-3. **Gói dịch vụ**: menu "Gói dịch vụ" → chọn *Du học từ VN* hoặc *Lên chuyên ngành tại HQ* → bấm Đăng ký / Nhận báo giá ở gói muốn chọn.
+3. **Gói dịch vụ**: ngay dưới đầu trang chủ, bấm nút *Du học từ Việt Nam* hoặc *Lên chuyên ngành tại Hàn* để xem gói của lộ trình đó (hoặc menu "Gói dịch vụ" → trang riêng của từng lộ trình) → bấm Đăng ký / Nhận báo giá ở gói muốn chọn.
+   **Về chúng tôi**: menu "Về chúng tôi" (cũng có ở chân trang): câu chuyện NKO, 4 cam kết, quy trình 5 bước, các con số.
 4. **Tìm trường**: menu "Trường & Ngành" → gõ tên trường hoặc dùng bộ lọc (Khu vực, Loại hình, Top tier, Bậc học, Ngành, Học phí/năm, TOPIK), chọn cách sắp xếp → bấm "Xem chi tiết" để xem đầy đủ thông tin trường và gửi yêu cầu tư vấn. Rê chuột vào học phí (₩) để xem số tiền quy đổi VND.
 5. **Yêu thích**: bấm ⭐ trên thẻ trường để lưu; xem lại ở biểu tượng ⭐ trên header. Đăng nhập để lưu trên mọi thiết bị.
 6. **So sánh**: tick "So sánh" trên 2–3 trường → bấm "So sánh ngay" ở khay dưới màn hình.
@@ -205,6 +207,7 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 | Bài viết Cẩm nang | Tab Chờ duyệt / Nháp / Bị trả lại / Hẹn giờ / Đã đăng / Lưu trữ có số đếm, tìm theo tiêu đề, lọc loại bài; Super admin thấy thêm KPI (lượt đọc, lead từ bài, lead / 100 người đọc, tỉ lệ đọc tiếp). Trình soạn: tiêu đề, tóm tắt, 3 câu trả lời nhanh, nội dung (H2/H3, đậm, nghiêng, danh sách, trích dẫn, link, bảng) và 8 khối NKO (Thẻ trường, Checklist, Bảng chi phí, Học bổng, Mẹo, FAQ, YouTube, Ảnh); tiếng Việt bắt buộc, KO/EN tuỳ chọn; ảnh bìa, loại bài, chặng (0–n, chặng đầu là chặng chính), trường liên quan, đường dẫn; **Xem trước**. Admin **Gửi duyệt**; Super admin **Duyệt ngay** / **Hẹn giờ** / **Trả lại** kèm lý do, ghim bài, lưu trữ. Sửa bài đang hiển thị tạo **bản sửa** chờ duyệt, bài cũ vẫn hiện tới khi duyệt. Nút **Hồ sơ tác giả của tôi**: nickname, vai trò, số năm kinh nghiệm, ảnh (hiện ở đầu và cuối bài). Admin chỉ thấy bài của mình | Có quyền Bài viết |
 | Danh mục bài viết | Thêm / sửa / xoá loại bài (VI bắt buộc, KO/EN tuỳ chọn), thứ tự; xem số bài theo 6 chặng (chặng cố định trong code) | Chỉ Super admin |
 | Học viên | Xem danh sách, khoá/mở tài khoản, xuất Excel | Có quyền Học viên |
+| Cấu hình website | Sửa hotline, email, giờ làm việc, địa chỉ, số giấy phép; link Zalo / Messenger / Facebook / KakaoTalk (để trống = ẩn nút đó); 4 con số ở đầu trang chủ và 4 con số ở dải "NKO qua những con số". Khung bên phải xem trước; bấm **Lưu**, website cập nhật sau vài giây. Một bản dùng cho cả 3 ngôn ngữ | Có quyền Cấu hình website |
 | Nhật ký thao tác | Xem ai đã thay đổi gì, khi nào | Có quyền Nhật ký |
 | Quản trị viên | Tạo/khoá admin, đặt mật khẩu tạm | Chỉ Super admin |
 | Phân quyền | Tick quyền Xem/Thêm/Sửa/Xoá/Xuất cho từng admin theo từng màn | Chỉ Super admin |

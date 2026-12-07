@@ -14,6 +14,7 @@ export const ROUTES = {
   register: '/dang-ky',
   onboarding: '/dang-ky/chon-loai-ho-so',
   privacy: '/chinh-sach-bao-mat',
+  about: '/ve-chung-toi',
   posts: '/cam-nang',
   postsStage: (stage: number) => `/cam-nang?chang=${stage}`,
   post: (slug: string, fromStage?: number | null) => `/cam-nang/${slug}${fromStage ? `?tu=${fromStage}` : ''}`,
@@ -45,6 +46,7 @@ export const ADMIN_ROUTES = {
   documentLibrary: '/admin/document-library',
   students: '/admin/students',
   auditLogs: '/admin/audit-logs',
+  siteSettings: '/admin/site-settings',
   admins: '/admin/admins',
   adminPermissions: (id: string) => `/admin/admins/${id}/permissions`,
 } as const;

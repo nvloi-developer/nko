@@ -5,6 +5,7 @@ import { toLocale } from '@/shared/config/i18n';
 import { ROUTES } from '@/shared/constants/routes';
 import { alternates } from '@/features/site/seo/alternates';
 import { AuthShell } from '@/features/auth/ui/auth-art';
+import { siteSettingsServerRepository } from '@/features/site-settings/infrastructure/site-settings.server-repository';
 import { LoginForm } from '@/features/auth/ui/login-form';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -17,5 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LoginPage({ params }: Props) {
   setRequestLocale(toLocale((await params).locale));
-  return <AuthShell><Suspense><LoginForm /></Suspense></AuthShell>;
+  const settings = await siteSettingsServerRepository.get();
+  return <AuthShell settings={settings}><Suspense><LoginForm /></Suspense></AuthShell>;
 }

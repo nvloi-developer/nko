@@ -27,5 +27,5 @@ export function PricingCard({ pkg }: { pkg: ServicePackage }) {
 }
 
 export function PricingGrid({ packages }: { packages: ServicePackage[] }) {
-  return <div className="grid g3 pk-grid">{packages.map((p) => <PricingCard key={p.id} pkg={p} />)}</div>;
+  return <div className="pk-grid">{packages.map((p) => <PricingCard key={p.id} pkg={p} />)}</div>;
 }

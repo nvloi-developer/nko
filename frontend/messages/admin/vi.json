@@ -74,7 +74,8 @@
     "documentLibrary": "Thư viện giấy tờ",
     "posts": "Bài viết Cẩm nang",
     "postCategories": "Danh mục bài viết",
-    "pendingReviews": "{n} bài chờ duyệt"
+    "pendingReviews": "{n} bài chờ duyệt",
+    "siteSettings": "Cấu hình website"
   },
   "shell": {
     "tagline": "CMS QUẢN TRỊ",
@@ -626,7 +627,8 @@
       "dossier": "Hồ sơ du học",
       "student": "Học viên",
       "audit_log": "Nhật ký thao tác",
-      "post": "Bài viết Cẩm nang"
+      "post": "Bài viết Cẩm nang",
+      "setting": "Cấu hình website"
     }
   },
   "notFound": {
@@ -1319,5 +1321,42 @@
     "optional": "Tuỳ chọn",
     "codeHint": "Mã tiếng Anh, chữ thường, dùng trên đường dẫn ?loai=",
     "codeBad": "Chỉ dùng a-z, 0-9 và _, bắt đầu bằng chữ"
+  },
+  "siteSettings": {
+    "title": "Cấu hình website",
+    "crumb": "Hệ thống / Cấu hình website",
+    "note": "Thông tin hiện ở thanh trên cùng, chân trang, nút liên hệ nổi, trang chủ và trang Về chúng tôi. Chỉ có 1 bản, dùng chung cho cả 3 ngôn ngữ (số điện thoại, địa chỉ, đường link không cần dịch).",
+    "contactT": "Thông tin liên hệ",
+    "contactD": "Thanh trên cùng, chân trang, khối form tư vấn ở trang chủ.",
+    "hotline": "Hotline",
+    "hotlineHint": "Nút \"Gọi\" tự quay số này",
+    "email": "Email",
+    "hours": "Giờ làm việc",
+    "license": "Số giấy phép tư vấn du học",
+    "address": "Địa chỉ",
+    "socialT": "Mạng xã hội & nút liên hệ nổi",
+    "socialD": "Link ở thanh trên cùng và nút nổi góc phải màn hình. Để trống = ẩn nút đó.",
+    "socialEmpty": "Đang trống, nên ẩn",
+    "statsT": "Con số ở trang chủ",
+    "statsD": "Chỉ sửa con số; nhãn bên cạnh cố định và đã dịch sẵn 3 ngôn ngữ. Ví dụ: 98%, 600+, 75.000+.",
+    "heroT": "Phần đầu trang (Hero)",
+    "bandT": "Dải \"NKO qua những con số\" (trang chủ + Về chúng tôi)",
+    "previewT": "Hiện ở đâu trên website",
+    "pvTopbar": "Thanh trên cùng",
+    "pvHero": "Trang chủ: Hero",
+    "pvBand": "Dải số liệu",
+    "pvFooter": "Chân trang",
+    "pvFab": "Nút liên hệ nổi",
+    "pvFabNote": "Góc phải mọi trang website",
+    "pvCall": "Gọi",
+    "noChanges": "Chưa có thay đổi",
+    "dirty": "{n} ô đã sửa, chưa lưu",
+    "undo": "Huỷ thay đổi",
+    "saved": "Đã lưu. Website cập nhật sau vài giây.",
+    "errHotline": "Nhập số điện thoại hợp lệ",
+    "errEmail": "Email chưa đúng",
+    "errRequired": "Bắt buộc nhập",
+    "errUrl": "Link phải bắt đầu bằng https://",
+    "errStat": "Nhập tối đa 12 ký tự"
   }
 }

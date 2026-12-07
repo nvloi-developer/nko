@@ -17,6 +17,7 @@ import { AdminsModule } from './modules/admins/admins.module';
 import { AuditLogsModule } from './modules/audit-logs/audit-logs.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
+import { SiteSettingsModule } from './modules/site-settings/site-settings.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({
@@ -35,6 +36,7 @@ import { HealthModule } from './modules/health/health.module';
     AuditLogsModule,
     AnalyticsModule,
     UploadsModule,
+    SiteSettingsModule,
     HealthModule,
   ],
   providers: [

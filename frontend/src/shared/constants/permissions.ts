@@ -10,6 +10,7 @@ export const PERMISSION_MATRIX = {
   dossier: ['read', 'create', 'update', 'export'],
   student: ['read', 'update', 'export'],
   audit_log: ['read'],
+  setting: ['read', 'update'],
 } as const;
 export type PermissionResource = keyof typeof PERMISSION_MATRIX;
 export const PERMISSION_ACTIONS = ['read', 'create', 'update', 'delete', 'export'] as const;

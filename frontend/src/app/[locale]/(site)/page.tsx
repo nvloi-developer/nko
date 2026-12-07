@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/shared/constants/routes';
-import { BAND_STATS, HERO_STATS, PARTNERS, SITE_CONTACT } from '@/shared/constants/site';
+import { PARTNERS } from '@/shared/constants/site';
 import { settle } from '@/shared/lib/settle';
 import { ErrorState } from '@/shared/ui/states';
 import { Scene } from '@/features/site/ui/scene';
@@ -10,13 +10,16 @@ import { CtaBand } from '@/features/site/ui/cta-band';
 import { postServerRepository } from '@/features/posts/infrastructure/post.server-repository';
 import { HomeJourney } from '@/features/posts/ui/home-journey';
 import { HeroConsultButton, HOME_LEAD_ID } from '@/features/home/ui/hero-consult-button';
-import { AboutArt } from '@/features/home/ui/about-art';
 import { LeadForm } from '@/features/leads/ui/lead-form';
 import { SchoolQuickSearch } from '@/features/schools/ui/school-quick-search';
 import { SchoolGrid } from '@/features/schools/ui/school-grid';
 import { schoolServerRepository } from '@/features/schools/infrastructure/school.server-repository';
-import { PricingGrid } from '@/features/service-packages/ui/pricing-card';
+import { PackageChooser } from '@/features/service-packages/ui/package-chooser';
 import { servicePackageServerRepository } from '@/features/service-packages/infrastructure/service-package.server-repository';
+import { siteSettingsServerRepository } from '@/features/site-settings/infrastructure/site-settings.server-repository';
+import { StatBand } from '@/features/site/ui/stat-band';
+import { StepsSection } from '@/features/site/ui/steps-section';
+import { bandStats, heroStats } from '@/features/site-settings/domain/site-settings';
 import { toLocale } from '@/shared/config/i18n';
 import { alternates } from '@/features/site/seo/alternates';
 
@@ -25,12 +28,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { alternates: alternates(locale, ROUTES.home) };
 }
 
-/** Home — section order of mockup v1.3.0 (MASTER_PROMPT §2.2). */
+/** Home — mockup v1.3.0, package chooser under the hero (mockup v4, MASTER_PROMPT §2.2 v1.2). About content lives on /ve-chung-toi. */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations();
-  const [featured, packages, journey] = await Promise.all([settle(schoolServerRepository.featured()), settle(servicePackageServerRepository.list('STUDY_FROM_VN')), postServerRepository.journey()]);
+  const [featured, vnPackages, krPackages, journey, settings] = await Promise.all([
+    settle(schoolServerRepository.featured()),
+    settle(servicePackageServerRepository.list('STUDY_FROM_VN')),
+    settle(servicePackageServerRepository.list('MAJOR_IN_KR')),
+    postServerRepository.journey(),
+    siteSettingsServerRepository.get(),
+  ]);
 
   return (
     <>
@@ -43,21 +52,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <HeroConsultButton label={t('home.hero.ctaConsult')} />
             <Link href={ROUTES.schools} className="btn btn-cream">{t('home.hero.ctaSchools')}</Link>
           </div>
-          <dl className="stx">{HERO_STATS.map((s) => <div key={s.key}><dd>{s.value}</dd><dt>{t(`home.stats.${s.key}`)}</dt></div>)}</dl>
+          <dl className="stx">{heroStats(settings).map((s) => <div key={s.key}><dd>{s.value}</dd><dt>{t(`home.stats.${s.key}`)}</dt></div>)}</dl>
         </div>
       </section>
 
-      <section className="sec about" aria-labelledby="about-t">
+      <section className="sec pk-sec pk-choose" aria-labelledby="pk-t">
         <div className="wrap">
-          <p className="lbl">{t('home.about.label')}</p>
-          <h2 className="h2" id="about-t">{t('home.about.title')}</h2>
-          <div className="about-grid">
-            <AboutArt caption="Seoul" alt={t('common.illustrative')} />
-            <div>
-              <p className="about-d">{t('home.about.desc')}</p>
-              <dl className="promises">{([1, 2, 3, 4] as const).map((n) => <div key={n}><dt>{t(`home.why.${n}t`)}</dt><dd>{t(`home.why.${n}d`)}</dd></div>)}</dl>
-            </div>
-          </div>
+          <p className="lbl">{t('home.packages.label')}</p>
+          <h2 className="h2" id="pk-t">{t('packages.title')}</h2>
+          <p className="lead">{t('packages.lead')}</p>
+          <PackageChooser packages={{ STUDY_FROM_VN: vnPackages.ok ? vnPackages.value : null, MAJOR_IN_KR: krPackages.ok ? krPackages.value : null }} />
         </div>
       </section>
 
@@ -68,8 +72,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 className="h2" id="lead-t">{t('home.lead.title')}</h2>
             <p>{t('home.lead.desc')}</p>
             <ul className="contact">
-              <li><small>Hotline</small><b>{SITE_CONTACT.hotline}</b></li>
-              <li><small>{t('topbar.hours')}</small><b>{SITE_CONTACT.hours}</b></li>
+              <li><small>Hotline</small><b>{settings.hotline}</b></li>
+              <li><small>{t('topbar.hours')}</small><b>{settings.hours}</b></li>
             </ul>
           </div>
           <div className="lead-card" id={HOME_LEAD_ID}>
@@ -100,32 +104,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="sec steps-sec" aria-labelledby="steps-t">
-        <div className="wrap">
-          <p className="lbl">{t('home.steps.label')}</p>
-          <h2 className="h2" id="steps-t">{t('home.steps.title')}</h2>
-          <ol className="steps5">{([1, 2, 3, 4, 5] as const).map((n) => <li key={n}><span className="n">{n}</span><h4>{t(`home.steps.s${n}t`)}</h4><p>{t(`home.steps.s${n}d`)}</p></li>)}</ol>
-        </div>
-      </section>
-
-      <section className="sec pk-sec" aria-labelledby="pk-t">
-        <div className="wrap">
-          <p className="lbl">{t('home.packages.label')}</p>
-          <h2 className="h2" id="pk-t">{t('packages.title')}</h2>
-          <p className="lead">{t('packages.lead')}</p>
-          {packages.ok ? <PricingGrid packages={packages.value} /> : <div className="mt32"><ErrorState title={t('loadError.t')} description={t('loadError.d')} /></div>}
-          <p className="center mt32"><Link href={ROUTES.packages('MAJOR_IN_KR')} className="ulink">{t('packages.seeKr').replace(/\s*→\s*$/, '')}</Link></p>
-        </div>
-      </section>
+      <StepsSection />
 
       {journey && <HomeJourney data={journey} />}
 
-      <section className="statband">
-        <div className="wrap">
-          <p className="lbl">{t('home.band.label')}</p>
-          <dl>{BAND_STATS.map((s) => <div key={s.key}><dd>{s.value}</dd><dt>{t(`home.band.${s.key}`)}</dt></div>)}</dl>
-        </div>
-      </section>
+      <StatBand stats={bandStats(settings)} />
 
       <CtaBand />
     </>

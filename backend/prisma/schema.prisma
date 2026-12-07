@@ -617,6 +617,30 @@ model ServicePackageItemTranslation {
   @@map("service_package_item_translations")
 }
 
+// ───────────── Site settings ─────────────
+
+/// One row (id = 1): contacts, social links and homepage numbers edited in the CMS (MASTER_PROMPT §3.1).
+model SiteSetting {
+  id        Int      @id @default(1) @db.SmallInt
+  hotline   String
+  email     String
+  hours     String
+  address   String
+  license   String
+  zalo      String?
+  messenger String?
+  facebook  String?
+  kakao     String?
+  /// 4 values, same order as the labels in the website messages (home.stats.*).
+  heroStats String[] @map("hero_stats")
+  /// 4 values (home.band.*).
+  bandStats String[] @map("band_stats")
+  updatedBy String?  @map("updated_by") @db.Uuid
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_settings")
+}
+
 // ───────────── Favorites ─────────────
 
 model FavoriteSchool {

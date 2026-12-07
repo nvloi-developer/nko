@@ -38,7 +38,7 @@ Mỗi folder có `src/shared/constants/` (backend: `src/shared/domain/constants/
 - `currency.ts` (frontend) — `KRW_TO_VND_RATE` (v1 hard-code, ghi ngày cập nhật), `TUITION_RANGES`.
 - `compare.ts` — `MAX_COMPARE_SCHOOLS = 3` (trường yêu thích không giới hạn → không có hằng số).
 - `lead.ts` (backend domain) — `LEAD_MERGE_WINDOW_DAYS = 7`.
-- `site.ts` (frontend) — `SITE_CONTACT` (hotline, email, giờ làm việc, địa chỉ, số GP), `SOCIAL_LINKS`, `FLOATING_CONTACTS` (Zalo, Messenger, Gọi), `HERO_STATS` — **hard-code v1**, v2 chuyển sang module Cấu hình.
+- `site.ts` (frontend) — dữ liệu tĩnh còn lại (`PARTNERS`, `SITE_IMAGES`). Liên hệ, MXH, nút nổi và con số trang chủ lấy từ CMS Cấu hình website (v1.2, bảng `site_settings`, `features/site-settings`).
 - `pagination.ts`, `limits.ts` — `DEFAULT_PAGE_SIZE`, `FEATURED_SCHOOLS_LIMIT = 6`, giới hạn rate-limit, dung lượng upload.
 - `cache-tags.ts` — tag revalidate dùng chung giữa backend (gửi) và frontend (nhận).
 

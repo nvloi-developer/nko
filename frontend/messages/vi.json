@@ -24,7 +24,8 @@
     "favCount": "Trường yêu thích ({n})",
     "mainLabel": "Điều hướng chính",
     "tabLabel": "Điều hướng nhanh",
-    "posts": "Cẩm nang"
+    "posts": "Cẩm nang",
+    "about": "Về chúng tôi"
   },
   "theme": {
     "light": "Giao diện sáng",
@@ -97,11 +98,6 @@
       "title": "Sẵn sàng bắt đầu hành trình Hàn Quốc?",
       "sub": "Đặt lịch tư vấn miễn phí hôm nay — chuyên viên NKO phản hồi trong 2 giờ.",
       "label": "Bắt đầu hôm nay"
-    },
-    "about": {
-      "label": "Về NKO",
-      "title": "Minh bạch từng quyền lợi, đồng hành tới ngày nhập học",
-      "desc": "Không hứa hẹn phi thực tế. Bạn biết rõ mình nhận được gì ở từng gói, từng bước, và ai là người phụ trách hồ sơ của bạn."
     },
     "lead": {
       "label": "Tư vấn miễn phí",
@@ -224,7 +220,13 @@
     "krTitle": "Gói dịch vụ — Lên chuyên ngành tại Hàn Quốc",
     "vnLead": "Dành cho bạn đang ở Việt Nam, chuẩn bị sang Hàn học tiếng (D-4) hoặc chuyên ngành (D-2).",
     "krLead": "Dành cho bạn đang học tiếng tại Hàn, muốn lên Cao đẳng / Đại học / Sau ĐH và đổi visa D-4 → D-2.",
-    "dialogTitle": "Đăng ký gói dịch vụ"
+    "dialogTitle": "Đăng ký gói dịch vụ",
+    "tabVn": "Du học từ Việt Nam",
+    "tabKr": "Lên chuyên ngành tại Hàn",
+    "vnHint": "Đang ở VN, sang Hàn D-4 / D-2",
+    "krHint": "Đang ở Hàn, D-4 → D-2",
+    "seeAll": "Xem chi tiết gói {name}",
+    "tabsLabel": "Chọn lộ trình"
   },
   "footer": {
     "about": "Trung tâm tư vấn du học Hàn Quốc minh bạch — đồng hành cùng bạn từ giấc mơ đến giảng đường tại Hàn.",
@@ -739,5 +741,12 @@
     "savedEmptyBtn": "Mở Cẩm nang",
     "schoolPostsT": "Bài viết liên quan",
     "schoolPostsD": "Kinh nghiệm từ tư vấn viên NKO về trường này."
+  },
+  "about": {
+    "title": "Về chúng tôi",
+    "metaDesc": "Về NKO: trung tâm tư vấn du học Hàn Quốc minh bạch, quy trình 5 bước và những con số của NKO.",
+    "storyLabel": "Câu chuyện của NKO",
+    "storyTitle": "Minh bạch từng quyền lợi, đồng hành tới ngày nhập học",
+    "storyDesc": "Không hứa hẹn phi thực tế. Bạn biết rõ mình nhận được gì ở từng gói, từng bước, và ai là người phụ trách hồ sơ của bạn."
   }
 }

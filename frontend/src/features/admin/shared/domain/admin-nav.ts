@@ -3,10 +3,10 @@ import type { AccessRequirement, AdminSession } from './admin-session';
 import { canAccess } from './admin-session';
 
 /** Icon keys are mapped to lucide components in ui/nav-icons.tsx (domain stays framework-free). */
-export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'folder' | 'users' | 'sliders' | 'files' | 'history' | 'shield' | 'news' | 'tag';
+export type AdminNavIcon = 'chart' | 'school' | 'book' | 'pin' | 'box' | 'inbox' | 'folder' | 'users' | 'sliders' | 'files' | 'history' | 'shield' | 'news' | 'tag' | 'settings';
 
 export interface AdminNavItem {
-  key: 'dashboard' | 'schools' | 'posts' | 'postCategories' | 'majors' | 'regions' | 'packages' | 'leads' | 'dossiers' | 'students' | 'dossierStatuses' | 'documentLibrary' | 'auditLogs' | 'admins';
+  key: 'dashboard' | 'schools' | 'posts' | 'postCategories' | 'majors' | 'regions' | 'packages' | 'leads' | 'dossiers' | 'students' | 'dossierStatuses' | 'documentLibrary' | 'siteSettings' | 'auditLogs' | 'admins';
   href: string;
   icon: AdminNavIcon;
   access: AccessRequirement;
@@ -51,6 +51,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
   {
     key: 'groupSystem',
     items: [
+      { key: 'siteSettings', href: ADMIN_ROUTES.siteSettings, icon: 'settings', access: 'setting:read' },
       { key: 'auditLogs', href: ADMIN_ROUTES.auditLogs, icon: 'history', access: 'audit_log:read' },
       { key: 'admins', href: ADMIN_ROUTES.admins, icon: 'shield', access: 'SUPER' },
     ],

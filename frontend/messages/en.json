@@ -24,7 +24,8 @@
     "favCount": "Favorite schools ({n})",
     "mainLabel": "Main navigation",
     "tabLabel": "Quick navigation",
-    "posts": "Guide"
+    "posts": "Guide",
+    "about": "About us"
   },
   "theme": {
     "light": "Light mode",
@@ -97,11 +98,6 @@
       "title": "Ready to start your Korea journey?",
       "sub": "Book a free consultation today — NKO advisors reply within 2 hours.",
       "label": "Start today"
-    },
-    "about": {
-      "label": "About NKO",
-      "title": "Every benefit stated plainly, with you until enrolment day",
-      "desc": "No unrealistic promises. You know exactly what each package and each step includes, and who is responsible for your file."
     },
     "lead": {
       "label": "Free consultation",
@@ -224,7 +220,13 @@
     "krTitle": "Service packages — Degree programs in Korea",
     "vnLead": "For students in Vietnam preparing for Korean language (D-4) or degree (D-2) programs.",
     "krLead": "For students studying Korean in Korea who want to enter college/university/graduate school and switch from D-4 to D-2.",
-    "dialogTitle": "Request a package"
+    "dialogTitle": "Request a package",
+    "tabVn": "Study from Vietnam",
+    "tabKr": "Degree programs in Korea",
+    "vnHint": "In Vietnam, heading to Korea on D-4 / D-2",
+    "krHint": "In Korea, D-4 → D-2",
+    "seeAll": "See {name} package details",
+    "tabsLabel": "Choose your track"
   },
   "footer": {
     "about": "A transparent Korea study abroad consultancy — with you from dream to lecture hall.",
@@ -739,5 +741,12 @@
     "savedEmptyBtn": "Open the Guide",
     "schoolPostsT": "Related articles",
     "schoolPostsD": "Experience from NKO counsellors about this school."
+  },
+  "about": {
+    "title": "About us",
+    "metaDesc": "About NKO: a transparent Korea study-abroad consultancy, our 5-step process and NKO in numbers.",
+    "storyLabel": "The NKO story",
+    "storyTitle": "Every benefit stated plainly, with you until enrolment day",
+    "storyDesc": "No unrealistic promises. You know exactly what each package and each step includes, and who is responsible for your file."
   }
 }

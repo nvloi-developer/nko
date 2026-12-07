@@ -61,7 +61,7 @@ frontend/src/
 - Env đọc qua `shared/config/env.ts` (zod); chỉ `NEXT_PUBLIC_*` dùng ở client.
 
 ## 4. Trang chủ
-- Section theo MASTER_PROMPT §2.2; section tĩnh lấy chữ từ message `home.*`, số liệu hero từ `HERO_STATS`.
+- Section theo MASTER_PROMPT §2.2; section tĩnh lấy chữ từ message `home.*`, số liệu hero/dải số và liên hệ từ `siteSettingsServerRepository` (CMS Cấu hình website, `features/site-settings`).
 - Section Tìm trường: `SchoolQuickSearch` (ô từ khoá → điều hướng `/truong-nganh?keyword=`) + `SchoolCard` × 6 từ featured API + nút "Tìm trường nâng cao".
 - Section Gói dịch vụ: `PricingGrid` dữ liệu tuyến `STUDY_FROM_VN`.
 

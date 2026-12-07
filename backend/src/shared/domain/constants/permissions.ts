@@ -14,6 +14,7 @@ export const PERMISSION_RESOURCES = {
   DOSSIER: 'dossier',
   STUDENT: 'student',
   AUDIT_LOG: 'audit_log',
+  SETTING: 'setting',
 } as const;
 export type PermissionResource = (typeof PERMISSION_RESOURCES)[keyof typeof PERMISSION_RESOURCES];
 
@@ -40,6 +41,7 @@ export const PERMISSION_MATRIX: Readonly<Record<PermissionResource, readonly Per
   dossier: ['read', 'create', 'update', 'export'],
   student: ['read', 'update', 'export'],
   audit_log: ['read'],
+  setting: ['read', 'update'],
 };
 
 export const PERMISSIONS = {
@@ -76,6 +78,8 @@ export const PERMISSIONS = {
   STUDENT_UPDATE: 'student:update',
   STUDENT_EXPORT: 'student:export',
   AUDIT_LOG_READ: 'audit_log:read',
+  SETTING_READ: 'setting:read',
+  SETTING_UPDATE: 'setting:update',
 } as const;
 export type PermissionCode = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 

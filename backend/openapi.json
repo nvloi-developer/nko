@@ -5340,6 +5340,66 @@
         ]
       }
     },
+    "/api/v1/public/site-settings": {
+      "get": {
+        "operationId": "PublicSiteSettingsController_get_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "public/site-settings"
+        ]
+      }
+    },
+    "/api/v1/admin/site-settings": {
+      "get": {
+        "operationId": "AdminSiteSettingsController_get_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/site-settings"
+        ]
+      },
+      "put": {
+        "operationId": "AdminSiteSettingsController_update_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSiteSettingsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin/site-settings"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "HealthController_check_v1",
@@ -7124,6 +7184,67 @@
           "fileName",
           "contentType",
           "size"
+        ]
+      },
+      "SaveSiteSettingsRequest": {
+        "type": "object",
+        "properties": {
+          "hotline": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "zalo": {
+            "type": "object",
+            "nullable": true
+          },
+          "messenger": {
+            "type": "object",
+            "nullable": true
+          },
+          "facebook": {
+            "type": "object",
+            "nullable": true
+          },
+          "kakao": {
+            "type": "object",
+            "nullable": true
+          },
+          "heroStats": {
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bandStats": {
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "hotline",
+          "email",
+          "hours",
+          "address",
+          "license",
+          "heroStats",
+          "bandStats"
         ]
       }
     }

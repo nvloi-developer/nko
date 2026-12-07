@@ -10,7 +10,7 @@ Những mục dưới đây **không làm ở v1**. Ghi lại để báo giá/l�
 | #10 Quản lý hồ sơ du học | v1.1 — 05/12/2026 | MASTER_PROMPT §2.10 + CMS Hồ sơ du học, Cấu hình hồ sơ |
 | #9 Email thông báo (một phần) | v1.1 | Chỉ email trạng thái hồ sơ cho học viên (tiếng Việt, qua SMTP). Email báo lead mới cho nhân viên vẫn ở v2 |
 | Nhập lead tay, lead nhiều trạng thái, giao người phụ trách | v1.1 | CMS Lead |
-| #5 Module Cấu hình website, #6 Nút nổi lấy từ cấu hình | v1.2 — Ngọc chốt 07/12/2026 | Đang chờ duyệt phạm vi + mockup |
+| #5 Module Cấu hình website, #6 Nút nổi lấy từ cấu hình | v1.2 — Ngọc chốt 07/12/2026 | Đã code: CMS `/admin/site-settings` (liên hệ, MXH + nút nổi, con số trang chủ) |
 
 ## Backlog v2
 | # | Hạng mục | Lý do để v2 | Ghi chú kỹ thuật / chuẩn bị sẵn ở v1 |

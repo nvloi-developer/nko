@@ -20,6 +20,7 @@ export const ADMIN_TITLES = {
   dossierStatuses: admin.dossierStatuses.title,
   documentLibrary: admin.documentLibrary.title,
   students: admin.students.title,
+  siteSettings: admin.siteSettings.title,
   auditLogs: admin.audit.title,
   admins: admin.admins.title,
   permissions: admin.nav.admins,

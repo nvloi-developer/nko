@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { toLocale } from '@/shared/config/i18n';
 import { ROUTES } from '@/shared/constants/routes';
-import { SITE_CONTACT } from '@/shared/constants/site';
+import { siteSettingsServerRepository } from '@/features/site-settings/infrastructure/site-settings.server-repository';
 import { PageHead } from '@/features/site/ui/page-head';
 import { alternates } from '@/features/site/seo/alternates';
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PrivacyPage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const t = await getTranslations('privacy');
+  const [t, settings] = await Promise.all([getTranslations('privacy'), siteSettingsServerRepository.get()]);
   return (
     <>
       <PageHead crumbs={[t('title')]} title={t('title')} lead={t('lead')} />
@@ -29,7 +29,7 @@ export default async function PrivacyPage({ params }: Props) {
           {SECTIONS.map((s) => (
             <section key={s} className="mt24">
               <h2 style={{ fontSize: 22, color: 'var(--heading)', marginBottom: 8 }}>{t(`${s}t`)}</h2>
-              <p style={{ color: 'var(--ink)' }}>{t(`${s}d`, { email: SITE_CONTACT.email, hotline: SITE_CONTACT.hotline })}</p>
+              <p style={{ color: 'var(--ink)' }}>{t(`${s}d`, { email: settings.email, hotline: settings.hotline })}</p>
             </section>
           ))}
         </article>
