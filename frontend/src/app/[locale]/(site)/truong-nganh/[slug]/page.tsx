@@ -22,6 +22,12 @@ import { SchoolPosts } from '@/features/posts/ui/school-posts';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+/** No school is built ahead: each one is rendered on its first visit, then cached (ISR) and refreshed by the CMS
+ *  cache tags. Without this the page would render on every request (MASTER_PROMPT §7). */
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = toLocale(raw);

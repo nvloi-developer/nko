@@ -1,11 +1,11 @@
-# CLAUDE.md — NKO (v1.1, cập nhật 07/12/2026)
+# CLAUDE.md — NKO (v1.2, cập nhật 07/12/2026)
 
 Điểm vào cho mọi phiên AI làm việc trên repo NKO (website tư vấn du học Hàn Quốc `nko.vn`).
 
 > Ghi chú bản nháp: skill đang ở `skills-draft/`. Sau khi chốt, chuyển cả thư mục vào `.claude/skills/` để Claude Code tự nhận.
 
 ## Đọc trước khi làm bất cứ việc gì
-1. `MASTER_PROMPT.md` (v1.1) — phạm vi v1, stack, vai trò. Chốt 02/12/2026, thêm Cẩm nang (v1.0, 06/12) và Hồ sơ du học (v1.1, chốt 05/12) → được viết code theo đúng phạm vi. Mục 🟡 là chờ Ngọc duyệt: **chưa code**.
+1. `MASTER_PROMPT.md` (v1.2) — phạm vi v1, stack, vai trò. Chốt 02/12/2026, thêm Cẩm nang (v1.0, 06/12), Hồ sơ du học (v1.1, chốt 05/12), Cấu hình website + khối chọn gói trang chủ + trang Về chúng tôi (v1.2, 07/12) → được viết code theo đúng phạm vi. Mục 🟡 là chờ Ngọc duyệt: **chưa code**.
    - Giao diện: `docs/mockup-v1.3.0.html` (desktop) + `docs/mockup-v1.3.0-mobile.html` (mobile), mẫu "Đêm Seoul" — mỗi file đủ mọi màn website + CMS. Bo góc mềm 12/8/6px (từ Hồ sơ du học, `radius.css`).
    - Cẩm nang (v1.0): `docs/mockup-v3-cam-nang.html` (website + CMS, desktop + điện thoại).
    - Hồ sơ du học (v1.1): mockup v2 Hồ sơ (file trong project files `nko-drafts/docs/mockup-v2-ho-so.html`, chưa có trong repo).
@@ -40,7 +40,7 @@ nko/
 ├─ frontend/   # Next.js: website nko.vn + CMS /admin
 ├─ backend/    # NestJS: /api/v1/public/*, /api/v1/admin/*
 ├─ docs/       # mockup-v1.3.0 (desktop + mobile), DATABASE_DESIGN, DE_XUAT_V2, HUONG_DAN_SU_DUNG, ADR
-├─ .claude/skills/
+├─ skills-draft/   # chuyển vào .claude/skills/ khi chốt
 ├─ ecosystem.config.js   # pm2
 ├─ CLAUDE.md · MASTER_PROMPT.md
 ```

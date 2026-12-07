@@ -1,6 +1,6 @@
-# NKO — Thiết kế cơ sở dữ liệu v1 (v1.1)
+# NKO — Thiết kế cơ sở dữ liệu v1 (v1.2)
 
-> Trạng thái: **ĐÃ CHỐT** cùng MASTER_PROMPT v1.1 (07/12/2026): v1 gốc + Cẩm nang (§4.8) + Hồ sơ du học (§4.9) + lead 6 trạng thái (§4.5). Schema thật ở `backend/prisma/schema.prisma` + migrations là nguồn sự thật nếu có chỗ lệch.
+> Trạng thái: **ĐÃ CHỐT** cùng MASTER_PROMPT v1.2 (07/12/2026): v1 gốc + Cẩm nang (§4.8) + Hồ sơ du học (§4.9) + lead 6 trạng thái (§4.5) + `site_settings` (v1.2). Schema thật ở `backend/prisma/schema.prisma` + migrations là nguồn sự thật nếu có chỗ lệch.
 > DB: Supabase PostgreSQL (Singapore). ORM: Prisma. Nguồn sự thật khi code: `backend/prisma/schema.prisma` — file này là bản thiết kế để duyệt.
 > Quy ước: bảng `snake_case` số nhiều, cột `snake_case`, khoá chính `uuid` (trừ bảng log dùng `bigint identity`), mọi bảng nghiệp vụ có `created_at`, `updated_at` (`timestamptz`).
 

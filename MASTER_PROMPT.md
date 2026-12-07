@@ -1,10 +1,10 @@
-# NKO — MASTER PROMPT v1 (v1.1)
+# NKO — MASTER PROMPT v1 (v1.2)
 
 > **Trạng thái: ĐÃ CHỐT — 02/12/2026** (Ngọc duyệt). Được phép viết code ứng dụng theo tài liệu này.
 > Thứ tự công việc: chốt tài liệu ✅ → mockup ✅ (khách chọn v1.3.0) → code.
 > **Nguồn giao diện v1: `docs/mockup-v1.3.0.html` (desktop) + `docs/mockup-v1.3.0-mobile.html` (mobile) — mẫu "Đêm Seoul" khách chọn 02/12/2026** (có thể đổi ở v2). Mỗi file chứa toàn bộ màn website + CMS. `docs/mockup-v1.html` chỉ còn là tham chiếu luồng, không phải nguồn giao diện. Tài liệu/mockup v0 của khách đã xoá khỏi repo; design tokens nằm trong skill `nko-ui-design-system`.
 > Ký hiệu: ✅ đã chốt · 🟡 đề xuất (chờ chốt) · ❓ câu hỏi mở · ⛔ ngoài phạm vi v1 (ghi trong `docs/DE_XUAT_V2.md`).
-> Tài liệu đi kèm: `CLAUDE.md` (điểm vào cho AI) · `docs/DATABASE_DESIGN.md` (thiết kế DB) · `docs/DE_XUAT_V2.md` (backlog v2) · `docs/HUONG_DAN_SU_DUNG.md` (hướng dẫn khách + tài khoản demo) · `docs/mockup-v1.3.0.html` + `docs/mockup-v1.3.0-mobile.html` (giao diện) · `.claude/skills/nko-*`.
+> Tài liệu đi kèm: `CLAUDE.md` (điểm vào cho AI) · `docs/DATABASE_DESIGN.md` (thiết kế DB) · `docs/DE_XUAT_V2.md` (backlog v2) · `docs/HUONG_DAN_SU_DUNG.md` (hướng dẫn khách + tài khoản demo) · `docs/mockup-v1.3.0.html` + `docs/mockup-v1.3.0-mobile.html` (giao diện) · `skills-draft/nko-*` (chuyển vào `.claude/skills/` khi chốt).
 
 ---
 
@@ -51,14 +51,14 @@ Bạn là **principal engineer** full-stack của một công ty outsourcing, x�
   - ✅ Bỏ khỏi menu v1: **Chi phí** (để v2 — cần công cụ tính phí theo dữ liệu trường). Học bổng và Câu chuyện học viên là **loại bài** trong Cẩm nang.
 - ✅ **Nút bật/tắt giao diện Sáng/Tối (Light/Dark)** đặt cạnh nút đổi ngôn ngữ (desktop + mobile). Mặc định theo hệ điều hành, lưu lựa chọn của người dùng, không nháy màu khi tải trang. Chỉ áp dụng cho website; CMS giữ giao diện sáng ở v1.
 - ✅ **Đa ngôn ngữ VI / KO / EN** cho website ngay từ v1. Nút đổi ngôn ngữ ở header (desktop + mobile). Mặc định `vi`. **Claude tự dịch KO/EN** cho toàn bộ chữ giao diện và dữ liệu seed; Ngọc review sau khi code xong. Xem skill `nko-i18n`.
-- ✅ Footer theo mockup (4 cột, thông tin liên hệ, số GP tư vấn du học, dòng tuân thủ NĐ 13/2023). Thông tin lấy từ constants. Link trỏ tới mục v2 thì bỏ.
-- ✅ **Nút nổi**: Zalo, Messenger, Gọi — chỉ là link, **hard-code trong constants** ở v1.
+- ✅ Footer theo mockup (4 cột, thông tin liên hệ, số GP tư vấn du học, dòng tuân thủ NĐ 13/2023). Thông tin liên hệ lấy từ CMS **Cấu hình website** (v1.2). Link trỏ tới mục v2 thì bỏ.
+- ✅ **Nút nổi**: Zalo, Messenger, Gọi — chỉ là link, giá trị lấy từ CMS **Cấu hình website** (v1.2); link để trống thì ẩn nút.
   - ✅ **Bỏ hẳn nút Trợ lý AI** ở v1 (làm ở v2).
 - ✅ Responsive desktop + mobile. ✅ Tab bar dưới trên mobile: Trang chủ · Trường · Gói dịch vụ · Tài khoản.
 
 ### 2.2 Trang chủ `/`
 - ✅ Bố cục trang chủ giữ tinh thần mockup v0 của khách, trừ những chỗ ghi ở đây. Giao diện chính xác theo `docs/mockup-v1.3.0.html` / `docs/mockup-v1.3.0-mobile.html`.
-- ✅ **Hero**: tiêu đề, 2 CTA, 4 chỉ số (98%, 600+, 50+…) — **hard-code** trong constants.
+- ✅ **Hero**: tiêu đề, 2 CTA, 4 chỉ số (98%, 600+, 50+…) — giá trị sửa trong CMS **Cấu hình website** (v1.2), nhãn cố định trong file i18n.
 - ✅ **Form lead "Nhận tư vấn lộ trình miễn phí"**: Họ và tên · SĐT/Zalo · Loại hồ sơ (*Du học từ VN* / *Lên chuyên ngành*) · Bậc học (*Học tiếng Hàn / Cao đẳng / Đại học / Thạc sỹ / Tiến sỹ*) · Visa (*D-4 / D-2*) · checkbox đồng ý chính sách.
   - ✅ Visa **tự điền** theo bậc học (Học tiếng → D-4, còn lại → D-2), **người dùng vẫn đổi được**. Khi người dùng đã tự đổi visa thì đổi bậc học không ghi đè lựa chọn đó nữa.
   - Gửi form → lưu `leads` + `lead_interests` → báo thành công ngay trong card.
@@ -231,7 +231,7 @@ Spec: Claude Doc "Spec v2 Hồ sơ du học"; giao diện theo mockup v2 Hồ s�
 - ✅ `super_admin` có mọi quyền và là người **duy nhất** vào Quản trị viên + Phân quyền.
 - ✅ `admin` **mặc định không có quyền nào**; super_admin tick cấp theo ma trận **màn hình × hành động** (`read` / `create` / `update` / `delete` / `export`) — chỉ các màn v1 ở bảng 3.1.
 - ✅ **Không có quyền `read` của một màn → màn đó biến mất khỏi menu và không vào được bằng URL** (403/redirect). Không có `create/update/delete/export` → nút tương ứng không hiển thị. Backend luôn kiểm quyền lại.
-- ✅ Danh mục quyền khai báo **một nơi** trong code (`PERMISSIONS` constants) và seed vào DB. v2 thêm màn (blog, cẩm nang…) chỉ thêm hằng số + migration seed, không sửa cơ chế (Open/Closed).
+- ✅ Danh mục quyền khai báo **một nơi** trong code (`PERMISSIONS` constants) và seed vào DB. Thêm màn mới (như Cẩm nang, Hồ sơ du học, Cấu hình website) chỉ thêm hằng số + migration seed, không sửa cơ chế (Open/Closed).
 - ✅ Đổi quyền có hiệu lực ngay ở request tiếp theo.
 - ✅ Không tự khoá/hạ quyền chính mình; luôn còn ít nhất 1 super_admin hoạt động.
 
@@ -255,7 +255,7 @@ Spec: Claude Doc "Spec v2 Hồ sơ du học"; giao diện theo mockup v2 Hồ s�
 | Form | react-hook-form + zod | ✅ |
 | Data (CMS) | TanStack Query + TanStack Table | ✅ |
 | Excel | `exceljs` (backend, stream) | ✅ |
-| Test | Jest (backend unit + e2e supertest), Vitest + Testing Library (frontend), Playwright (luồng chính) | ✅ | 
+| Test | Jest (backend unit + e2e supertest), Vitest + Testing Library (frontend), Playwright (luồng chính) | ✅ thư viện; ⏳ chưa viết test Playwright (07/12/2026) | 
 | Production | VPS + **pm2** + Nginx reverse proxy; Cloudflare (DNS/SSL/CDN, Turnstile) | ✅ VPS+pm2; ⛔ Nginx/Cloudflare: V2 làm sau. |
 
 Thư viện ngoài danh sách: hỏi trước khi thêm.
@@ -266,7 +266,7 @@ nko/
 ├─ frontend/          # Next.js: website nko.vn + CMS /admin
 ├─ backend/           # NestJS: /api/v1/public/* và /api/v1/admin/*
 ├─ docs/              # mockup v1 (desktop + mobile), thiết kế DB, hướng dẫn, đề xuất v2, ADR
-├─ .claude/skills/    # skill quy tắc cho AI
+├─ skills-draft/      # skill quy tắc cho AI (chuyển vào .claude/skills/ khi chốt)
 ├─ CLAUDE.md
 └─ MASTER_PROMPT.md
 ```
@@ -328,7 +328,7 @@ Chi tiết đầy đủ ở **`docs/DATABASE_DESIGN.md`**. Nhóm bảng:
 - ✅ Logo NKO: `docs/logo.svg` (gốc) → bản web `docs/brand/logo-nko.svg` + `logo-nko-dark.svg`; [ ] ảnh thương hiệu, ảnh/logo trường.
 - [ ] Danh sách trường thật đủ thông tin cho trang chi tiết (field trong `docs/DATABASE_DESIGN.md`) + danh mục ngành.
 - ✅ **Bản dịch KO và EN**: Claude tự dịch (giao diện + dữ liệu seed), Ngọc review sau khi code xong.
-- [ ] Hotline, email, địa chỉ, giờ làm việc, số GP, link Zalo/Messenger/MXH (hard-code v1).
+- [ ] Hotline, email, địa chỉ, giờ làm việc, số GP, link Zalo/Messenger/MXH (nhập trong CMS Cấu hình website, v1.2).
 - [ ] Chính sách bảo mật / điều khoản.
 
 ---
@@ -362,7 +362,7 @@ Không còn câu hỏi chặn việc chốt. Các mục 🟡 còn lại là đ�
 | 0.6 | 02/12/2026 | Ngọc chốt + Claude | Form lead dùng chung: (a) nhớ thông tin liên hệ, gửi lại 1 bước; (b) gộp lead cùng SĐT trong 7 ngày vào bảng con `lead_interests`; (c) "Tư vấn cả N trường" trên trang So sánh (nguồn `SCHOOL_COMPARE`). DB, skill, mockup cập nhật |
 | 0.7 | 02/12/2026 | Khách + Ngọc | Áp logo NKO thật; đổi theme sang sáng, nhẹ, tươi theo màu logo (xanh trời `#4FA8D5`, xanh lá `#8DC63F`, navy `#12305A`), bỏ các khối nền tối. Mockup + skill `nko-ui-design-system` cập nhật |
 | 0.8 | 02/12/2026 | Ngọc + Claude | Theme xanh đậm hơn một bậc nhưng vẫn thoáng: xanh chủ đạo `#1E7BBF` (nút chữ trắng đạt AA), topbar navy mảnh, dải số liệu xanh đậm, hover/focus rõ hơn. Mockup + skill `nko-ui-design-system` cập nhật |
+| 0.9 | 02/12/2026 | Khách + Ngọc chốt | Khách chọn mockup **v1.3.0 "Đêm Seoul"** (than/giấy/đồng, Noto Serif Display + Noto Sans) làm giao diện v1; **chốt tài liệu, bắt đầu code**. Skill `nko-ui-design-system` cập nhật token. Không đổi phạm vi chức năng |
 | 1.0 | 06/12/2026 | Ngọc chốt + Claude | Thêm **Cẩm nang** vào v1 (§2.9, CMS §3.1, section trang chủ §2.2, menu §2.1) theo spec + `docs/mockup-v3-cam-nang.html` đã duyệt: 6 chặng hard-code (không tuyến), 4 loại bài, luồng duyệt super_admin, nickname tác giả, VI bắt buộc/KO-EN tuỳ chọn, Tiptap cho trình soạn thảo |
 | 1.1 | 07/12/2026 | Ngọc chốt + Claude | Ghi nhận **Hồ sơ du học** vào v1 (§2.10, CMS Lead 6 trạng thái + Tạo hồ sơ, Hồ sơ du học, Cấu hình trạng thái, Thư viện giấy tờ, dashboard tab Tư vấn & hồ sơ — chốt 05/12/2026, đã code); dòng mô tả dưới nút gói dịch vụ sửa được trong CMS; 🟡 trang chủ thay khối "Về NKO" bằng khối chọn gói 2 lộ trình + trang Về chúng tôi (chờ duyệt mockup); quên mật khẩu/OTP → v2; 🟡 màn Cấu hình website → v1 (chờ duyệt phạm vi + mockup) |
 | 1.2 | 07/12/2026 | Ngọc duyệt mockup + Claude | Trang chủ: khối chọn gói 2 lộ trình thay "Về NKO", bỏ khối gói cuối trang; trang **Về chúng tôi** `/ve-chung-toi` + menu/footer; màn CMS **Cấu hình website** (bảng `site_settings`, quyền `setting:*`) thay hằng số liên hệ/MXH/con số. Đã code |
-| 0.9 | 02/12/2026 | Khách + Ngọc chốt | Khách chọn mockup **v1.3.0 "Đêm Seoul"** (than/giấy/đồng, Noto Serif Display + Noto Sans) làm giao diện v1; **chốt tài liệu, bắt đầu code**. Skill `nko-ui-design-system` cập nhật token. Không đổi phạm vi chức năng |

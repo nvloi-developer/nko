@@ -59,6 +59,7 @@ module.exports = {
 };
 ```
 - Backend chạy **1 instance** (cache quyền trong bộ nhớ đúng; đủ cho lưu lượng v1). Tăng instance ở v2 → chuyển cache quyền sang Redis/không cache.
+- IP người dùng: backend tin proxy trên máy (`trust proxy = loopback`) và đọc `X-Forwarded-For`. Next.js chuyển tiếp header này nhưng **không tự thêm**, nên khi chưa có Nginx/Cloudflare mọi request từ trình duyệt dùng chung IP 127.0.0.1 (rate-limit dùng chung). Khi có Nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` cho cả `location /api/` và `location /`.
 - `pm2 startup` + `pm2 save` để tự chạy lại khi VPS khởi động; `pm2 install pm2-logrotate`.
 
 ## 5. Nginx (rút gọn) — ⛔ v2
