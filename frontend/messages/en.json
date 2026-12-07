@@ -99,11 +99,6 @@
       "sub": "Book a free consultation today — NKO advisors reply within 2 hours.",
       "label": "Start today"
     },
-    "lead": {
-      "label": "Free consultation",
-      "title": "Get your own roadmap",
-      "desc": "Leave your details and an NKO consultant calls within 2 hours to ask about your goals and budget, then suggests suitable schools."
-    },
     "packages": {
       "label": "Service packages"
     }

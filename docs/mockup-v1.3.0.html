@@ -2272,9 +2272,7 @@ function HomePage(){
   <div class="about-grid"><div class="about-art">${SchoolArt({c:['#3B4A5E','#7C6440'],ko:'한국대학교'},'big')}<span class="cap">Seoul</span></div>
   <div><p class="about-d">${t('v.about.d')}</p><dl class="promises">${[1,2,3,4].map(n=>`<div><dt>${t('why.'+n+'t')}</dt><dd>${t('why.'+n+'d')}</dd></div>`).join('')}</dl></div></div></div></section>
 
- <section class="leadsec"><div class="wrap"><div class="lead-copy">${lbl('v.lead.k')}<h2 class="h2">${t('v.lead.t')}</h2><p>${t('v.lead.d')}</p>
-  <ul class="contact"><li><small>Hotline</small><b>${SITE_CONTACT.hotline}</b></li><li><small>${t('top.hours')}</small><b>${SITE_CONTACT.hours}</b></li></ul></div>
-  <div class="lead-card" id="lead"><div class="tt">${t('lead.title')}</div><div class="st">${t('lead.sub')}</div>${LeadForm('hero')}</div></div></section>
+ 
 
  <div class="partners"><div class="wrap">${lbl('v.partners')}<ul>${PARTNERS.map(([k,e])=>`<li><span>${k}</span><b>${e}</b></li>`).join('')}</ul></div></div>
 

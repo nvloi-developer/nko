@@ -754,15 +754,6 @@ h1,h2,h3,.h2,.phead h1,.dhero h1,.ctaband h3,.pricing h3,.scard h3,.dp-h,.auth h
 .art .gl{white-space:nowrap;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:var(--font-kr-serif-stack);font-weight:800;font-size:62px;color:rgba(232,218,189,.88);letter-spacing:.05em}
 .art.big .gl{font-size:150px;top:42%}
 .art.big .roof{bottom:20%;height:24%}
-.leadsec{background:var(--char);color:#E9E1D0}
-.dark .leadsec{background:#0E0D0A}
-.leadsec .wrap{display:grid;grid-template-columns:1fr 460px;gap:80px;padding:104px 22px;align-items:center}
-.leadsec .lbl{color:var(--brand)}
-.leadsec .h2{color:#F3EEE3}
-.lead-copy p{color:#BDB3A0;margin-top:18px;max-width:46ch;font-size:16px}
-.contact{list-style:none;display:flex;gap:48px;margin-top:40px;border-top:1px solid #34302A;padding-top:22px}
-.contact small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#958B78}
-.contact b{font-family:var(--fd);font-size:30px;font-weight:500;color:#F3EEE3}
 .lead-card{border-radius:0;box-shadow:none;border:none;background:var(--bg);padding:32px}
 .dark .lead-card{background:var(--surface)}
 .lead-card .tt{font-family:var(--fd);text-transform:uppercase;font-size:24px;font-weight:600;letter-spacing:.2px}
@@ -989,9 +980,6 @@ h1,h2,h3,.h2,.phead h1,.dhero h1,.ctaband h3,.pricing h3,.scard h3,.dp-h,.auth h
  .lead{font-size:15px}
  .about-grid{grid-template-columns:1fr;gap:28px;margin-top:28px}
  .about-art{height:240px}
- .leadsec .wrap{grid-template-columns:1fr;gap:32px;padding:64px 16px}
- .contact{gap:28px}
- .contact b{font-size:24px}
  .lead-card{padding:20px 18px}
  .partners .wrap{padding:36px 16px}
  .partners ul{grid-template-columns:repeat(3,1fr);row-gap:16px}
@@ -1051,7 +1039,7 @@ h1,h2,h3,.h2,.phead h1,.dhero h1,.ctaband h3,.pricing h3,.scard h3,.dp-h,.auth h
 .fgroup>.t{font-size:13px;text-transform:uppercase}
 .art .gl,.partners li span,.scard .kr{font-family:var(--font-kr-serif-stack)}
 .art .gl{font-weight:700}
-.hero .stx dd,.statband dd,.steps5 .n,.contact b,.kpi b,.facts b,.facts .tuition,.scard .fee .tuition,.scard .meta b,.auth .art .stx dd{font-family:var(--fd);font-weight:500}
+.hero .stx dd,.statband dd,.steps5 .n,.kpi b,.facts b,.facts .tuition,.scard .fee .tuition,.scard .meta b,.auth .art .stx dd{font-family:var(--fd);font-weight:500}
 .lang-btn .lbl{font-family:var(--fb);font-size:13px}
 .lead,.hero .sub,.about-d{line-height:1.7}
 @media (max-width:920px){

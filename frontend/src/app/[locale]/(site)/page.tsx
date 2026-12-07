@@ -9,8 +9,7 @@ import { Scene } from '@/features/site/ui/scene';
 import { CtaBand } from '@/features/site/ui/cta-band';
 import { postServerRepository } from '@/features/posts/infrastructure/post.server-repository';
 import { HomeJourney } from '@/features/posts/ui/home-journey';
-import { HeroConsultButton, HOME_LEAD_ID } from '@/features/home/ui/hero-consult-button';
-import { LeadForm } from '@/features/leads/ui/lead-form';
+import { OpenLeadButton } from '@/features/leads/ui/open-lead-button';
 import { SchoolQuickSearch } from '@/features/schools/ui/school-quick-search';
 import { SchoolGrid } from '@/features/schools/ui/school-grid';
 import { schoolServerRepository } from '@/features/schools/infrastructure/school.server-repository';
@@ -49,7 +48,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h1>{t('home.hero.title')}</h1>
           <p className="sub">{t('home.hero.sub')}</p>
           <div className="acts row">
-            <HeroConsultButton label={t('home.hero.ctaConsult')} />
+            <OpenLeadButton context={{ source: 'HOME_HERO' }}>{t('home.hero.ctaConsult')}</OpenLeadButton>
             <Link href={ROUTES.schools} className="btn btn-cream">{t('home.hero.ctaSchools')}</Link>
           </div>
           <dl className="stx">{heroStats(settings).map((s) => <div key={s.key}><dd>{s.value}</dd><dt>{t(`home.stats.${s.key}`)}</dt></div>)}</dl>
@@ -62,25 +61,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 className="h2" id="pk-t">{t('packages.title')}</h2>
           <p className="lead">{t('packages.lead')}</p>
           <PackageChooser packages={{ STUDY_FROM_VN: vnPackages.ok ? vnPackages.value : null, MAJOR_IN_KR: krPackages.ok ? krPackages.value : null }} />
-        </div>
-      </section>
-
-      <section className="leadsec" aria-labelledby="lead-t">
-        <div className="wrap">
-          <div className="lead-copy">
-            <p className="lbl">{t('home.lead.label')}</p>
-            <h2 className="h2" id="lead-t">{t('home.lead.title')}</h2>
-            <p>{t('home.lead.desc')}</p>
-            <ul className="contact">
-              <li><small>Hotline</small><b>{settings.hotline}</b></li>
-              <li><small>{t('topbar.hours')}</small><b>{settings.hours}</b></li>
-            </ul>
-          </div>
-          <div className="lead-card" id={HOME_LEAD_ID}>
-            <div className="tt">{t('leadForm.title')}</div>
-            <div className="st">{t('leadForm.sub')}</div>
-            <LeadForm idPrefix="home" source="HOME_HERO" />
-          </div>
         </div>
       </section>
 

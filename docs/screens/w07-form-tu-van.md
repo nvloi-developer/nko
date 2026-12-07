@@ -1,6 +1,6 @@
 # Form Nhận tư vấn (dialog & khối nhúng)
 
-- **Đường dẫn:** Trang chủ, Gói dịch vụ, Chi tiết trường, So sánh, bài Cẩm nang ("Hỏi {nickname}")
+- **Đường dẫn:** Hộp thoại mở từ header, Hero và CTA cuối trang (trang chủ không còn khối form nhúng), Gói dịch vụ, Chi tiết trường, So sánh, bài Cẩm nang ("Hỏi {nickname}")
 - **Quyền:** Công khai
 - **Mục đích:** Thu lead: họ tên, SĐT/Zalo, loại hồ sơ, bậc học, visa, đồng ý chính sách.
 
