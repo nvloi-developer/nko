@@ -1,6 +1,6 @@
-# NKO — Thiết kế cơ sở dữ liệu v1 (BẢN NHÁP v0.3)
+# NKO — Thiết kế cơ sở dữ liệu v1 (v1.1)
 
-> Trạng thái: **NHÁP — chờ Ngọc chốt** cùng MASTER_PROMPT v0.3.
+> Trạng thái: **ĐÃ CHỐT** cùng MASTER_PROMPT v1.1 (07/12/2026): v1 gốc + Cẩm nang (§4.8) + Hồ sơ du học (§4.9) + lead 6 trạng thái (§4.5). Schema thật ở `backend/prisma/schema.prisma` + migrations là nguồn sự thật nếu có chỗ lệch.
 > DB: Supabase PostgreSQL (Singapore). ORM: Prisma. Nguồn sự thật khi code: `backend/prisma/schema.prisma` — file này là bản thiết kế để duyệt.
 > Quy ước: bảng `snake_case` số nhiều, cột `snake_case`, khoá chính `uuid` (trừ bảng log dùng `bigint identity`), mọi bảng nghiệp vụ có `created_at`, `updated_at` (`timestamptz`).
 
@@ -38,8 +38,10 @@
 | `intake_month` | `MARCH`, `JUNE`, `SEPTEMBER`, `DECEMBER` |
 | `instruction_language` | `KOREAN`, `ENGLISH`, `KOREAN_ENGLISH` |
 | `visa_type` | `D4`, `D2` |
-| `lead_status` | `NEW`, `CONTACTED`, `CONVERTED`, `CLOSED` |
-| `lead_source` | `HOME_HERO`, `SERVICE_PACKAGE`, `SCHOOL_DETAIL`, `SCHOOL_COMPARE` |
+| `lead_status` | (v1.1) `NEW` Mới, `CONTACTING` Đang liên hệ, `CONSULTED` Đã tư vấn, `CONSIDERING` Đang cân nhắc, `NURTURE` Chăm sóc dài hạn, `LOST` Không thành, `CONVERTED` Đã tạo hồ sơ (chỉ đặt qua "Tạo hồ sơ") |
+| `lead_source` | `HOME_HERO`, `SERVICE_PACKAGE`, `SCHOOL_DETAIL`, `SCHOOL_COMPARE`, `BLOG_POST` (v1.0); nhập tay (v1.1): `HOTLINE`, `WALK_IN`, `REFERRAL`, `FACEBOOK`, `ZALO`, `OTHER` |
+| Hồ sơ du học (v1.1) | `dossier_phase` A–G · `dossier_status_kind` · `dossier_event_type` · `document_requirement` · `dossier_document_status` · `email_outbox_status` — xem §4.9 |
+| Cẩm nang (v1.0) | `post_status`, `post_revision_status` — xem §4.8 |
 | `audit_action` | `CREATE`, `UPDATE`, `DELETE`, `RESTORE`, `STATUS_CHANGE`, `EXPORT`, `PERMISSION_CHANGE`, `LOGIN` |
 | `analytics_event_type` | `PAGE_VIEW`, `SCHOOL_SEARCH`, `SCHOOL_SEARCH_CLICK` (bấm mở trường từ kết quả tìm kiếm), `SCHOOL_VIEW` |
 
@@ -68,7 +70,12 @@ service_packages ─< service_package_translations
        └─< service_package_items ─< service_package_item_translations
        └─< lead_interests (service_package_id, nullable)
 
-leads 1─n lead_interests (mỗi lần gửi form = 1 dòng quan tâm)
+leads 1─n lead_interests (mỗi lần gửi form = 1 dòng quan tâm; post_id cho bài Cẩm nang)
+leads 1─n lead_activities (nhật ký liên hệ)
+leads 1─n dossiers ─< dossier_events, ─< dossier_documents ─< dossier_files ─< file_access_logs
+dossiers n─1 dossier_statuses (─ guide_post_id → posts) · dossiers ─< email_outbox
+document_types ─< document_requirements (track × study_level)
+posts ─< post_translations, post_stages, post_schools, post_revisions, post_feedback, saved_posts
 
 analytics_events (độc lập, append-only)
 ```
@@ -225,7 +232,7 @@ analytics_events (độc lập, append-only)
 
 ### 4.4 Gói dịch vụ
 **`service_packages`**: id, `code` (unique, vd `VN_BASIC`, `VN_FULL`, `VN_HARD_CASE`, `KR_BASIC`, `KR_FULL`, `KR_PREMIUM`), `track`, `is_highlighted`, `is_published`, `sort_order`, created_by/updated_by, timestamps, deleted_at. Index `(track, is_published, sort_order)`.
-**`service_package_translations`**: package_id, locale, `name`, `subtitle` (null), `badge` (null, vd "Phổ biến nhất"). PK `(package_id, locale)`.
+**`service_package_translations`**: package_id, locale, `name`, `subtitle` (null), `badge` (null, vd "Phổ biến nhất"), `footnote` (null, v1.1 — dòng chữ dưới nút, vd "Tư vấn & đánh giá hồ sơ miễn phí"; null = ẩn). PK `(package_id, locale)`.
 **`service_package_items`**: id, package_id (cascade), `sort_order`.
 **`service_package_item_translations`**: item_id, locale, `content`. PK `(item_id, locale)`.
 - Không có cột giá (v1 không hiển thị giá — YAGNI). Thêm ở v2 bằng migration.
@@ -248,8 +255,17 @@ analytics_events (độc lập, append-only)
 | internal_note | text | null |
 | consented_at | timestamptz | thời điểm đồng ý chính sách (NĐ 13) |
 | user_id | uuid | FK profiles, null (khi học viên đang đăng nhập) |
+| email | text | null (v1.1, nhập tay hoặc từ tài khoản — dùng khi tạo hồ sơ) |
+| assignee_id | uuid | FK profiles, null (v1.1, người phụ trách do super_admin giao) |
+| next_contact_at | date | null (v1.1, hẹn liên hệ; bắt buộc với `CONSIDERING`, `NURTURE`) |
+| lost_reason | text | null (v1.1, bắt buộc với `LOST`) |
+| created_by | uuid | null (v1.1, admin nhập tay lead; `consented_at` null với lead nhập tay) |
+| converted_at | timestamptz | null (v1.1, lúc "Tạo hồ sơ") |
 | created_at / updated_at | timestamptz | |
-- Index: `(status, created_at desc)`, `(track, created_at desc)`, `(source)`, `(phone_normalized, last_interest_at desc)`.
+- Index: `(assignee_id, status)`, `(status, created_at desc)`, `(track, created_at desc)`, `(source)`, `(phone_normalized, last_interest_at desc)`.
+- `lead_source` thêm (v1.1) nguồn nhập tay `HOTLINE · WALK_IN · REFERRAL · FACEBOOK · ZALO · OTHER` và `BLOG_POST` (v1.0).
+
+**`lead_activities`** (v1.1) — nhật ký liên hệ: `id` bigint, `lead_id` (cascade), `actor_id`, `type` (`CREATED · CALL · ZALO · MEETING · EMAIL · NOTE · STATUS_CHANGE · ASSIGN · CONVERTED`), `from_status`, `to_status`, `note`, `created_at`. Index `(lead_id, created_at desc)`.
 
 **`lead_interests`** — lịch sử quan tâm của một lead (v0.6, Ngọc chốt a+b+c).
 | Cột | Kiểu | Ghi chú |
@@ -264,11 +280,11 @@ analytics_events (độc lập, append-only)
 - Index: `(lead_id, created_at desc)`, `(school_id)`, `(service_package_id)`.
 - **Quy tắc gộp** (domain service `LeadMergePolicy`, chạy trong `SubmitLeadUseCase`, **một transaction**):
   1. Chuẩn hoá SĐT → `phone_normalized`; `select pg_advisory_xact_lock(hashtext(phone_normalized))` để hai lần gửi cùng lúc không tạo 2 lead.
-  2. Tìm lead có cùng `phone_normalized`, `last_interest_at` trong **`LEAD_MERGE_WINDOW_DAYS = 7`** ngày và `status in (NEW, CONTACTED)`.
+  2. Tìm lead có cùng `phone_normalized`, `last_interest_at` trong **`LEAD_MERGE_WINDOW_DAYS = 7`** ngày và lead còn mở (`NEW · CONTACTING · CONSULTED · CONSIDERING · NURTURE`).
   3. Có → thêm dòng `lead_interests`, cập nhật `last_interest_at`, `locale`, họ tên/tuyến/bậc học/visa theo lần gửi mới (giữ `status`, `internal_note`). Không có → tạo lead mới + dòng `lead_interests` đầu tiên.
-  4. Lead đã `CONVERTED`/`CLOSED` hoặc quá 7 ngày → luôn tạo lead mới (đợt tư vấn mới).
+  4. Lead đã `CONVERTED`/`LOST` hoặc quá 7 ngày → luôn tạo lead mới (đợt tư vấn mới).
 - Response chỉ trả `{ ok: true, merged: boolean }` — không lộ thông tin lead cũ cho người gửi.
-- Chuyển trạng thái hợp lệ do **domain entity `Lead`** kiểm (`NEW→CONTACTED→CONVERTED|CLOSED`, `NEW→CLOSED`), không phải controller.
+- Chuyển trạng thái do **domain `Lead`** kiểm, không phải controller (v1.1): đổi tự do giữa 6 trạng thái nhân viên chọn; `CONSIDERING`/`NURTURE` cần `next_contact_at`, `LOST` cần `lost_reason`; `CONVERTED` chỉ qua "Tạo hồ sơ" (tạo `dossiers` trong cùng transaction, lead rời màn Lead).
 
 ### 4.6 Trường yêu thích
 **`favorite_schools`** — chỉ cho người dùng đã đăng nhập (khách lưu trên trình duyệt, gộp vào đây khi đăng nhập).
@@ -317,12 +333,27 @@ analytics_events (độc lập, append-only)
 
 Cột thêm: `profiles.nickname / author_title / years_experience / avatar_url` (byline), `lead_interests.post_id` + nguồn `BLOG_POST`, `dossier_statuses.guide_post_id` (bài hướng dẫn theo trạng thái hồ sơ), `analytics_events.post_id` + loại `POST_VIEW`. RLS bật trên mọi bảng mới (truy cập qua backend).
 
+### 4.9 Hồ sơ du học (v1.1 — chốt 05/12/2026)
+| Bảng | Cột chính | Ghi chú |
+|---|---|---|
+| `dossier_statuses` | `name`, `phase` (A–G), `sort_order`, `for_vn`, `for_kr`, `requires_call`, `email_enabled`, `email_subject`, `email_body`, `kind` (`NORMAL · SUCCESS_END · FAIL_END`), `branch_group`, `marks_paid`, `is_setback`, `is_hidden`, `guide_post_id` | Super_admin cấu hình. Mỗi lộ trình dùng các dòng có cờ của mình, theo `sort_order`; hồ sơ mới bắt đầu ở trạng thái đầu tiên. Mỗi lộ trình cần ≥ 1 `SUCCESS_END` + ≥ 1 `FAIL_END`. Đã có hồ sơ dùng → chỉ ẩn, không xoá. `marks_paid` = đạt tới thì bật cờ đã thanh toán (phí dịch vụ NKO, không lưu số tiền) |
+| `email_templates` | PK `key` (`NEED_MORE`, `ON_HOLD`, `WITHDRAWN`), `enabled`, `subject`, `body` | Mẫu email không gắn trạng thái. Email chỉ tiếng Việt |
+| `dossiers` | `code` (unique, theo năm qua `dossier_code_counters`), `lead_id`, `student_id`, `full_name`, `phone(_normalized)`, `email`, `source`, `track`, `study_level`, `school_id`, `major`, `intake_year/month`, `status_id`, `status_changed_at`, cờ `need_more`, `on_hold`, `paid`, `withdrawn_at/reason`, `closed_at`, `assignee_id`, `previous_dossier_id` (unique — hồ sơ mới liên kết sau khi bị từ chối / trượt visa), `upload_consented_at`, `version` (khoá lạc quan) | Học viên tự liên kết khi đăng nhập đúng email. Admin chỉ thấy hồ sơ được giao |
+| `dossier_events` | `dossier_id`, `actor_id`, `by_student`, `type` (`CREATED · STATUS_CHANGE · CALL · EMAIL · NOTE · FLAG · WITHDRAWN · REASSIGNED · RELINKED · DOCUMENT · EDITED`), `from/to_status_id`, `note`, `is_internal`, `meta`, `undone_at` | Lịch sử; ghi chú nội bộ và ghi chú cuộc gọi không hiện cho học viên. Hoàn tác trong 5 phút đặt `undone_at` |
+| `document_types` | `name`, `guide`, `form_file_path/name`, `sort_order`, `is_active` | Thư viện giấy tờ chung + biểu mẫu Word tải về |
+| `document_requirements` | PK (`track`, `study_level`, `document_type_id`), `requirement` (`REQUIRED · OPTIONAL`) | Bộ giấy tờ theo lộ trình × bậc học; sao chép vào hồ sơ khi tạo |
+| `dossier_documents` | `dossier_id`, `document_type_id` (unique cặp), `requirement`, `status` (`MISSING · SUBMITTED · APPROVED · NEEDS_FIX`), `feedback` | Bản sao bộ giấy tờ của từng hồ sơ |
+| `dossier_files` | `document_id`, `storage_path`, `file_name`, `mime_type`, `size_bytes`, `uploaded_by`, `by_student`, `deleted_at` | Bucket riêng tư; xem qua link ký 60 giây |
+| `file_access_logs` | `file_id`, `actor_id`, `created_at` | Ai đã mở file |
+| `email_outbox` | `dossier_id`, `event_id`, `to_email`, `subject`, `body`, `status` (`PENDING · CANCELLED · SENT · FAILED`), `send_after`, `attempts`, `last_error`, `sent_at` | Email chờ 5 phút (cửa sổ hoàn tác) rồi worker gửi qua SMTP; chưa cấu hình SMTP thì nằm chờ |
+
 ## 5. Seed dữ liệu
 - `permissions`: từ constants `PERMISSIONS` (idempotent upsert).
 - `regions`: 5 khu vực + bản dịch VI/KO/EN.
 - `majors`: danh mục ngành mẫu (chờ khách cung cấp danh mục thật).
 - `service_packages`: 6 gói theo MASTER_PROMPT §2.3–2.4 (bản `vi`; `ko`/`en` chờ bản dịch).
-- `schools`: 8–12 trường **mẫu, tên có tiền tố `[Mẫu]`** đủ field để demo trang chi tiết, cho tới khi có dữ liệu thật.
+- `schools`: trường **mẫu, tên có tiền tố `[Mẫu]`** đủ field để demo trang chi tiết, cho tới khi có dữ liệu thật (`SEED_DEMO_DATA=true`: 74 trường, nhân viên, học viên, lead, hồ sơ, bài Cẩm nang, số liệu truy cập 90 ngày — chi tiết `docs/HUONG_DAN_SU_DUNG.md` mục 5; `false`: 14 trường tối thiểu cho test).
+- (v1.1) 24 trạng thái hồ sơ (2 lộ trình), 15 loại giấy tờ + bộ giấy tờ, mẫu email cờ; (v1.0) 4 loại bài Cẩm nang.
 - Tài khoản demo (super_admin, admin + bộ quyền vận hành, student) — email/mật khẩu đọc từ env `SEED_*`, giá trị mặc định ghi ở `docs/HUONG_DAN_SU_DUNG.md` và `backend/.env.example`.
 - Bản dịch KO/EN của dữ liệu seed (khu vực, ngành, gói dịch vụ, trường mẫu): Claude dịch, Ngọc review.
 

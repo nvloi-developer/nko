@@ -46,7 +46,7 @@ Kiểm tra nhanh: nếu xoá Prisma và thay bằng ORM khác mà phải sửa f
 
 - **DRY**: enum, constants, permission, route, message key, schema validate form — mỗi thứ định nghĩa một nơi. Logic dùng ≥ 2 lần → tách ra.
 - **KISS**: CRUD danh mục đơn giản (khu vực, ngành) vẫn theo đủ tầng nhưng không thêm abstraction thừa (không cần domain service, event bus).
-- **YAGNI**: không viết code cho tính năng v2 (blog, tính chi phí, giá gói). Chỉ chừa "điểm mở rộng" đã liệt kê trong tài liệu (permission, locale, exporter).
+- **YAGNI**: không viết code cho tính năng v2 (tính chi phí, giá gói, cấu hình website…, xem `docs/DE_XUAT_V2.md`). Chỉ chừa "điểm mở rộng" đã liệt kê trong tài liệu (permission, locale, exporter).
 
 ## 5. Tái sử dụng (component & logic)
 

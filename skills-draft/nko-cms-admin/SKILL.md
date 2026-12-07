@@ -58,4 +58,4 @@ frontend/src/
 Xin signed URL từ backend → upload thẳng Supabase Storage `public-media` → lưu URL. Nhận jpg/png/webp ≤ 2MB; nén/resize phía client (≤ 1920px) trước khi upload.
 
 ## 7. Không làm ở v1
-Blog/cẩm nang/câu chuyện, testimonial, page builder, sửa nội dung section trang chủ, module Cấu hình website, gửi email, xuất CSV — trừ khi MASTER_PROMPT cập nhật.
+Testimonial, page builder, sửa nội dung section trang chủ, module Cấu hình website, email ngoài email trạng thái hồ sơ, xuất CSV — trừ khi MASTER_PROMPT cập nhật. (Bài viết Cẩm nang v1.0, Lead/Hồ sơ du học/Cấu hình hồ sơ v1.1 đã vào v1 — MASTER_PROMPT §3.1.)

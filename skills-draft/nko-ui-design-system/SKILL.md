@@ -25,7 +25,7 @@ Khai báo một lần ở `src/shared/ui/tokens.css` (CSS variables) + `tailwind
 | `warn` | `#9A6A1E` | | cảnh báo |
 | `danger` / `danger-soft` | `#A53A1E` / `#F4E0D6` | — / `#3A1E15` | lỗi, nút xoá |
 
-- **Phong cách**: than · giấy · đồng; góc vuông toàn bộ (radius 0); đường kẻ 1px; không bóng đổ trừ dialog/dropdown (`0 30px 60px -30px rgba(20,19,15,.5)`; tối `rgba(0,0,0,.8)`).
+- **Phong cách**: than · giấy · đồng; bo góc mềm (Ngọc chốt 05/12/2026: khung 12px, nút/ô nhập/chip 8px, badge 6px — `radius.css`, token `--r`, `--r-s`, `--r-xs`); đường kẻ 1px; không bóng đổ trừ dialog/dropdown (`0 30px 60px -30px rgba(20,19,15,.5)`; tối `rgba(0,0,0,.8)`).
 - **Bố cục đặc trưng**: topbar nền đồng (thông báo căn giữa, chữ than); header nền than, logo bản tối ở giữa, menu trái, công cụ phải (cao 84px); hero toàn màn hình ảnh đêm Seoul + lớp phủ gradient than; thẻ trường kiểu "thực đơn" (tên giữa, học phí serif bên trái, nút bên phải); CTA cuối trang ảnh nền + phủ tối; footer nền than.
 - **Logo**: `frontend/public/brand/logo-nko.svg` + `logo-nko-dark.svg` (từ `docs/brand/`). Header luôn nền than → dùng bản tối. Component `BrandLogo`, cao 34px.
 - **Font** (`next/font/google`, tự host khi build): tiêu đề `Noto Serif Display` 500, **viết hoa đầu câu** (không IN HOA toàn bộ); thân `Noto Sans` 16px/1.7; tiếng Hàn `Noto Serif KR` (tiêu đề, chữ Hàn trang trí) + `Noto Sans KR` (thân). Nút, menu, tab, nhãn nhỏ, tiêu đề cột footer: Noto Sans 13px/600, IN HOA, giãn chữ 1.2px. Số liệu (học phí, KPI, chỉ số hero, số bước): serif.

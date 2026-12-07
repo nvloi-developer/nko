@@ -50,7 +50,7 @@ Mỗi module theo cấu trúc 4 tầng như `nko-clean-architecture/references/b
 | GET | `/schools/{slug}` | `GetSchoolDetailUseCase` (kèm `similarSchools`) |
 | GET | `/school-filters` | `GetSchoolFilterOptionsUseCase` (khu vực, ngành, khoảng học phí từ constants) |
 | GET | `/service-packages?track=STUDY_FROM_VN` | `ListServicePackagesUseCase` |
-| POST | `/leads` | `SubmitLeadUseCase` (rate-limit; Turnstile → v2). Body: thông tin form + `source` + `servicePackageId?` + `schoolIds?` (tối đa `MAX_COMPARE_SCHOOLS`). Trả `{ ok, merged }`. Gộp theo `LeadMergePolicy` (cùng `phone_normalized`, ≤ `LEAD_MERGE_WINDOW_DAYS`, status NEW/CONTACTED) trong 1 transaction + `pg_advisory_xact_lock` — xem DATABASE_DESIGN §4.5 |
+| POST | `/leads` | `SubmitLeadUseCase` (rate-limit; Turnstile → v2). Body: thông tin form + `source` + `servicePackageId?` + `schoolIds?` (tối đa `MAX_COMPARE_SCHOOLS`). Trả `{ ok, merged }`. Gộp theo `LeadMergePolicy` (cùng `phone_normalized`, ≤ `LEAD_MERGE_WINDOW_DAYS`, lead còn mở: NEW/CONTACTING/CONSULTED/CONSIDERING/NURTURE) trong 1 transaction + `pg_advisory_xact_lock` — xem DATABASE_DESIGN §4.5 |
 | POST | `/analytics/events` | `TrackAnalyticsEventUseCase` (PAGE_VIEW, SCHOOL_SEARCH, SCHOOL_SEARCH_CLICK, SCHOOL_VIEW) |
 | GET / PATCH | `/me` | `GetMyProfileUseCase` / `UpdateMyProfileUseCase` |
 | POST | `/me/onboarding` | `CompleteOnboardingUseCase` (chọn loại hồ sơ lần đầu) |

@@ -1,4 +1,4 @@
-# NKO — MASTER PROMPT v1 (v1.0)
+# NKO — MASTER PROMPT v1 (v1.1)
 
 > **Trạng thái: ĐÃ CHỐT — 02/12/2026** (Ngọc duyệt). Được phép viết code ứng dụng theo tài liệu này.
 > Thứ tự công việc: chốt tài liệu ✅ → mockup ✅ (khách chọn v1.3.0) → code.
@@ -47,6 +47,7 @@ Bạn là **principal engineer** full-stack của một công ty outsourcing, x�
 - ✅ **Header**: logo NKO · menu **Trang chủ · Gói dịch vụ ▾ · Trường & Ngành** · nút đổi ngôn ngữ · nút Sáng/Tối · ⭐ Yêu thích (số lượng) · Đăng nhập/Tài khoản · nút "Đặt lịch tư vấn".
   - ✅ "Gói dịch vụ ▾" là dropdown 2 lựa chọn: **Du học từ VN** · **Lên chuyên ngành tại HQ**. Chọn mục nào thì mở trang của mục đó.
   - ✅ (v1.0) Menu thêm **Cẩm nang** (sau Tìm trường), footer thêm link Cẩm nang. Xem §2.9.
+  - 🟡 (v1.2, chờ duyệt mockup `Mockup v4 trang chủ`) Menu thêm **Về chúng tôi** (cuối menu, cả menu mobile và footer) → trang `/ve-chung-toi`, xem §2.2.
   - ✅ Bỏ khỏi menu v1: **Chi phí** (để v2 — cần công cụ tính phí theo dữ liệu trường). Học bổng và Câu chuyện học viên là **loại bài** trong Cẩm nang.
 - ✅ **Nút bật/tắt giao diện Sáng/Tối (Light/Dark)** đặt cạnh nút đổi ngôn ngữ (desktop + mobile). Mặc định theo hệ điều hành, lưu lựa chọn của người dùng, không nháy màu khi tải trang. Chỉ áp dụng cho website; CMS giữ giao diện sáng ở v1.
 - ✅ **Đa ngôn ngữ VI / KO / EN** cho website ngay từ v1. Nút đổi ngôn ngữ ở header (desktop + mobile). Mặc định `vi`. **Claude tự dịch KO/EN** cho toàn bộ chữ giao diện và dữ liệu seed; Ngọc review sau khi code xong. Xem skill `nko-i18n`.
@@ -67,7 +68,8 @@ Bạn là **principal engineer** full-stack của một công ty outsourcing, x�
   - Ô tìm nhanh (từ khoá) + 6 thẻ **trường nổi bật** từ `GET /api/v1/public/schools/featured?limit=6`.
   - Nút "Tìm trường nâng cao" mở màn **Tìm trường** `/truong-nganh` (mục 2.5). Gõ từ khoá + Enter → `/truong-nganh?keyword=…`.
   - Không dùng thanh lọc cơ bản (Tất cả/Seoul/Busan…) như mockup.
-- ✅ **Section "Gói dịch vụ"**: lấy từ API tuyến *Du học từ VN* (`GET /api/v1/public/service-packages?track=STUDY_FROM_VN`), dùng chung component `PricingCard` với trang gói.
+- ✅ **Section "Gói dịch vụ"**: lấy từ API tuyến *Du học từ VN* (`GET /api/v1/public/service-packages?track=STUDY_FROM_VN`), dùng chung component `PricingCard` với trang gói. Dòng chữ nhỏ dưới nút mỗi gói (mặc định "Tư vấn & đánh giá hồ sơ miễn phí") do admin sửa trong CMS theo từng gói, VI/KO/EN; để trống thì ẩn (v1.1).
+- 🟡 (v1.2 — Ngọc yêu cầu 07/12/2026, **chờ duyệt mockup, chưa code**): bỏ section **"Về NKO"** ngay dưới Hero, thay bằng section **chọn gói dịch vụ** có 2 nút lộ trình (*Du học từ Việt Nam* / *Lên chuyên ngành tại Hàn*); bấm nút nào hiện các gói của lộ trình đó; thẻ gói **luôn căn giữa** dù admin bật bao nhiêu gói. Bỏ section Gói dịch vụ ở cuối trang (tránh lặp). Nội dung "Về NKO" (ảnh, mô tả, 4 cam kết) + Quy trình 5 bước + dải số liệu + CTA lên trang mới **Về chúng tôi** `/ve-chung-toi`.
 - ✅ Section tĩnh giữ như mockup, nội dung hard-code qua file message i18n: Vì sao chọn NKO, Quy trình 5 bước, Dải thống kê, Logo đối tác, CTA cuối trang.
 - ✅ Bỏ ở v1: **Công cụ tính chi phí**.
 - ✅ (v1.0) Section **"Hành trình du học Hàn, từng chặng một"** đặt **sau Gói dịch vụ, trước Dải thống kê**: tuyến tàu 6 ga (6 chặng Cẩm nang), bấm ga đổi bài tại chỗ, mỗi ga 1 bài lớn (bài ghim, không có thì bài đọc nhiều nhất 30 ngày) + 2 bài dạng dòng chữ + link "Xem cẩm nang chặng này"; ga chưa có bài thì mờ, không bấm được; cả Cẩm nang dưới 3 bài thì ẩn section. Câu phụ đề phân biệt với Quy trình 5 bước (việc NKO làm ↔ chặng đường của bạn). Giao diện theo `docs/mockup-v3-cam-nang.html` (màn Trang chủ).
@@ -158,7 +160,8 @@ Mục tiêu UX: chuyên nghiệp, đơn giản, đủ chức năng, ít thao tá
 - ✅ Đăng ký **email + mật khẩu** hoặc **Google**. Không OTP, không xác nhận email.
 - ✅ Khi đăng ký (cả Google lần đầu) **bắt buộc chọn loại hồ sơ**: Du học từ VN / Lên chuyên ngành tại HQ.
 - ✅ `/tai-khoan`: xem/sửa họ tên, SĐT, loại hồ sơ, ngôn ngữ ưa thích; đường dẫn tới Trường yêu thích; đăng xuất.
-- ⛔ v2: Quên mật khẩu (cần SMTP), màn quản lý hồ sơ du học (upload giấy tờ, tiến độ), đăng nhập Facebook/Zalo/KakaoTalk.
+- ✅ (v1.1) Tab **Hồ sơ du học** (§2.10) và tab **Đã lưu** (bài Cẩm nang, §2.9) trong `/tai-khoan`.
+- ⛔ v2: Quên mật khẩu + xác thực email bằng OTP (cần SMTP công ty — ❓ Ngọc đang cân nhắc đưa vào v1), đăng nhập Facebook/Zalo/KakaoTalk.
 
 ### 2.9 Cẩm nang `/cam-nang` — **v1.0, Ngọc chốt 06/12/2026**
 Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính là **lead trên 100 người đọc** và **tỉ lệ đọc tiếp**. Giao diện + tương tác chính xác theo **`docs/mockup-v3-cam-nang.html`** (desktop + điện thoại, website + CMS). Spec: Claude Doc "Spec Cẩm nang NKO".
@@ -173,6 +176,14 @@ Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính
 - ✅ SEO: title/description theo bài, OG image = ảnh bìa, JSON-LD `Article` (tác giả = nickname), sitemap.
 - ⛔ Không làm: bình luận, thích, trang tác giả, series, newsletter, tìm kiếm toàn văn.
 
+### 2.10 Hồ sơ du học (phía học viên) — **v1.1, Ngọc chốt 05/12/2026**
+Spec: Claude Doc "Spec v2 Hồ sơ du học"; giao diện theo mockup v2 Hồ sơ (bo góc mềm 12/8/6px).
+- ✅ Tab **Tài khoản → Hồ sơ du học**: hiện khi NKO đã tạo hồ sơ với đúng email tài khoản (tự liên kết khi đăng nhập).
+- ✅ Xem trạng thái hiện tại, giai đoạn, tư vấn viên phụ trách, **toàn bộ các bước** của lộ trình và lịch sử cập nhật.
+- ✅ Tick đồng ý điều khoản xử lý giấy tờ (một lần) → tải giấy tờ lên (PDF/JPG/PNG/WEBP ≤ 10 MB, bucket riêng tư, link xem 60 giây); tải biểu mẫu Word nếu có; xem lời nhắn khi NKO yêu cầu bổ sung.
+- ✅ Trạng thái có bài hướng dẫn Cẩm nang → link "Đọc hướng dẫn".
+- ✅ Email trạng thái gửi **bằng tiếng Việt** (qua SMTP; chưa cấu hình SMTP thì email nằm chờ trong hàng đợi `email_outbox`).
+
 ---
 
 ## 3. Phạm vi CMS / Admin v1 (`nko.vn/admin`)
@@ -185,8 +196,11 @@ Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính
 | Trường | `/admin/schools` | CRUD trường (gồm **Top tier**: Top 1/2/3/không xếp hạng) + chương trình đào tạo + học bổng + ảnh + bản dịch VI/KO/EN; đánh dấu nổi bật + thứ tự; trạng thái Nháp/Đã đăng/Lưu trữ | `school:read/create/update/delete` |
 | Ngành học | `/admin/majors` | CRUD + bản dịch | `major:read/create/update/delete` |
 | Khu vực | `/admin/regions` | CRUD + bản dịch (seed 5 khu vực) | `region:read/create/update/delete` |
-| Gói dịch vụ | `/admin/service-packages` | CRUD gói theo 2 tuyến, quyền lợi (kéo thả thứ tự), nổi bật, hiển thị, bản dịch | `service_package:read/create/update/delete` |
-| Lead tư vấn | `/admin/leads` | Danh sách + lọc (trạng thái, tuyến, nguồn, ngày); chi tiết; đổi trạng thái `NEW → CONTACTED → CONVERTED / CLOSED`; ghi chú nội bộ; **lịch sử quan tâm** (gói/trường, nguồn, thời gian — badge "N yêu cầu" ở danh sách khi lead được gộp); **xuất Excel** | `lead:read/update/export` |
+| Gói dịch vụ | `/admin/service-packages` | CRUD gói theo 2 tuyến, quyền lợi (kéo thả thứ tự), nổi bật, hiển thị, bản dịch, **dòng mô tả dưới nút** (v1.1) | `service_package:read/create/update/delete` |
+| Lead tư vấn | `/admin/leads` | (v1.1) Tab Đang chăm sóc / Hôm nay / Quá hẹn / Chưa giao (super_admin); **6 trạng thái**: Mới · Đang liên hệ · Đã tư vấn · Đang cân nhắc (cần hẹn ngày) · Chăm sóc dài hạn (cần hẹn ngày) · Không thành (cần lý do); giao người phụ trách (super_admin), hẹn ngày liên hệ, nhật ký liên hệ, ghi chú; **lịch sử quan tâm** (gói/trường/bài viết, nguồn — gộp cùng SĐT trong 7 ngày); **thêm lead nhập tay** (Hotline, đến văn phòng, giới thiệu, Facebook, Zalo…); **Tạo hồ sơ** → tạo hồ sơ du học, lead rời màn Lead; **xuất Excel**. Admin chỉ thấy lead được giao | `lead:read/create/update/export` |
+| Hồ sơ du học | `/admin/dossiers` | (v1.1) Tab Đang xử lý / Yêu cầu bổ sung / Tạm hoãn / Quá 7 ngày / Đã đóng, chip giai đoạn, lọc lộ trình/trạng thái/kỳ nhập học. Trong hồ sơ: **Tiến độ** (chuyển trạng thái, được nhảy cóc, quay lại phải ghi lý do; bước "gọi trước" bắt buộc tick đã gọi; email gửi sau 5 phút, **Hoàn tác** trong 5 phút), **Giấy tờ** (xem, tải thay học viên, Đạt / Yêu cầu bổ sung, thêm giấy tờ ngoài bộ), Lịch sử, Ghi chú nội bộ, Thông tin học viên (liên kết tài khoản web). Cờ Yêu cầu bổ sung / Tạm hoãn, cờ Đã thanh toán (phí dịch vụ NKO, không ghi số tiền); Học viên rút hồ sơ (cần lý do); Bị từ chối / Trượt visa → tạo hồ sơ mới liên kết. Đổi phụ trách, **Bàn giao** khi tư vấn viên nghỉ (super_admin). Admin chỉ thấy hồ sơ được giao | `dossier:read/create/update/export` |
+| Cấu hình hồ sơ → Trạng thái | `/admin/dossier-statuses` | (v1.1) Thêm/đổi tên/sắp xếp trạng thái, tick lộ trình *Du học từ VN* / *Lên chuyên ngành* dùng trạng thái nào (Lên chuyên ngành dùng "Đổi visa" thay xin visa + xuất cảnh), bắt buộc gọi trước, bật email + sửa mẫu (chèn biến), loại kết thúc (thành công / không thành công), bài hướng dẫn Cẩm nang; trạng thái đã dùng chỉ ẩn, không xoá; mỗi lộ trình ≥ 1 kết thúc thành công + 1 không thành công; mẫu email cho cờ Yêu cầu bổ sung, Tạm hoãn, Đã rút | **chỉ `super_admin`** |
+| Cấu hình hồ sơ → Thư viện giấy tờ | `/admin/document-library` | (v1.1) Một thư viện chung: loại giấy tờ, hướng dẫn, biểu mẫu tải về; bộ giấy tờ theo **lộ trình × bậc học** (bắt buộc/tuỳ chọn). Đổi bộ chỉ áp dụng cho hồ sơ tạo sau đó (hồ sơ đã tạo giữ bản sao) | **chỉ `super_admin`** |
 | Bài viết Cẩm nang | `/admin/posts` | Tab theo trạng thái (Chờ duyệt · Nháp · Trả lại · Hẹn giờ · Đã đăng · Lưu trữ) có số lượng; tìm theo tiêu đề, lọc loại bài; banner "N bài chờ bạn duyệt" + chỉ số 30 ngày (lượt đọc, lead, lead/100 người đọc, tỉ lệ đọc tiếp) cho super_admin. **Soạn bài**: tab VI/KO/EN, tiêu đề (đếm 70 ký tự), tóm tắt (160), 3 ý trả lời nhanh, trình soạn thảo (H2/H3, đậm, nghiêng, danh sách, link, trích dẫn, bảng, ảnh) + khối chèn (trường, checklist, bảng chi phí, học bổng, kinh nghiệm NKO, FAQ, YouTube), xem trước Google, chặng (nhiều, chặng chính) hoặc Kinh nghiệm chung, loại bài, ảnh bìa, trường liên quan, đường dẫn. **Luồng**: admin `Lưu nháp` → `Gửi duyệt`; super_admin `Duyệt và đăng ngay` / `Hẹn giờ đăng` / `Trả lại` (bắt buộc ghi chú); super_admin tự viết thì đăng thẳng hoặc hẹn giờ; ghim "Bắt đầu từ đây" chỉ super_admin. Sửa bài đã đăng → bản sửa chờ duyệt, bản cũ vẫn hiển thị tới khi duyệt. Admin chỉ thấy bài của mình | `post:read/create/update/delete`; duyệt/hẹn giờ/trả lại/ghim: **chỉ `super_admin`** |
 | Loại bài & chặng | `/admin/post-categories` | CRUD loại bài + bản dịch; xem 6 chặng (hard-code) và số bài mỗi chặng | **chỉ `super_admin`** |
 | Hồ sơ tác giả | nút "Hồ sơ tác giả của tôi" ở đầu CMS | Mỗi admin tự sửa **nickname** (tên hiển thị trên bài), vai trò hiển thị, số năm kinh nghiệm, ảnh đại diện | mọi admin |
@@ -197,7 +211,7 @@ Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính
 
 - ✅ **Xuất Excel (.xlsx)** cho Lead và Học viên (theo bộ lọc đang chọn). **Không xuất CSV.**
 - ✅ Mọi thao tác ghi trong CMS (tạo/sửa/xoá/đổi trạng thái/xuất file/đổi quyền/đăng nhập admin) ghi **audit log trong cùng transaction**.
-- ⛔ v2: Cấu hình website (hotline, email, địa chỉ, số GP, link Zalo/Facebook/Kakao — v1 hard-code), testimonial, page builder, email thông báo, CSV. (Cẩm nang đã vào v1.0 — §2.9.)
+- ⛔ v2: Cấu hình website (hotline, email, địa chỉ, số GP, link Zalo/Facebook/Kakao — v1 hard-code; ❓ Ngọc đang cân nhắc đưa vào v1), testimonial, page builder, email thông báo ngoài email trạng thái hồ sơ, CSV. (Cẩm nang vào v1.0 — §2.9; Hồ sơ du học vào v1.1 — §2.10.)
 
 ### 3.2 Dashboard thống kê (v1 đơn giản)
 - ✅ Chỉ tính truy cập **website `nko.vn`**, **không tính `/admin`**, loại bot.
@@ -207,6 +221,7 @@ Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính
   - Lead mới · Học viên đăng ký mới
 - ✅ **Biểu đồ đường 30 ngày**: lượt truy cập và lượt tìm kiếm trường theo ngày.
 - ✅ **Top 5 trường được tìm kiếm nhiều nhất** (30 ngày): đếm số lần trường được bấm mở từ kết quả tìm kiếm (từ khoá hoặc bộ lọc) — đây là số đo "trường được tìm" sát thực tế nhất vì bộ lọc không nhắm vào một trường cụ thể. Bảng có tên trường, số lượt, link tới trang trường trong CMS.
+- ✅ (v1.1) Tab **Tư vấn & hồ sơ** (chỉ super_admin): lead chưa giao / quá hạn, tỉ lệ lead → hồ sơ, hồ sơ đang mở / đứng yên, tỉ lệ thành công (rút hồ sơ tính riêng), phễu lead, hồ sơ theo giai đoạn, bảng tư vấn viên + nút **Bàn giao**, hồ sơ đứng yên lâu nhất.
 - ✅ Tự thu thập (first-party, ẩn danh, không Google Analytics). Xem `nko-backend-api` §Analytics.
 - ✅ **Giao diện CMS chỉ tiếng Việt** ở v1 (chữ vẫn nằm trong file message để mở rộng sau).
 
@@ -283,7 +298,9 @@ Chi tiết đầy đủ ở **`docs/DATABASE_DESIGN.md`**. Nhóm bảng:
 - Trường: `schools` (+`school_translations`), `school_programs` (+`school_program_translations`), `school_scholarships` (+`school_scholarship_translations`), `school_media`
 - Gói dịch vụ: `service_packages` (+`service_package_translations`), `service_package_items` (+`service_package_item_translations`)
 - Học viên: `favorite_schools` (trường yêu thích)
-- Kinh doanh: `leads`, `lead_interests` (+`post_id`)
+- Kinh doanh: `leads`, `lead_interests` (+`post_id`), `lead_activities` (nhật ký liên hệ)
+- Hồ sơ du học (v1.1): `dossier_statuses`, `dossiers`, `dossier_events`, `dossier_code_counters`, `document_types`, `document_requirements`, `dossier_documents`, `dossier_files`, `email_templates`, `email_outbox`
+- Gói dịch vụ (v1.1): `service_package_translations.footnote`
 - Cẩm nang (v1.0): `posts`, `post_translations` (nội dung dạng JSON của trình soạn thảo), `post_stages` (chặng + chặng chính), `post_schools`, `post_revisions` (bản sửa của bài đã đăng chờ duyệt), `post_categories` (+`post_category_translations`), `post_feedback`, `saved_posts`; `profiles` thêm `nickname`, `author_title`, `years_experience`, `avatar_url`; `dossier_statuses.guide_post_id`
 - Thống kê: `analytics_events`
 
@@ -345,4 +362,5 @@ Không còn câu hỏi chặn việc chốt. Các mục 🟡 còn lại là đ�
 | 0.7 | 02/12/2026 | Khách + Ngọc | Áp logo NKO thật; đổi theme sang sáng, nhẹ, tươi theo màu logo (xanh trời `#4FA8D5`, xanh lá `#8DC63F`, navy `#12305A`), bỏ các khối nền tối. Mockup + skill `nko-ui-design-system` cập nhật |
 | 0.8 | 02/12/2026 | Ngọc + Claude | Theme xanh đậm hơn một bậc nhưng vẫn thoáng: xanh chủ đạo `#1E7BBF` (nút chữ trắng đạt AA), topbar navy mảnh, dải số liệu xanh đậm, hover/focus rõ hơn. Mockup + skill `nko-ui-design-system` cập nhật |
 | 1.0 | 06/12/2026 | Ngọc chốt + Claude | Thêm **Cẩm nang** vào v1 (§2.9, CMS §3.1, section trang chủ §2.2, menu §2.1) theo spec + `docs/mockup-v3-cam-nang.html` đã duyệt: 6 chặng hard-code (không tuyến), 4 loại bài, luồng duyệt super_admin, nickname tác giả, VI bắt buộc/KO-EN tuỳ chọn, Tiptap cho trình soạn thảo |
+| 1.1 | 07/12/2026 | Ngọc chốt + Claude | Ghi nhận **Hồ sơ du học** vào v1 (§2.10, CMS Lead 6 trạng thái + Tạo hồ sơ, Hồ sơ du học, Cấu hình trạng thái, Thư viện giấy tờ, dashboard tab Tư vấn & hồ sơ — chốt 05/12/2026, đã code); dòng mô tả dưới nút gói dịch vụ sửa được trong CMS; 🟡 trang chủ thay khối "Về NKO" bằng khối chọn gói 2 lộ trình + trang Về chúng tôi (chờ duyệt mockup); ❓ quên mật khẩu/OTP và màn cấu hình website: v1 hay v2 |
 | 0.9 | 02/12/2026 | Khách + Ngọc chốt | Khách chọn mockup **v1.3.0 "Đêm Seoul"** (than/giấy/đồng, Noto Serif Display + Noto Sans) làm giao diện v1; **chốt tài liệu, bắt đầu code**. Skill `nko-ui-design-system` cập nhật token. Không đổi phạm vi chức năng |

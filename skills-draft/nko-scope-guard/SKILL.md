@@ -17,7 +17,9 @@ Scope guard đi cùng `nko-clean-architecture`: **làm đúng thứ cần làm**
 `MASTER_PROMPT.md` chưa có `Trạng thái: ĐÃ CHỐT` → chỉ làm tài liệu/mockup, không viết code ứng dụng.
 
 ## Ngoài phạm vi v1 (đã ghi ở `docs/DE_XUAT_V2.md`)
-Chi phí & công cụ tính chi phí · Học bổng · Câu chuyện · Cẩm nang/blog · Trợ lý AI (kể cả nút) · Quiz cơ hội đỗ · Giá gói dịch vụ · Quên mật khẩu/SMTP · Module Cấu hình website (v1 hard-code) · Quản lý hồ sơ du học, upload giấy tờ · Đăng nhập Facebook/Zalo/KakaoTalk · Xuất CSV · Thanh toán · Tư vấn theo IP · Email thông báo.
+Chi phí & công cụ tính chi phí · Testimonial (ảnh/video) · Trợ lý AI (kể cả nút) · Quiz cơ hội đỗ · Giá gói dịch vụ · Quên mật khẩu / OTP email · Module Cấu hình website (v1 hard-code) · Đăng nhập Facebook/Zalo/KakaoTalk · Xuất CSV · Thanh toán · Tư vấn theo IP · Email thông báo ngoài email trạng thái hồ sơ · Cẩm nang mở rộng (bình luận, thích, trang tác giả, series, newsletter, tìm kiếm toàn văn) · Phụ huynh xem hồ sơ, sổ giữ giấy tờ gốc.
+
+Đã vào v1 (được code theo MASTER_PROMPT): **Cẩm nang** v1.0 (§2.9, Học bổng/Câu chuyện là loại bài) · **Hồ sơ du học** v1.1 (§2.10, CMS Lead 6 trạng thái, Hồ sơ du học, Cấu hình hồ sơ; email trạng thái tiếng Việt qua SMTP). Mục 🟡 trong MASTER_PROMPT = chờ duyệt, chưa code.
 
 ## Trước mỗi task, tự kiểm tra
 1. Task ứng với mục nào trong MASTER_PROMPT? Ghi rõ (vd "§2.5 bộ lọc Khu vực").

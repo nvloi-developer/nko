@@ -128,4 +128,4 @@ frontend/src/
 - `sitemap.ts` (gồm trang chi tiết trường, 3 ngôn ngữ), `robots.ts` (chặn `/admin`, `/api`, `/tai-khoan`, `/truong-yeu-thich`, `/so-sanh-truong`). Môi trường chưa chính thức → `noindex`.
 
 ## 11. Không làm ở v1
-Chi phí/tính phí, học bổng, câu chuyện, cẩm nang/blog, trợ lý AI (kể cả nút), quiz, giá gói, thanh toán, quên mật khẩu, đăng nhập Facebook/Zalo/Kakao, upload hồ sơ — trừ khi MASTER_PROMPT cập nhật.
+Chi phí/tính phí, testimonial, trợ lý AI (kể cả nút), quiz, giá gói, thanh toán, quên mật khẩu, đăng nhập Facebook/Zalo/Kakao — trừ khi MASTER_PROMPT cập nhật. (Cẩm nang v1.0 và Hồ sơ du học / upload giấy tờ v1.1 đã vào v1.)
