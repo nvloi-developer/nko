@@ -39,6 +39,7 @@
 | `instruction_language` | `KOREAN`, `ENGLISH`, `KOREAN_ENGLISH` |
 | `visa_type` | `D4`, `D2` |
 | `lead_status` | (v1.1) `NEW` Mới, `CONTACTING` Đang liên hệ, `CONSULTED` Đã tư vấn, `CONSIDERING` Đang cân nhắc, `NURTURE` Chăm sóc dài hạn, `LOST` Không thành, `CONVERTED` Đã tạo hồ sơ (chỉ đặt qua "Tạo hồ sơ") |
+| `lead_activity_type` | (v1.1) `CREATED`, `CALL`, `ZALO`, `MEETING`, `EMAIL`, `NOTE`, `STATUS_CHANGE`, `ASSIGN`, `CONVERTED` — loại dòng trong `lead_activities` |
 | `lead_source` | `HOME_HERO`, `SERVICE_PACKAGE`, `SCHOOL_DETAIL`, `SCHOOL_COMPARE`, `BLOG_POST` (v1.0); nhập tay (v1.1): `HOTLINE`, `WALK_IN`, `REFERRAL`, `FACEBOOK`, `ZALO`, `OTHER` |
 | Hồ sơ du học (v1.1) | `dossier_phase` A–G · `dossier_status_kind` · `dossier_event_type` · `document_requirement` · `dossier_document_status` · `email_outbox_status` — xem §4.9 |
 | Cẩm nang (v1.0) | `post_status`, `post_revision_status` — xem §4.8 |
@@ -130,7 +131,7 @@ analytics_events (độc lập, append-only)
 | action | audit_action | |
 | resource | text | trùng `permissions.resource` hoặc `admin`, `permission`, `auth` |
 | resource_id | text | id bản ghi bị tác động |
-| summary | text | mô tả ngắn, vd "Đổi trạng thái lead NEW → CONTACTED" |
+| summary | text | mô tả ngắn, vd "Đổi trạng thái lead NEW → CONTACTING" |
 | changes | jsonb | `{ before: {...}, after: {...} }` — chỉ các field thay đổi; **không** lưu mật khẩu/token |
 | ip_address | inet | |
 | user_agent | text | |
@@ -352,7 +353,7 @@ Cột thêm: `profiles.nickname / author_title / years_experience / avatar_url` 
 
 ## 5. Seed dữ liệu
 - `permissions`: từ constants `PERMISSIONS` (idempotent upsert).
-- `regions`: 5 khu vực + bản dịch VI/KO/EN.
+- `regions`: 13 khu vực (Seoul, Gyeonggi, Daegu, Busan, Incheon, Daejeon, Gwangju, Ulsan, Gangwon, Chungcheong, Jeolla, Jeju, Tỉnh khác) + bản dịch VI/KO/EN.
 - `majors`: danh mục ngành mẫu (chờ khách cung cấp danh mục thật).
 - `service_packages`: 6 gói theo MASTER_PROMPT §2.3–2.4 (bản `vi`; `ko`/`en` chờ bản dịch).
 - `schools`: trường **mẫu, tên có tiền tố `[Mẫu]`** đủ field để demo trang chi tiết, cho tới khi có dữ liệu thật (`SEED_DEMO_DATA=true`: 74 trường, nhân viên, học viên, lead, hồ sơ, bài Cẩm nang, số liệu truy cập 90 ngày — chi tiết `docs/HUONG_DAN_SU_DUNG.md` mục 5; `false`: 14 trường tối thiểu cho test).

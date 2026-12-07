@@ -10,6 +10,7 @@
 
 ## Quy tắc
 - Mã ngành dạng kebab-case, mã khu vực dạng VIET_HOA.
+- Seed 28 ngành và 13 khu vực (Seoul, Gyeonggi, Daegu, Busan, Incheon, Daejeon, Gwangju, Ulsan, Gangwon, Chungcheong, Jeolla, Jeju, Tỉnh khác); bộ lọc Tìm trường lấy khu vực đang bật từ bảng này.
 - Không xoá được khi còn trường/chương trình dùng (tắt "hoạt động" thay vì xoá).
 
 ## API (backend `/api/v1`)

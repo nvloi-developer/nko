@@ -53,7 +53,7 @@ Theo `DATABASE_DESIGN.md` từng bảng. Thêm index mới phải kèm lý do (q
 - Dev: `npx prisma migrate dev --name <ten_mo_ta>`. Production: `npx prisma migrate deploy` chạy tay trên VPS trước khi `pm2 reload` (xem `nko-deployment`).
 - Thứ Prisma chưa hỗ trợ (generated column, trigram index, check, trigger, RLS, revoke) → `--create-only` rồi viết SQL bổ sung.
 - Không sửa migration đã merge. Migration phá huỷ dữ liệu → Ngọc duyệt.
-- Seed (`prisma/seed.ts`, idempotent): permissions từ constants, 5 khu vực + bản dịch, ngành mẫu, 6 gói dịch vụ, 8–12 trường `[Mẫu]` đủ field trang chi tiết, 3 tài khoản demo từ env `SEED_*`.
+- Seed (`prisma/seed.ts`, idempotent): permissions từ constants, 13 khu vực + bản dịch, 28 ngành mẫu, 6 gói dịch vụ, trường `[Mẫu]` (`SEED_DEMO_DATA=true`: 74 trường + dữ liệu demo đầy đủ; `false`: 14 trường cho test), trạng thái/giấy tờ hồ sơ, loại bài + bài Cẩm nang mẫu, 3 tài khoản demo từ env `SEED_*`. Code seed ở `prisma/seed/{lib,data,steps}`.
 
 ## 9. Supabase Free — lưu ý
 Project tạm dừng sau 7 ngày không hoạt động (mở lại trước buổi demo); 500MB DB, 1GB storage; không backup dài hạn → `pg_dump` trước thay đổi lớn và trước khi chuyển production.

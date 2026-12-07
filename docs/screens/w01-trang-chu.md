@@ -2,30 +2,33 @@
 
 - **Đường dẫn:** `/` (`/ko`, `/en`)
 - **Quyền:** Công khai
-- **Mục đích:** Giới thiệu nko, dẫn khách tới Tìm trường, Gói dịch vụ và form Nhận tư vấn.
+- **Mục đích:** Giới thiệu nko, dẫn khách tới Gói dịch vụ, Tìm trường, Cẩm nang và form Nhận tư vấn.
 
 ## Thành phần
-- Hero: tiêu đề, ô tìm nhanh trường, nút Nhận tư vấn (mở dialog form).
-- Giới thiệu nko.
+- Hero: tiêu đề, nút "Nhận tư vấn" (cuộn xuống khối form tư vấn và đặt con trỏ vào ô đầu tiên), nút "Tìm trường", 4 con số (giá trị lấy từ Cấu hình website).
+- Khối chọn gói (v1.2): 2 nút lộ trình *Du học từ Việt Nam* / *Lên chuyên ngành tại Hàn*, bấm nút nào hiện gói của lộ trình đó; thẻ gói luôn căn giữa.
 - Khối form tư vấn (nguồn `HOME_HERO`).
-- Trường nổi bật: tối đa 6 trường theo thứ tự CMS đặt.
-- Các bước du học.
-- Gói dịch vụ tuyến "Du học từ VN".
-- Dải số liệu, CTA cuối trang.
+- Trường nổi bật: ô tìm nhanh trường + tối đa 6 trường theo thứ tự CMS đặt + nút "Tìm kiếm nâng cao".
+- Quy trình 5 bước.
+- Hành trình du học 6 chặng (Cẩm nang, v1.0): bấm ga đổi bài tại chỗ; ẩn cả khối khi Cẩm nang dưới 3 bài.
+- Dải số liệu (4 con số từ Cấu hình website), CTA cuối trang.
 
 ## Quy tắc
-- Dữ liệu trường/gói lấy phía server, cache 1 giờ, CMS sửa là làm mới ngay (revalidate tag).
-- Không hiện giá gói ở v1.
+- Dữ liệu trường/gói/bài/cấu hình lấy phía server, CMS sửa là làm mới ngay (revalidate tag).
+- Không hiện giá gói ở v1. Nội dung "Về NKO" nằm ở trang Về chúng tôi (không lặp ở trang chủ); Quy trình 5 bước và dải số liệu chỉ ở trang chủ.
 - Ghi sự kiện PAGE_VIEW cho Dashboard (bỏ qua bot và /admin).
 
 ## API (backend `/api/v1`)
 - `GET /public/schools/featured`
-- `GET /public/service-packages?track=STUDY_FROM_VN`
+- `GET /public/service-packages?track=STUDY_FROM_VN|MAJOR_IN_KR`
+- `GET /public/posts/journey`
+- `GET /public/site-settings`
 - `POST /public/leads`
 - `POST /public/analytics/events`
 
 ## Mã nguồn
 - `frontend/src/app/[locale]/(site)/page.tsx`
 - `frontend/src/features/home/`
-- `frontend/src/features/schools/ui/school-quick-search.tsx`
+- `frontend/src/features/service-packages/ui/package-chooser.tsx`
+- `frontend/src/features/posts/ui/home-journey.tsx`
 - `frontend/src/features/leads/`

@@ -8,8 +8,11 @@
 1. `MASTER_PROMPT.md` (v1.2) — phạm vi v1, stack, vai trò. Chốt 02/12/2026, thêm Cẩm nang (v1.0, 06/12), Hồ sơ du học (v1.1, chốt 05/12), Cấu hình website + khối chọn gói trang chủ + trang Về chúng tôi (v1.2, 07/12) → được viết code theo đúng phạm vi. Mục 🟡 là chờ Ngọc duyệt: **chưa code**.
    - Giao diện: `docs/mockup-v1.3.0.html` (desktop) + `docs/mockup-v1.3.0-mobile.html` (mobile), mẫu "Đêm Seoul" — mỗi file đủ mọi màn website + CMS. Bo góc mềm 12/8/6px (từ Hồ sơ du học, `radius.css`).
    - Cẩm nang (v1.0): `docs/mockup-v3-cam-nang.html` (website + CMS, desktop + điện thoại).
-   - Hồ sơ du học (v1.1): mockup v2 Hồ sơ (file trong project files `nko-drafts/docs/mockup-v2-ho-so.html`, chưa có trong repo).
+   - Hồ sơ du học (v1.1): `docs/mockup-v2-ho-so.html`.
+   - v1.2 (trang chủ khối chọn gói, Về chúng tôi, Cấu hình website): mockup duyệt dạng artifact — trang chủ v4 https://claude.ai/artifact/JwehXJwDaXxnwZTmDnuVMp, Cấu hình https://claude.ai/artifact/TxPXLhAtUXChvJjd6G5G7Q; bản đã code xem trong `docs/mockupv1-final.html`.
    - Backlog v2: `docs/DE_XUAT_V2.md`. Thiết kế DB: `docs/DATABASE_DESIGN.md` (v1.2).
+   - Tài liệu từng màn: `docs/screens/` (đường dẫn, quyền, quy tắc, API, mã nguồn) — sửa màn nào thì cập nhật file của màn đó.
+   - Ảnh chụp thật bản đã code: `docs/mockupv1-final.html` (dựng lại bằng script trong project files `nko-final/src/`).
 2. Hai skill áp dụng cho MỌI task:
    - `nko-scope-guard` — làm đúng phạm vi.
    - `nko-clean-architecture` — làm đúng kiến trúc (Clean Architecture, SOLID, ACID, tái sử dụng).
@@ -39,7 +42,7 @@
 nko/
 ├─ frontend/   # Next.js: website nko.vn + CMS /admin
 ├─ backend/    # NestJS: /api/v1/public/*, /api/v1/admin/*
-├─ docs/       # mockup-v1.3.0 (desktop + mobile), DATABASE_DESIGN, DE_XUAT_V2, HUONG_DAN_SU_DUNG, ADR
+├─ docs/       # mockup-v1.3.0 (desktop + mobile), mockup-v3-cam-nang, mockupv1-final (ảnh chụp bản đã code), screens/ (tài liệu từng màn), DATABASE_DESIGN, DE_XUAT_V2, HUONG_DAN_SU_DUNG
 ├─ skills-draft/   # chuyển vào .claude/skills/ khi chốt
 ├─ ecosystem.config.js   # pm2
 ├─ CLAUDE.md · MASTER_PROMPT.md

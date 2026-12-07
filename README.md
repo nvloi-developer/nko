@@ -1,16 +1,18 @@
 # NKO — Website tư vấn du học Hàn Quốc (nko.vn)
 
-> Giai đoạn hiện tại: tài liệu đã chốt (v0.9), khách chọn mockup v1.3.0 → **đã code xong v1, chạy được trên máy local**.
+> Giai đoạn hiện tại: tài liệu v1.2 (07/12/2026: v1 + Cẩm nang + Hồ sơ du học + Cấu hình website), giao diện mockup v1.3.0 → **đã code xong, chạy được trên máy local**.
 
 | Tài liệu | Nội dung |
 |---|---|
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) | Phạm vi v1, stack, nguyên tắc (nguồn sự thật) |
 | [CLAUDE.md](CLAUDE.md) | Điểm vào cho AI, bảng skill theo mảng |
 | [docs/HUONG_DAN_SU_DUNG.md](docs/HUONG_DAN_SU_DUNG.md) | **Cài đặt & chạy local**, cấu hình Supabase, **tài khoản demo**, cách dùng website + CMS |
-| [docs/screens/](docs/screens/README.md) | Tài liệu từng màn hình (10 màn website + 12 màn CMS): quyền, quy tắc, API, mã nguồn |
+| [docs/screens/](docs/screens/README.md) | Tài liệu từng màn hình (12 nhóm màn website + 18 nhóm màn CMS): quyền, quy tắc, API, mã nguồn |
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | Thiết kế cơ sở dữ liệu |
 | [docs/DE_XUAT_V2.md](docs/DE_XUAT_V2.md) | Backlog v2 |
 | [docs/mockup-v1.3.0.html](docs/mockup-v1.3.0.html) · [docs/mockup-v1.3.0-mobile.html](docs/mockup-v1.3.0-mobile.html) | Mockup v1.3.0 "Đêm Seoul" (desktop · mobile) — nguồn giao diện |
+| [docs/mockup-v3-cam-nang.html](docs/mockup-v3-cam-nang.html) | Mockup Cẩm nang (website + CMS) |
+| [docs/mockupv1-final.html](docs/mockupv1-final.html) | Ảnh chụp thật mọi màn của bản đã code (07/12/2026), đặt cạnh mockup đã duyệt |
 | `skills-draft/` | 11 skill quy tắc (chuyển vào `.claude/skills/` khi chốt) |
 
 ## Mã nguồn

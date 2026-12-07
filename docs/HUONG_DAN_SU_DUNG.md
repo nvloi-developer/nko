@@ -83,9 +83,9 @@ Seed tạo sẵn:
 | Gói dịch vụ | 6 gói (2 lộ trình) |
 | Trường | 74 trường: 71 đã đăng (6 trường nổi bật), 2 nháp, 1 lưu trữ · ~550 chương trình học · ~190 học bổng · ~340 ảnh |
 | Tài khoản | 3 tài khoản demo (mục 7) · 5 nhân viên với quyền khác nhau (1 đã khoá) · 150 học viên |
-| Hoạt động | ~440 lượt yêu thích trường · 450 lead (từ website và nhập tay) kèm người phụ trách, nhật ký liên hệ · ~1.250 dòng nhật ký thao tác · ~95.000 lượt truy cập trong 90 ngày (dashboard có số liệu ngay) |
+| Hoạt động | ~440 lượt yêu thích trường · 450 lead (từ website và nhập tay) kèm người phụ trách, nhật ký liên hệ · ~1.500 dòng nhật ký thao tác · ~95.000 lượt truy cập trong 90 ngày (dashboard có số liệu ngay) |
 | Hồ sơ du học | 24 trạng thái (2 lộ trình) · 15 loại giấy tờ + bộ giấy tờ theo lộ trình × bậc học · 3 mẫu email cờ/lối thoát · hồ sơ mẫu cho các lead đã "Tạo hồ sơ" (có cuộc gọi, email, giấy tờ, cờ, vài hồ sơ bị từ chối / trượt visa / đã rút). `student@nko.vn` có sẵn 1 hồ sơ để xem trên website. |
-| Cẩm nang | 4 loại bài (Hướng dẫn, Học bổng, Chi phí, Câu chuyện học viên) · 21 bài mẫu của 5 tác giả (có nickname, vai trò, số năm kinh nghiệm): 17 đã đăng (5 bài ghim, 8 bài có bản KO/EN, 1 bài đang có bản sửa chờ duyệt), 1 nháp, 1 chờ duyệt, 1 bị trả lại, 1 hẹn giờ · bài hướng dẫn gắn sẵn cho 6 trạng thái hồ sơ |
+| Cẩm nang | 4 loại bài (Hướng dẫn, Học bổng, Chi phí, Câu chuyện học viên) · 20 bài mẫu của 5 tác giả (có nickname, vai trò, số năm kinh nghiệm): 16 đã đăng (5 bài ghim, 2 bài có bản KO/EN, 1 bài đang có bản sửa chờ duyệt), 1 nháp, 1 chờ duyệt, 1 bị trả lại, 1 hẹn giờ · bài hướng dẫn gắn sẵn cho 7 trạng thái hồ sơ |
 
 - Tên trường thật nhưng **mọi con số (học phí, học bổng, số SV…) là dữ liệu mẫu**, nên tên trường có tiền tố "[Mẫu]".
 - Seed chạy lại nhiều lần được, không nhân đôi: trường được cập nhật theo slug; lead, nhật ký và số liệu truy cập do seed tạo sẽ được thay mới (ngày tháng tính lại theo hôm nay). Dữ liệu Ngọc tự nhập trong CMS hoặc khách gửi trên website **không bị đụng tới**. Mật khẩu tài khoản demo được đặt lại về giá trị trong `.env`.

@@ -9,6 +9,8 @@
 - Dải số liệu nhanh: học phí từ, TOPIK, số SV, SV quốc tế, KTX, kỳ nhập học.
 - Tab: Tổng quan · Chương trình · Tuyển sinh · Học bổng · KTX & chi phí · Ảnh · Vị trí · Trường tương tự (tab không có dữ liệu thì ẩn).
 - Cột phải: form tư vấn (nguồn `SCHOOL_DETAIL`); mobile: nút CTA dính đáy.
+- Khối "Bài viết liên quan" (v1.0): bài Cẩm nang đã gắn trường này; không có bài thì ẩn.
+- Logo chữ khi trường chưa có logo: theo `schoolInitials` (Yonsei → YS).
 
 ## Quy tắc
 - Tab là tab thật (không phải anchor), tab đang mở nằm trên URL `?tab=`.

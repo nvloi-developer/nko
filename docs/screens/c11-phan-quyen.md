@@ -6,6 +6,8 @@
 
 ## Thành phần
 - Hàng = màn, cột = Xem/Thêm/Sửa/Xoá/Xuất; ô "Tất cả" theo hàng và theo cột.
+- 11 hàng, 35 quyền: Dashboard (xem) · Trường · Ngành · Khu vực · Gói dịch vụ · Bài viết Cẩm nang (xem/thêm/sửa/xoá) · Lead (xem/thêm/sửa/xuất) · Hồ sơ du học (xem/thêm/sửa/xuất) · Học viên (xem/sửa/xuất) · Nhật ký (xem) · Cấu hình website (xem/sửa).
+- Các màn chỉ super_admin (Quản trị viên, Phân quyền, Trạng thái hồ sơ, Thư viện giấy tờ, Loại bài) không có trong ma trận.
 
 ## Quy tắc
 - Tick quyền bất kỳ tự tick Xem; bỏ Xem bỏ cả hàng.

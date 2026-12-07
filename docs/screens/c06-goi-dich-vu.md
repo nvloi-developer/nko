@@ -6,11 +6,12 @@
 
 ## Thành phần
 - Chọn tuyến; bảng gói với ↑↓ đổi thứ tự, bật/tắt Nổi bật & Hiển thị.
-- Dialog: mã, tuyến, tên/phụ đề/nhãn 3 ngôn ngữ, quyền lợi kéo thả.
+- Hộp thoại (dialog giữa màn) thêm/sửa: mã, tuyến, tên/phụ đề/nhãn 3 ngôn ngữ, quyền lợi kéo thả, dòng mô tả dưới nút (v1.1, để trống = ẩn).
 
 ## Quy tắc
 - Không có giá ở v1.
 - Lead cũ vẫn giữ tên gói khi gói bị xoá.
+- Lưu là làm mới trang chủ và trang gói (revalidate tag).
 
 ## API (backend `/api/v1`)
 - `/admin/service-packages` (CRUD)
