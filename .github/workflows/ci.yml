@@ -27,7 +27,7 @@ jobs:
       NEXT_PUBLIC_SUPABASE_URL: https://absznrhccpzpcpekbirz.supabase.co
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Cj3Z4GSFv93essrtqFoikw_LwtumyuD
       API_INTERNAL_URL: http://127.0.0.1:4000
-      REVALIDATE_SECRET: ci-only
+      REVALIDATE_SECRET: ci-only-revalidate-secret # >= 8 chars (server-env schema)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
