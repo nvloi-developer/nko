@@ -9,7 +9,7 @@
 - Trang bài: thanh tiến độ đọc, Quay lại, breadcrumb theo chặng + tuyến mini, tác giả (nickname), Trả lời nhanh, mục lục từ H2, khối chèn (checklist, bảng chi phí ₩→VND, Kinh nghiệm NKO, thẻ trường, học bổng đếm ngược, FAQ, ảnh, YouTube, bảng), Lưu / Chia sẻ / cỡ chữ, "Bài này có hữu ích?", thẻ tác giả + "Hỏi {nickname}", Ga tiếp theo, Cùng loại bài.
 
 ## Quy tắc
-- 6 chặng hard-code: 1 Tìm hiểu & chọn trường · 2 Chuẩn bị hồ sơ · 3 Visa & nhập cảnh · 4 Những ngày đầu ở Hàn · 5 Học tập & lên chuyên ngành · 6 Làm thêm, tốt nghiệp & sau du học. Nhãn ngắn trên tuyến tàu: Chọn trường · Hồ sơ · Visa · Ngày đầu · Học tập · Sau du học.
+- 6 chặng hard-code: 1 Tìm hiểu & chọn trường · 2 Chuẩn bị hồ sơ · 3 Visa & nhập cảnh · 4 Những ngày đầu ở Hàn · 5 Học tập & lên chuyên ngành · 6 Làm thêm, tốt nghiệp & sau du học. Nhãn ngắn trên tuyến tàu: Chọn trường · Hồ sơ · Visa · Ngày đầu · Lên chuyên ngành · Sau du học (ga 5 theo mockup — Ngọc chốt 07/12/2026).
 - Bài không có bản dịch ở ngôn ngữ đang xem thì ẩn (không fallback). Chỉ bài Đã đăng mới hiện.
 - Form từ bài: nguồn `BLOG_POST`, ghi `post_id` vào lịch sử quan tâm.
 

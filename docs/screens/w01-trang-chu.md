@@ -5,7 +5,7 @@
 - **Mục đích:** Giới thiệu nko, dẫn khách tới Gói dịch vụ, Tìm trường, Cẩm nang và form Nhận tư vấn.
 
 ## Thành phần
-- Hero: tiêu đề, nút "Nhận tư vấn" (cuộn xuống khối form tư vấn và đặt con trỏ vào ô đầu tiên), nút "Tìm trường", 4 con số (giá trị lấy từ Cấu hình website).
+- Hero: tiêu đề, nút "Nhận tư vấn" (cuộn xuống khối form tư vấn và đặt con trỏ vào ô đầu tiên — không mở dialog vì form đã có trên trang; Ngọc chốt 07/12/2026), nút "Tìm trường", 4 con số (giá trị lấy từ Cấu hình website).
 - Khối chọn gói (v1.2): 2 nút lộ trình *Du học từ Việt Nam* / *Lên chuyên ngành tại Hàn*, bấm nút nào hiện gói của lộ trình đó; thẻ gói luôn căn giữa.
 - Khối form tư vấn (nguồn `HOME_HERO`).
 - Trường nổi bật: ô tìm nhanh trường + tối đa 6 trường theo thứ tự CMS đặt + nút "Tìm kiếm nâng cao".

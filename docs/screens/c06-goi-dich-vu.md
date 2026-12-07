@@ -6,7 +6,7 @@
 
 ## Thành phần
 - Chọn tuyến; bảng gói với ↑↓ đổi thứ tự, bật/tắt Nổi bật & Hiển thị.
-- Hộp thoại (dialog giữa màn) thêm/sửa: mã, tuyến, tên/phụ đề/nhãn 3 ngôn ngữ, quyền lợi kéo thả, dòng mô tả dưới nút (v1.1, để trống = ẩn).
+- Hộp thoại (dialog giữa màn, không dùng drawer như mockup — Ngọc chốt 07/12/2026) thêm/sửa: mã, tuyến, tên/phụ đề/nhãn 3 ngôn ngữ, quyền lợi kéo thả, dòng mô tả dưới nút (v1.1, để trống = ẩn).
 
 ## Quy tắc
 - Không có giá ở v1.
