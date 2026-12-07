@@ -22,7 +22,7 @@ export async function uploadPrivateFile(
   const meta = { fileName: file.name, contentType: file.type, size: file.size };
   try {
     const { data } = await browserApi<{ path: string; token: string }>(routes.sign, { method: 'POST', body: meta });
-    const { error } = await getSupabaseBrowser().storage.from(STORAGE_BUCKET_DOSSIER_FILES).uploadToSignedUrl(data.path, data.token, file, { contentType: file.type });
+    const { error } = await (await getSupabaseBrowser()).storage.from(STORAGE_BUCKET_DOSSIER_FILES).uploadToSignedUrl(data.path, data.token, file, { contentType: file.type });
     if (error) return { error: 'uploadFailed' };
     await browserApi(routes.confirm, { method: routes.confirmMethod ?? 'POST', body: routes.nameOnly ? { path: data.path, fileName: file.name } : { ...meta, path: data.path } });
     return { ok: true };

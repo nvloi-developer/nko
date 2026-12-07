@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { RATE_LIMITS } from './shared/domain/constants/limits';
+import { isLoopbackAddress } from './shared/presentation/loopback';
 import { CoreModule } from './shared/infrastructure/core.module';
 import { AuthGuard } from './shared/presentation/guards/auth.guard';
 import { DomainErrorFilter } from './shared/presentation/filters/domain-error.filter';
@@ -23,7 +24,15 @@ import { HealthModule } from './modules/health/health.module';
 @Module({
   imports: [
     CoreModule,
-    ThrottlerModule.forRoot([{ ttl: RATE_LIMITS.DEFAULT.ttlMs, limit: RATE_LIMITS.DEFAULT.limit }]),
+    ThrottlerModule.forRoot({
+      throttlers: [{ ttl: RATE_LIMITS.DEFAULT.ttlMs, limit: RATE_LIMITS.DEFAULT.limit }],
+      // Reads from our own Next.js server (server-side rendering) come from loopback with no visitor address and
+      // must not use up one shared quota. Writes (lead form, feedback, analytics) are always limited.
+      skipIf: (ctx) => {
+        const req = ctx.switchToHttp().getRequest<{ method: string; ip?: string }>();
+        return req.method === 'GET' && isLoopbackAddress(req.ip);
+      },
+    }),
     PermissionsModule,
     CatalogModule,
     SchoolsModule,

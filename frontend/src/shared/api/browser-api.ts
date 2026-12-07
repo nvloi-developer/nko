@@ -5,7 +5,7 @@ import { request, requestBlob, type RequestOptions } from './http';
 const BASE = '/api/v1';
 
 async function currentToken(): Promise<string | null> {
-  const { data } = await getSupabaseBrowser().auth.getSession();
+  const { data } = await (await getSupabaseBrowser()).auth.getSession();
   return data.session?.access_token ?? null;
 }
 

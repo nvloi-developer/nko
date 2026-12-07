@@ -4,13 +4,13 @@ import { IsIn, IsInt, IsString, Max, MaxLength, Min } from 'class-validator';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { STORAGE_BUCKET_PUBLIC_MEDIA, UPLOAD_ALLOWED_TYPES, UPLOAD_MAX_BYTES } from '../../shared/domain/constants/limits';
-import { PERMISSIONS } from '../../shared/domain/constants/permissions';
-import { RequirePermission } from '../../shared/presentation/decorators/auth.decorators';
+import { AdminAuthenticated } from '../../shared/presentation/decorators/auth.decorators';
 import { ok } from '../../shared/presentation/response';
 import { APP_ENV, AppEnv } from '../../shared/infrastructure/config/env';
 
-// Images for schools (logo, cover, gallery). The browser uploads straight to Supabase Storage with a signed URL
-// so files never pass through the API. Only users who can write schools may request one.
+// CMS images: school logo/cover/gallery, post covers and author avatars. The browser uploads straight to Supabase
+// Storage with a signed URL so files never pass through the API. Any signed-in admin may request one, because every
+// admin edits their own author profile (MASTER_PROMPT §3.1); the bucket itself limits type and size.
 
 class SignedUploadRequest {
   @ApiProperty() @IsString() @MaxLength(200) fileName: string;
@@ -27,7 +27,7 @@ export class StorageUploadService {
 
   async createSignedUpload(fileName: string) {
     const ext = (fileName.split('.').pop() ?? 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
-    const path = `schools/${new Date().toISOString().slice(0, 7)}/${randomUUID()}.${ext}`;
+    const path = `media/${new Date().toISOString().slice(0, 7)}/${randomUUID()}.${ext}`;
     const { data, error } = await this.client.storage.from(STORAGE_BUCKET_PUBLIC_MEDIA).createSignedUploadUrl(path);
     if (error || !data) throw new Error(`Storage signed URL failed: ${error?.message}`);
     const { data: pub } = this.client.storage.from(STORAGE_BUCKET_PUBLIC_MEDIA).getPublicUrl(path);
@@ -39,7 +39,7 @@ export class StorageUploadService {
 @Controller('admin/uploads')
 export class AdminUploadsController {
   constructor(private readonly storage: StorageUploadService) {}
-  @Post('signed-url') @RequirePermission(PERMISSIONS.SCHOOL_UPDATE)
+  @Post('signed-url') @AdminAuthenticated()
   async signedUrl(@Body() b: SignedUploadRequest) {
     return ok(await this.storage.createSignedUpload(b.fileName));
   }
