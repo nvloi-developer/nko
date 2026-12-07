@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { MapPin } from 'lucide-react';
 import { toLocale } from '@/shared/config/i18n';
 import { ROUTES } from '@/shared/constants/routes';
-import { formatNumber, initials } from '@/shared/lib/format';
+import { formatNumber, schoolInitials } from '@/shared/lib/format';
 import { LOCALE_INTL } from '@/shared/config/i18n';
 import { alternates, absoluteUrl, localizedPath } from '@/features/site/seo/alternates';
 import { BackButton } from '@/features/site/ui/back-button';
@@ -66,7 +66,7 @@ export default async function SchoolDetailPage({ params }: Props) {
         <div className="wrap dhero-top"><BackButton variant="hero" /></div>
         <div className="wrap">
           {/* eslint-disable-next-line @next/next/no-img-element -- CMS logo (often SVG), tiny, from Supabase Storage */}
-          <div className="dlogo">{s.logoUrl ? <img src={s.logoUrl} alt="" style={{ width: '70%', height: '70%', objectFit: 'contain' }} /> : initials(s.name)}</div>
+          <div className="dlogo">{s.logoUrl ? <img src={s.logoUrl} alt="" style={{ width: '70%', height: '70%', objectFit: 'contain' }} /> : schoolInitials(s.name)}</div>
           <div>
             <div className="row wrapf" style={{ gap: 6, marginBottom: 6 }}>
               <TierBadge tier={s.topTier} />

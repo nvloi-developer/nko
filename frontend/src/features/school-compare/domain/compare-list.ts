@@ -24,3 +24,12 @@ export const sanitizeCompare = (v: unknown, max = MAX_COMPARE_SCHOOLS): CompareI
 
 /** Hint key for the tray head (1 → pick one more, 2 → ready, 3 → full). */
 export const trayHintKey = (n: number): 'h1' | 'h2' | 'h3' => (n <= 1 ? 'h1' : n === 2 ? 'h2' : 'h3');
+
+/**
+ * Apply a name refresh fetched for `asked` ids: drop only asked schools that no longer exist,
+ * keep items added while the request was in flight (e.g. a shared compare link).
+ */
+export const applyRefreshedNames = (cur: CompareItem[], asked: ReadonlySet<string>, cards: { id: string; name: string }[]): CompareItem[] =>
+  cur
+    .filter((i) => !asked.has(i.id) || cards.some((c) => c.id === i.id))
+    .map((i) => ({ ...i, name: cards.find((c) => c.id === i.id)?.name ?? i.name }));

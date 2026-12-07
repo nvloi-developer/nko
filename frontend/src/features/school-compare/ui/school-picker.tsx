@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/button';
 import { ROUTES } from '@/shared/constants/routes';
 import { KEYWORD_DEBOUNCE_MS, MAX_COMPARE_SCHOOLS, MIN_COMPARE_SCHOOLS } from '@/shared/constants/limits';
 import { LOCALE_INTL, type Locale } from '@/shared/config/i18n';
-import { formatKrw, initials } from '@/shared/lib/format';
+import { formatKrw, schoolInitials } from '@/shared/lib/format';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { useFavorites } from '@/features/favorites/application/favorites-provider';
 import type { SchoolCard } from '@/features/schools/domain/school.types';
@@ -44,7 +44,7 @@ export function SchoolPicker() {
     const on = has(s.id);
     return (
       <div key={s.id} className={`pick-row ${on ? 'on' : ''}`}>
-        <span className="lg">{initials(s.name)}</span>
+        <span className="lg">{schoolInitials(s.name)}</span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <b>{s.name}</b>
           <div className="xs muted">{s.region.name}{s.topTier ? ` · ${tAll(`enums.topTier.${s.topTier}`)}` : ''}{s.minTuitionKrw != null ? ` · ${tAll('schoolCard.from')} ${formatKrw(s.minTuitionKrw, intl)}` : ''}</div>

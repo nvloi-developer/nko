@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, ChevronUp, Columns3, Plus, Trash2, X } from 'l
 import { Link, usePathname } from '@/i18n/navigation';
 import { ROUTES } from '@/shared/constants/routes';
 import { MAX_COMPARE_SCHOOLS, MIN_COMPARE_SCHOOLS } from '@/shared/constants/limits';
-import { initials } from '@/shared/lib/format';
+import { schoolInitials } from '@/shared/lib/format';
 import { NARROW_QUERY, useMediaQuery } from '@/shared/hooks/use-media-query';
 import { useCompare } from '../application/compare-provider';
 import { compareHref } from '../application/compare-href';
@@ -61,7 +61,7 @@ export function CompareTray() {
           {Array.from({ length: MAX_COMPARE_SCHOOLS }, (_, i) => items[i]).map((s, i) =>
             s ? (
               <div key={s.id} className="slot filled">
-                <span className="lg">{initials(s.name)}</span>
+                <span className="lg">{schoolInitials(s.name)}</span>
                 <span className="nm">{s.name}</span>
                 <button type="button" className="x" title={tc('remove')} aria-label={`${tc('remove')} ${s.name}`} onClick={() => remove(s.id)}><X className="i" aria-hidden /></button>
               </div>

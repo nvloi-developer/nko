@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/shared/constants/routes';
 import { MAX_COMPARE_SCHOOLS } from '@/shared/constants/limits';
 import { LOCALE_INTL, type Locale } from '@/shared/config/i18n';
-import { formatKrw, formatNumber, initials } from '@/shared/lib/format';
+import { formatKrw, formatNumber, schoolInitials } from '@/shared/lib/format';
 import { Button } from '@/shared/ui/button';
 import { FavoriteButton } from '@/features/favorites/ui/favorite-button';
 import { useLeadDialog } from '@/features/leads/application/lead-dialog-provider';
@@ -73,7 +73,7 @@ export function CompareTable({ columns, onlyDiff, onRemove, onAdd }: { columns: 
         {columns.map((c) => (
           <div key={c.school.id} className="cg-head" role="columnheader">
             <button type="button" className="cg-x" title={t('compare.remove')} aria-label={`${t('compare.remove')} ${c.school.name}`} onClick={() => onRemove(c.school.id)}><X className="i" aria-hidden /></button>
-            <div className="lg">{initials(c.school.name)}</div>
+            <div className="lg">{schoolInitials(c.school.name)}</div>
             <b>{c.school.name}</b>
             <span className="xs muted hide-m" lang="ko">{c.school.koreanName}</span>
             <Link className="xs bold hide-m" style={{ color: 'var(--brand-ink)' }} href={ROUTES.school(c.school.slug)}>{t('schoolCard.detail')} →</Link>

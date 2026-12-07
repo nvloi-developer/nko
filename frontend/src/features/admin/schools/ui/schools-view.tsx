@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 import { ADMIN_ROUTES } from '@/shared/constants/routes';
 import { CONTENT_STATUSES, TOP_TIERS } from '@/shared/constants/enums';
-import { formatDate, initials } from '@/shared/lib/format';
+import { formatDate, schoolInitials } from '@/shared/lib/format';
 import { Button } from '@/shared/ui/button';
 import { useToast } from '@/shared/ui/toast';
 import { useAdminMutation } from '@/features/admin/shared/application/use-admin-mutation';
@@ -64,7 +64,7 @@ export function SchoolsView() {
     {
       id: 'school', header: t('schools.colSchool'), cell: ({ row: { original: s } }) => (
         <div className="row">
-          <span className="cms-logo" aria-hidden>{initials(s.name)}</span>
+          <span className="cms-logo" aria-hidden>{schoolInitials(s.name)}</span>
           <div><b>{s.name}</b><div className="xs muted"><span lang="ko">{s.koreanName}</span> · /{s.slug}</div></div>
         </div>
       ),

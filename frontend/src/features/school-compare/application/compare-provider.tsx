@@ -5,7 +5,7 @@ import { useToast } from '@/shared/ui/toast';
 import { browserStorage } from '@/shared/lib/storage';
 import { STORAGE_KEYS } from '@/shared/constants/storage-keys';
 import { schoolBrowserRepository } from '@/features/schools/infrastructure/school.browser-repository';
-import { sanitizeCompare, toggleCompare, type CompareItem } from '../domain/compare-list';
+import { applyRefreshedNames, sanitizeCompare, toggleCompare, type CompareItem } from '../domain/compare-list';
 
 interface CompareValue {
   items: CompareItem[];
@@ -14,6 +14,8 @@ interface CompareValue {
   toggle: (item: CompareItem) => void;
   remove: (id: string) => void;
   clear: () => void;
+  /** Replace the whole list at once (shared compare link). */
+  replace: (list: CompareItem[]) => void;
   /** increments when the user tries a 4th school → tray shakes */
   shakeKey: number;
   minimized: boolean;
@@ -45,10 +47,11 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready || !items.length) return;
     let alive = true;
-    schoolBrowserRepository.cards(items.map((i) => i.id), locale).then((cards) => {
+    const asked = new Set(items.map((i) => i.id));
+    schoolBrowserRepository.cards([...asked], locale).then((cards) => {
       if (!alive) return;
       setItems((cur) => {
-        const next = cur.filter((i) => cards.some((c) => c.id === i.id)).map((i) => ({ ...i, name: cards.find((c) => c.id === i.id)?.name ?? i.name }));
+        const next = applyRefreshedNames(cur, asked, cards);
         browserStorage.set(STORAGE_KEYS.compare, next);
         return next;
       });
@@ -77,6 +80,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     toggle,
     remove: (id) => persist(items.filter((i) => i.id !== id)),
     clear: () => persist([]),
+    replace: (list) => persist(sanitizeCompare(list)),
     openPicker: () => setPickerOpen(true),
     closePicker: () => setPickerOpen(false),
   }), [items, ready, shakeKey, minimized, pickerOpen, toggle]);

@@ -24,7 +24,7 @@ export function CompareView({ urlSlugs, initialColumns, quickAdd }: { urlSlugs: 
   const t = useTranslations();
   const locale = useLocale();
   const toast = useToast();
-  const { items, ready, toggle, remove, clear, openPicker } = useCompare();
+  const { items, ready, toggle, remove, clear, replace, openPicker } = useCompare();
   const [onlyDiff, setOnlyDiff] = useState(false);
   const seeded = useRef(false);
 
@@ -35,7 +35,7 @@ export function CompareView({ urlSlugs, initialColumns, quickAdd }: { urlSlugs: 
     if (initialColumns.length >= MIN_COMPARE_SCHOOLS) {
       const fromUrl = initialColumns.map((c) => ({ id: c.school.id, slug: c.school.slug, name: c.school.name }));
       const same = fromUrl.length === items.length && fromUrl.every((s, i) => items[i]?.id === s.id);
-      if (!same) { clear(); fromUrl.slice(0, MAX_COMPARE_SCHOOLS).forEach((s) => toggle(s)); }
+      if (!same) replace(fromUrl);
     }
   }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 

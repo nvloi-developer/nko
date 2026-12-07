@@ -17,6 +17,35 @@ export const formatVndShort = (vnd: number, intlLocale: string): string =>
 export const initials = (name: string): string =>
   name.trim().split(/\s+/).slice(-2).map((w) => w[0]?.toUpperCase() ?? '').join('') || '?';
 
+/** Generic words in school names (VI/EN/KO-romanised) that never become part of the logo letters. */
+const SCHOOL_GENERIC = /(?<!\p{L})(đại học|trường|học viện|cao đẳng|viện|quốc gia|quốc lập|thành phố|ngoại ngữ|khkt|kỹ thuật|khoa học|công nghệ|nữ|university|college|institute|national|of|the|and|science|technology|women'?s|womans|foreign|studies)(?!\p{L})/giu;
+const VOWELS = 'aeiouáàảãạâấầẩẫậăắằẳẵặéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵ';
+
+/** Initial of the 2nd romanised syllable: Yonsei → s, Hanyang → y, Sejong → j, Kyunghee → h. */
+const secondSyllableInitial = (word: string): string => {
+  const w = word.toLowerCase();
+  let i = 1;
+  while (i < w.length && !VOWELS.includes(w[i]!)) i++; // onset (k, ky…)
+  while (i < w.length && VOWELS.includes(w[i]!)) i++; // first vowel group
+  let run = '';
+  while (i < w.length && !VOWELS.includes(w[i]!)) run += w[i++];
+  if (!run || i >= w.length) return w[1] ?? '';
+  if (run.length === 1) return run;
+  return run.startsWith('ng') && run.length > 2 ? run[2]! : run[1]!;
+};
+
+/**
+ * Logo letters for a school without a logo (mockup: Yonsei → YS, Kyung Hee → KH): drop generic words
+ * ("Đại học", "University"…) and tags like "[Mẫu]", then 2 words → first letters, 1 word → first letter + next syllable.
+ */
+export const schoolInitials = (name: string): string => {
+  const words = name.replace(/\[[^\]]*\]/g, ' ').replace(SCHOOL_GENERIC, ' ').split(/[\s\-–]+/).filter((w) => /\p{L}/u.test(w));
+  if (!words.length) return initials(name);
+  if (words.length >= 2) return (words[0]![0]! + words[1]![0]!).toUpperCase();
+  const w = words[0]!;
+  return (w[0]! + secondSyllableInitial(w)).toUpperCase();
+};
+
 const VN_TZ = 'Asia/Ho_Chi_Minh';
 /** 02/12/2026 14:05 in Vietnam time (CMS tables, audit log). */
 export const formatDateTime = (iso: string | Date, intlLocale = 'vi-VN'): string =>
