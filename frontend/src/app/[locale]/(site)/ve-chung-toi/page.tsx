@@ -3,13 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { toLocale } from '@/shared/config/i18n';
 import { ROUTES } from '@/shared/constants/routes';
 import { PageHead } from '@/features/site/ui/page-head';
-import { StepsSection } from '@/features/site/ui/steps-section';
-import { StatBand } from '@/features/site/ui/stat-band';
 import { CtaBand } from '@/features/site/ui/cta-band';
 import { alternates } from '@/features/site/seo/alternates';
 import { AboutArt } from '@/features/home/ui/about-art';
-import { siteSettingsServerRepository } from '@/features/site-settings/infrastructure/site-settings.server-repository';
-import { bandStats } from '@/features/site-settings/domain/site-settings';
 
 type Props = { params: Promise<{ locale: string }> };
 const PROMISES = [1, 2, 3, 4] as const;
@@ -20,11 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t('title'), description: t('metaDesc'), alternates: alternates(locale, ROUTES.about) };
 }
 
-/** Về chúng tôi (mockup v4): former home "Về NKO" block + 5 steps + numbers band + CTA. */
+/** Về chúng tôi (mockup v4): former home "Về NKO" block (story + 4 promises) + CTA. The 5 steps and the numbers band stay on the home page only (Ngọc, 07/12/2026). */
 export default async function AboutPage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const [t, settings] = await Promise.all([getTranslations(), siteSettingsServerRepository.get()]);
+  const t = await getTranslations();
   return (
     <>
       <PageHead crumbs={[t('about.title')]} title={t('about.title')} lead={t('footer.about')} />
@@ -43,8 +39,6 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <StepsSection />
-      <StatBand stats={bandStats(settings)} />
       <CtaBand />
     </>
   );

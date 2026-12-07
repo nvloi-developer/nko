@@ -9,7 +9,7 @@
    - Giao diện: `docs/mockup-v1.3.0.html` (desktop) + `docs/mockup-v1.3.0-mobile.html` (mobile), mẫu "Đêm Seoul" — mỗi file đủ mọi màn website + CMS. Bo góc mềm 12/8/6px (từ Hồ sơ du học, `radius.css`).
    - Cẩm nang (v1.0): `docs/mockup-v3-cam-nang.html` (website + CMS, desktop + điện thoại).
    - Hồ sơ du học (v1.1): mockup v2 Hồ sơ (file trong project files `nko-drafts/docs/mockup-v2-ho-so.html`, chưa có trong repo).
-   - Backlog v2: `docs/DE_XUAT_V2.md`. Thiết kế DB: `docs/DATABASE_DESIGN.md` (v1.1).
+   - Backlog v2: `docs/DE_XUAT_V2.md`. Thiết kế DB: `docs/DATABASE_DESIGN.md` (v1.2).
 2. Hai skill áp dụng cho MỌI task:
    - `nko-scope-guard` — làm đúng phạm vi.
    - `nko-clean-architecture` — làm đúng kiến trúc (Clean Architecture, SOLID, ACID, tái sử dụng).

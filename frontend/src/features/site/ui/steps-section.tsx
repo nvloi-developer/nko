@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 
 const STEPS = [1, 2, 3, 4, 5] as const;
 
-/** "Hành trình 5 bước cùng NKO" (home + Về chúng tôi). */
+/** "Hành trình 5 bước cùng NKO" (home page only). */
 export function StepsSection() {
   const t = useTranslations('home.steps');
   return (

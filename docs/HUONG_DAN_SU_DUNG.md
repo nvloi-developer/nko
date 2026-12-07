@@ -184,7 +184,7 @@ Khi đổi API ở backend: `cd backend && npm run openapi:export`, rồi `cd fr
 1. **Đổi ngôn ngữ**: nút VI / KO / EN ở góc trên.
 2. **Nhận tư vấn**: điền form ở trang chủ (Họ tên, SĐT/Zalo, Loại hồ sơ, Bậc học) → NKO nhận được trong CMS mục Lead.
 3. **Gói dịch vụ**: ngay dưới đầu trang chủ, bấm nút *Du học từ Việt Nam* hoặc *Lên chuyên ngành tại Hàn* để xem gói của lộ trình đó (hoặc menu "Gói dịch vụ" → trang riêng của từng lộ trình) → bấm Đăng ký / Nhận báo giá ở gói muốn chọn.
-   **Về chúng tôi**: menu "Về chúng tôi" (cũng có ở chân trang): câu chuyện NKO, 4 cam kết, quy trình 5 bước, các con số.
+   **Về chúng tôi**: menu "Về chúng tôi" (cũng có ở chân trang): câu chuyện NKO, 4 cam kết, nút đặt lịch tư vấn. Quy trình 5 bước và các con số nằm ở trang chủ.
 4. **Tìm trường**: menu "Trường & Ngành" → gõ tên trường hoặc dùng bộ lọc (Khu vực, Loại hình, Top tier, Bậc học, Ngành, Học phí/năm, TOPIK), chọn cách sắp xếp → bấm "Xem chi tiết" để xem đầy đủ thông tin trường và gửi yêu cầu tư vấn. Rê chuột vào học phí (₩) để xem số tiền quy đổi VND.
 5. **Yêu thích**: bấm ⭐ trên thẻ trường để lưu; xem lại ở biểu tượng ⭐ trên header. Đăng nhập để lưu trên mọi thiết bị.
 6. **So sánh**: tick "So sánh" trên 2–3 trường → bấm "So sánh ngay" ở khay dưới màn hình.

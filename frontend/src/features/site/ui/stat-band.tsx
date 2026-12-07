@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { BAND_STAT_KEYS } from '@/features/site-settings/domain/site-settings';
 
-/** "NKO qua những con số" band (home + Về chúng tôi). Values from CMS › Cấu hình website, labels from messages. */
+/** "NKO qua những con số" band (home page only). Values from CMS › Cấu hình website, labels from messages. */
 export function StatBand({ stats }: { stats: { key: (typeof BAND_STAT_KEYS)[number]; value: string }[] }) {
   const t = useTranslations('home.band');
   return (
