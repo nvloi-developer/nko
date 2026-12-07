@@ -10,16 +10,15 @@ Những mục dưới đây **không làm ở v1**. Ghi lại để báo giá/l�
 | #10 Quản lý hồ sơ du học | v1.1 — 05/12/2026 | MASTER_PROMPT §2.10 + CMS Hồ sơ du học, Cấu hình hồ sơ |
 | #9 Email thông báo (một phần) | v1.1 | Chỉ email trạng thái hồ sơ cho học viên (tiếng Việt, qua SMTP). Email báo lead mới cho nhân viên vẫn ở v2 |
 | Nhập lead tay, lead nhiều trạng thái, giao người phụ trách | v1.1 | CMS Lead |
+| #5 Module Cấu hình website, #6 Nút nổi lấy từ cấu hình | v1.2 — Ngọc chốt 07/12/2026 | Đang chờ duyệt phạm vi + mockup |
 
 ## Backlog v2
 | # | Hạng mục | Lý do để v2 | Ghi chú kỹ thuật / chuẩn bị sẵn ở v1 |
 |---|---|---|---|
 | 1 | **Công cụ tính chi phí** | Cần dữ liệu học phí, KTX, chi phí sinh hoạt theo từng trường từ DB để tính riêng | DB v1 đã có `school_programs.annual_tuition_krw`, phí KTX, phí hồ sơ → v2 thêm tham số sinh hoạt theo thành phố |
 | 3 | **Testimonial học viên** (ảnh, video, khối trên trang chủ) | Cần sự đồng ý của học viên | Câu chuyện dạng bài viết đã có trong Cẩm nang |
-| 5 | **Module Cấu hình website** (hotline, email, địa chỉ, số GP, link Zalo/Facebook/Kakao, giờ làm việc, số liệu hero) | v1 hard-code trong constants `SITE_CONTACT`, `FLOATING_CONTACTS`, `HERO_STATS` | ❓ Ngọc đang cân nhắc đưa vào v1. Bảng `site_settings` + permission `setting:update`; component chỉ đổi nguồn dữ liệu |
-| 6 | **Nút nổi lấy từ cấu hình** | Phụ thuộc #5 | — |
 | 7 | **Trợ lý AI** (nút + chat) | Chi phí API, cần kịch bản tư vấn | v1 bỏ hẳn nút |
-| 8 | **Quên mật khẩu + xác thực email bằng OTP** | Cần SMTP công ty | ❓ Ngọc đang cân nhắc đưa vào v1. Supabase Auth có sẵn email OTP / reset khi cấu hình SMTP; backend đã có SMTP cho email hồ sơ |
+| 8 | **Quên mật khẩu + xác thực email bằng OTP** | Cần SMTP công ty | Ngọc chốt v2 (07/12/2026). Supabase Auth có sẵn email OTP / reset khi cấu hình SMTP; backend đã có SMTP cho email hồ sơ |
 | 9 | **Email báo lead mới cho nhân viên, xác nhận cho người gửi form** | Cần SMTP | Dùng lại hàng đợi `email_outbox` |
 | 11 | **Đăng nhập Facebook / Zalo / KakaoTalk** | Ngoài phạm vi v1 | Supabase hỗ trợ Facebook/Kakao; Zalo cần tích hợp riêng |
 | 12 | **Quiz "Đánh giá cơ hội đỗ"** | Cần công thức thật từ khách | — |

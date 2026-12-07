@@ -12,7 +12,7 @@ description: Xác thực và phân quyền NKO — Supabase Auth (Google + email
 - Đăng ký (cả Google lần đầu) **bắt buộc chọn loại hồ sơ** `STUDY_FROM_VN | MAJOR_IN_KR`.
 - CMS: email + mật khẩu tại `/admin/login`; admin do super_admin tạo.
 - **Phân quyền chi tiết**: super_admin cấp quyền `resource:action` cho từng admin; không có quyền → không thấy màn, không vào được.
-- ⛔ v2: Quên mật khẩu + OTP email (SMTP — ❓ Ngọc đang cân nhắc đưa vào v1), Facebook/Zalo/KakaoTalk.
+- ⛔ v2: Quên mật khẩu + OTP email (SMTP — Ngọc chốt v2), Facebook/Zalo/KakaoTalk.
 
 ## 2. Kiến trúc
 - **Supabase Auth** quản lý tài khoản, mật khẩu, OAuth Google, phát JWT. Frontend dùng `@supabase/ssr` (session trong cookie) chỉ để đăng nhập/đăng xuất/lấy access token — gói trong `AuthGateway` (infrastructure) để component không gọi Supabase trực tiếp.

@@ -161,7 +161,7 @@ Mục tiêu UX: chuyên nghiệp, đơn giản, đủ chức năng, ít thao tá
 - ✅ Khi đăng ký (cả Google lần đầu) **bắt buộc chọn loại hồ sơ**: Du học từ VN / Lên chuyên ngành tại HQ.
 - ✅ `/tai-khoan`: xem/sửa họ tên, SĐT, loại hồ sơ, ngôn ngữ ưa thích; đường dẫn tới Trường yêu thích; đăng xuất.
 - ✅ (v1.1) Tab **Hồ sơ du học** (§2.10) và tab **Đã lưu** (bài Cẩm nang, §2.9) trong `/tai-khoan`.
-- ⛔ v2: Quên mật khẩu + xác thực email bằng OTP (cần SMTP công ty — ❓ Ngọc đang cân nhắc đưa vào v1), đăng nhập Facebook/Zalo/KakaoTalk.
+- ⛔ v2: Quên mật khẩu + xác thực email bằng OTP (cần SMTP công ty — Ngọc chốt v2, 07/12/2026), đăng nhập Facebook/Zalo/KakaoTalk.
 
 ### 2.9 Cẩm nang `/cam-nang` — **v1.0, Ngọc chốt 06/12/2026**
 Mục tiêu: người đọc ở lại lâu, thao tác tiện; chỉ số chính là **lead trên 100 người đọc** và **tỉ lệ đọc tiếp**. Giao diện + tương tác chính xác theo **`docs/mockup-v3-cam-nang.html`** (desktop + điện thoại, website + CMS). Spec: Claude Doc "Spec Cẩm nang NKO".
@@ -211,7 +211,8 @@ Spec: Claude Doc "Spec v2 Hồ sơ du học"; giao diện theo mockup v2 Hồ s�
 
 - ✅ **Xuất Excel (.xlsx)** cho Lead và Học viên (theo bộ lọc đang chọn). **Không xuất CSV.**
 - ✅ Mọi thao tác ghi trong CMS (tạo/sửa/xoá/đổi trạng thái/xuất file/đổi quyền/đăng nhập admin) ghi **audit log trong cùng transaction**.
-- ⛔ v2: Cấu hình website (hotline, email, địa chỉ, số GP, link Zalo/Facebook/Kakao — v1 hard-code; ❓ Ngọc đang cân nhắc đưa vào v1), testimonial, page builder, email thông báo ngoài email trạng thái hồ sơ, CSV. (Cẩm nang vào v1.0 — §2.9; Hồ sơ du học vào v1.1 — §2.10.)
+- 🟡 (v1.2 — Ngọc chốt làm trong v1, 07/12/2026; phạm vi + mockup chờ duyệt, **chưa code**) **Cấu hình website** `/admin/site-settings`: thông tin liên hệ (hotline, email, giờ làm việc, địa chỉ, số GP), link mạng xã hội + nút nổi (Facebook, Zalo, Kakao, Messenger), các con số ở Hero và dải số liệu. Thay hằng số `SITE_CONTACT`/`HERO_STATS`/`BAND_STATS` ở website.
+- ⛔ v2: testimonial, page builder, email thông báo ngoài email trạng thái hồ sơ, CSV. (Cẩm nang vào v1.0 — §2.9; Hồ sơ du học vào v1.1 — §2.10.)
 
 ### 3.2 Dashboard thống kê (v1 đơn giản)
 - ✅ Chỉ tính truy cập **website `nko.vn`**, **không tính `/admin`**, loại bot.
@@ -362,5 +363,5 @@ Không còn câu hỏi chặn việc chốt. Các mục 🟡 còn lại là đ�
 | 0.7 | 02/12/2026 | Khách + Ngọc | Áp logo NKO thật; đổi theme sang sáng, nhẹ, tươi theo màu logo (xanh trời `#4FA8D5`, xanh lá `#8DC63F`, navy `#12305A`), bỏ các khối nền tối. Mockup + skill `nko-ui-design-system` cập nhật |
 | 0.8 | 02/12/2026 | Ngọc + Claude | Theme xanh đậm hơn một bậc nhưng vẫn thoáng: xanh chủ đạo `#1E7BBF` (nút chữ trắng đạt AA), topbar navy mảnh, dải số liệu xanh đậm, hover/focus rõ hơn. Mockup + skill `nko-ui-design-system` cập nhật |
 | 1.0 | 06/12/2026 | Ngọc chốt + Claude | Thêm **Cẩm nang** vào v1 (§2.9, CMS §3.1, section trang chủ §2.2, menu §2.1) theo spec + `docs/mockup-v3-cam-nang.html` đã duyệt: 6 chặng hard-code (không tuyến), 4 loại bài, luồng duyệt super_admin, nickname tác giả, VI bắt buộc/KO-EN tuỳ chọn, Tiptap cho trình soạn thảo |
-| 1.1 | 07/12/2026 | Ngọc chốt + Claude | Ghi nhận **Hồ sơ du học** vào v1 (§2.10, CMS Lead 6 trạng thái + Tạo hồ sơ, Hồ sơ du học, Cấu hình trạng thái, Thư viện giấy tờ, dashboard tab Tư vấn & hồ sơ — chốt 05/12/2026, đã code); dòng mô tả dưới nút gói dịch vụ sửa được trong CMS; 🟡 trang chủ thay khối "Về NKO" bằng khối chọn gói 2 lộ trình + trang Về chúng tôi (chờ duyệt mockup); ❓ quên mật khẩu/OTP và màn cấu hình website: v1 hay v2 |
+| 1.1 | 07/12/2026 | Ngọc chốt + Claude | Ghi nhận **Hồ sơ du học** vào v1 (§2.10, CMS Lead 6 trạng thái + Tạo hồ sơ, Hồ sơ du học, Cấu hình trạng thái, Thư viện giấy tờ, dashboard tab Tư vấn & hồ sơ — chốt 05/12/2026, đã code); dòng mô tả dưới nút gói dịch vụ sửa được trong CMS; 🟡 trang chủ thay khối "Về NKO" bằng khối chọn gói 2 lộ trình + trang Về chúng tôi (chờ duyệt mockup); quên mật khẩu/OTP → v2; 🟡 màn Cấu hình website → v1 (chờ duyệt phạm vi + mockup) |
 | 0.9 | 02/12/2026 | Khách + Ngọc chốt | Khách chọn mockup **v1.3.0 "Đêm Seoul"** (than/giấy/đồng, Noto Serif Display + Noto Sans) làm giao diện v1; **chốt tài liệu, bắt đầu code**. Skill `nko-ui-design-system` cập nhật token. Không đổi phạm vi chức năng |
